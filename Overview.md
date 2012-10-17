@@ -13,16 +13,16 @@ So far, we have tested Render Toolbox with the open-source 3D modeler [Blender](
 #### Batch Processing
 Render Toolbox has a "batch renderer", which is a set of [Matlab](http://www.mathworks.com/products/matlab/) functions copy and modify a scene file before passing it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
 
-The [conditions file][[Conditions File Format]] is a user-defined text file.  It contains a table with variable names and values.  Each column of text defines a variable which can modify a part of the 3D scene or affect how the scene should be rendered.  Each row of text contain a value for each variable.  The number of rows determines how many times the scene should be rendered.
+The conditions file is a user-defined text file that uses the Render Toolbox 3 [[Conditions File Format]].  It contains a table with variable names and values.  Each column of text defines a variable which can modify a part of the 3D scene or affect how the scene should be rendered.  Each row of text contain a value for each variable.  The number of rows determines how many times the scene should be rendered.
 
-The [mappings file][[Mappings File Format]] is also a user-defined text file.  It specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable named "surfaceColor" could be applied to a material, and a variable named "lightColor" could be applied to a light source.
+The mappings file is a user-defined text file that uses the Render Toolbox 3 [[Mappings File Format]].  It specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable named "surfaceColor" could be applied to a material, and a variable named "lightColor" could be applied to a light source.
 
 The mappings file uses custom syntax which is closely related to the structure of XML scene files.
 
 #### Rendering
 Render Toolbox knows how to work with two different physically-based renderers: [PBRT](http://pbrt.org/) and [Mitsuba](http://www.mitsuba-renderer.org/).  Both are open-source.  After batch processing, one renderer or both can render the scene to produce an image.
 
-Render Toolbox expects to work with well-sampled spectra, as opposed to RGB colors.  Users can find pre-built, multi-spectral versions of either renderer at the [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page, or [instructions][[Building Renderers]] for building PBRT or Mitsuba here on the wiki.
+Render Toolbox expects to work with well-sampled spectra, as opposed to RGB colors.  Users can find pre-built, multi-spectral versions of either renderer at the [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page, or instructions for [[Building Renderers]] here on the wiki.
 
 The output of either renderer will be multi-spectral image files, which are difficult to visualize.  RenderToolbox borrows tools from the [Psychophysics Toolbox](http://psychtoolbox.org/HomePage), and includes some new ones, for converting multi-spectral images to XYZ and sRBG color.
 
@@ -36,3 +36,6 @@ The dragon rendered 24 times with PBRT:
 
 The dragon rendered 24 times with Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
+
+## Getting Started
+You can find instructions for [[Installing Render Toolbox 3]] and [[Getting Started]] here on the wiki.
