@@ -24,7 +24,7 @@ The mappings file is a user-defined text file that uses the Render Toolbox 3 [[M
 #### Rendering
 Render Toolbox 3 can use two different physically-based renderers: [PBRT](http://pbrt.org/) and [Mitsuba](http://www.mitsuba-renderer.org/).  Both are open-source.  After batch processing, one renderer or both can render the scene to produce an image.
 
-Render Toolbox 3 works with sampled spectra, as opposed to RGB colors.  This requires special multi-spectral builds of the renderers.  You can find pre-built, renderers on the [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page, or instructions for [[Building Renderers]] here on the wiki.
+Render Toolbox 3 works with sampled spectra, as opposed to RGB colors.  This requires special multi-spectral builds of the renderers.  You can find pre-built renderers on the [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page, or instructions for [[Building Renderers]] here on the wiki.
 
 The output of either renderer will be multi-spectral image files, which are difficult to visualize.  RenderToolbox includes tools for converting multi-spectral images to XYZ and sRBG color.  Many of these are borrowed from the [Psychophysics Toolbox](http://psychtoolbox.org/HomePage).
 
