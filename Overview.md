@@ -2,7 +2,7 @@ Render Toolbox 3 is a set of Matlab tools that facilitate 3D scene rendering wit
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
 
-The dragon scene above was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
+Above, the dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
 
 ## Workflow
 A typical Render Toolbox 3 workflow starts with scene **modeling**, continues with **batch processing** of the scene file, and finishes with **rendering** of the scene to produce images.  This requires a few different applications and files.
@@ -38,11 +38,11 @@ A montage of 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChec
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
 
-The dragon scene above was rendered with the PBRT renderer, 24 times, with the dragon's color as a variable.
+Above, the dragon scene was rendered with the PBRT renderer, 24 times, with the dragon's color as a variable.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
 
-The dragon scene above was rendered with the Mitsuba renderer, 24 times, with the dragon's color as a variable.
+Above, the dragon scene was rendered with the Mitsuba renderer, 24 times, with the dragon's color as a variable.
 
 ## Getting Started
 You can find instructions for [[Installing Render Toolbox 3]] and [[Getting Started]] here on the wiki.
