@@ -20,5 +20,17 @@ The mappings file is also a user-defined text file.  It specifies how to take va
 The mappings file uses custom syntax which is closely related to the structure of XML scene files.
 
 #### Rendering
-Render Toolbox knows how to work with two different physically-based renderers: PBRT and Mitsuba.  After batch processing, one renderer or both can render the scene to produce an image.
+Render Toolbox knows how to work with two different physically-based renderers: PBRT and Mitsuba.  Both are open-source.  After batch processing, one renderer or both can render the scene to produce an image.
 
+Render Toolbox expects to work with well-sampled spectra, as opposed to RGB colors.  Users can find pre-built, multi-spectral versions of either renderer at the downloads page, or instructions for building either renderer here on the wiki.
+
+The output of either renderer will be multi-spectral image files, which are difficult to visualize.  RenderToolbox borrows tools from the Psychophysics Toolbox, and includes some new ones, for converting multi-spectral images to more familiar XYZ and sRBG.
+
+It also has tools for combining images from multiple conditions into a single montage.
+
+## ColorChecker Dragons
+Here are two images which make use of all of the above.  The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.  A conditions file specified 24 "Color Checker" colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene 24 times, once for each color, and passed the modified scene to a renderer.  The 24 multi-spectral images were combined into a single montage, and converted to an sRGB image.
+
+This sRGB montage was rendered with PBRT.
+
+This sRGB montage was rendered with Mitsuba.
