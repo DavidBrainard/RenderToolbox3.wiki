@@ -14,3 +14,10 @@ Text: mappings, conditions
 OpenEXR: multispectral images
 Matlab .mat: multispectral image data
 Tiff: sRGB output
+
+#### Matlab Pre-Processing
+Render Toolbox can modify the modeled scene before rendering.  This pre-processing happens in Matlab, based on user-supplied text files: a `Conditions file` and a `Mappings File`.
+
+The `conditions file` contains a
+
+Text: mappings, conditions
