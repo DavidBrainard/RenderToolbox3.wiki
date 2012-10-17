@@ -1,6 +1,7 @@
 Render Toolbox 3 is a set of Matlab tools that facilitate 3D scene rendering with physically-based renderers.  It also supports batch-rendering of the same scene multiple times, with variables changing each time.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
+
 This dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
 
 ## Workflow
