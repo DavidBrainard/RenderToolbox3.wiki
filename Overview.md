@@ -36,3 +36,6 @@ This sRGB montage was rendered with PBRT.
 
 This sRGB montage was rendered with Mitsuba.
 ![Dragon rendered 24 times with Mitsuba](http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.tiff)
+
+This is a test image, because those dragons don't show up!
+![testing...](http://1.bp.blogspot.com/-102QAhnhYIs/TY2OUtTrTJI/AAAAAAAAbEk/5ods_8uZlJ8/s1600/wtf-is-that.jpg)
