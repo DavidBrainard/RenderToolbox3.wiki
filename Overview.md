@@ -33,8 +33,6 @@ Here are two images which make use of all of the above.  The scene was modeled i
 
 The dragon rendered 24 times with PBRT:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
-[[DragonColorChecker (PBRT).png]]
-[["DragonColorChecker (PBRT).png"]]
 
-This sRGB montage was rendered with Mitsuba.
-![Dragon rendered 24 times with Mitsuba](http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.tiff)
+The dragon rendered 24 times with Mitsuba:
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
