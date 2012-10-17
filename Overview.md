@@ -11,8 +11,14 @@ Render Toolbox uses Collada scene files, which are XML-based and use an open sta
 So far, we have tested Render Toolbox with the open-source 3D modeler Blender.  Blender produces Collada output that Render Toolbox likes.  Other modelers might work, too, but we have not tested their Collada output.
 
 #### Batch Processing
-The Render Toolbox batch renderer is a set of Matlab functions that can read a Collada scene file, modify it, and pass it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
+Render Toolbox has a "batch renderer", which is a set of Matlab functions copy and modify a scene file before passing it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
 
-The conditions file is a user-defined text file which contains variable names and values.  Each variable can modify a part of the 3D scene or affect how the scene should be rendered.  The number of values for each variable determines how many times the scene should be rendered.
+The conditions file is a user-defined text file.  It contains a table with variable names and values.  Each column of text defines a variable which can modify a part of the 3D scene or affect how the scene should be rendered.  Each row of text contain a value for each variable.  The number of rows determines how many times the scene should be rendered.
 
-The mappings file specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable "color" could be applied to a 
+The mappings file is also a user-defined text file.  It specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable named "surfaceColor" could be applied to a material, and a variable named "lightColor" could be applied to a light source.
+
+The mappings file uses custom syntax which is closely related to the structure of XML scene files.
+
+#### Rendering
+Render Toolbox knows how to work with two different physically-based renderers: PBRT and Mitsuba.  After batch processing, one renderer or both can render the scene to produce an image.
+
