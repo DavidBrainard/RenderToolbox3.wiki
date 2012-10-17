@@ -32,5 +32,7 @@ It also has tools for combining images from multiple conditions into a single mo
 Here are two images which make use of all of the above.  The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.  A conditions file specified 24 "Color Checker" colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene 24 times, once for each color, and passed the modified scene to a renderer.  The 24 multi-spectral images were combined into a single montage, and converted to an sRGB image.
 
 This sRGB montage was rendered with PBRT.
+![Dragon rendered 24 times with PBRT](http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.tiff)
 
 This sRGB montage was rendered with Mitsuba.
+![Dragon rendered 24 times with Mitsuba](http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.tiff)
