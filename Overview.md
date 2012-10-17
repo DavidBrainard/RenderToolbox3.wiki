@@ -8,7 +8,7 @@ This dragon scene was rendered with the PBRT renderer, 4 times, with the dragon'
 A typical Render Toolbox 3 workflow starts with scene **modeling**, continues with **batch processing** of the scene file, and finishes with **rendering** of the scene to produce images.  This requires a few different applications and files.
 
 #### Modeling
-Most scenes start life in a 3D modeling application, which allows the user to define a 3D scene which contains shapes, materials, lights, and a camera.  The modeling application also lets the user save a scene file.
+Most scenes start life in a 3D modeling application, which allows the user to define a 3D scene which contains a camera, lights, shapes, and materials.  The modeling application also lets the user save a scene file.
 
 Render Toolbox 3 uses [Collada](https://collada.org/mediawiki/index.php/COLLADA) scene files.  Collada is an XML-based, open standard for specifying 3D models.
 
