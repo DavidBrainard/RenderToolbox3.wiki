@@ -28,7 +28,7 @@ The output of either renderer will be multi-spectral image files, which are diff
 
 Render Toolbox also has tools for combining images from multiple conditions into a single montage.
 
-## ColorChecker Dragons
+## Example: ColorChecker Dragons
 Here are two images which represent all of the above workflow.  The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.  A conditions file specified 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene 24 times, once for each color, and passed the modified scene to a renderer.  The 24 multi-spectral images were combined into a single montage, and converted to an sRGB image.
 
 The dragon rendered 24 times with PBRT:
