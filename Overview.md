@@ -5,7 +5,7 @@ Render Toolbox 3 is a set of Matlab tools that facilitate 3D scene rendering wit
 This dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
 
 ## Workflow
-A typical Render Toolbox 3 workflow starts with scene **modeling**, continues with **batch processing** of the scene model, and finishes with **rendering** of the scene to produce images.  This requires a few different applications and files.
+A typical Render Toolbox 3 workflow starts with scene **modeling**, continues with **batch processing** of the scene file, and finishes with **rendering** of the scene to produce images.  This requires a few different applications and files.
 
 #### Modeling
 Most scenes start life in a 3D modeling application, which allows the user to define a 3D scene which contains shapes, materials, lights, and a camera.  The modeling application also lets the user save their scene to a file.
