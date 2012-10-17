@@ -1,7 +1,8 @@
 Render Toolbox is a set of Matlab tools that facilitate 3D scene rendering with physically-based renderers.  It also supports batch-rendering of the same scene multiple times, with variables changing each time.
 
-Here is a sample--a dragon rendered with the PBRT renderer, with 4 different materials:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
+
+This dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
 
 ## Workflow
 A typical Render Toolbox workflow starts with scene modeling, continues with batch processing of the scene model, and finishes with rendering of the scene to produce images.  This requires a few different applications and files.
@@ -32,13 +33,13 @@ The output of either renderer will be multi-spectral image files, which are diff
 Render Toolbox also has tools for combining images from multiple conditions into a single montage.
 
 ## Example: ColorChecker Dragons
-Here are two images which represent all of the above workflow.  The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.  A conditions file specified 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene 24 times, once for each color, and passed the modified scene to a renderer.  The 24 multi-spectral images were combined into a single montage, and converted to an sRGB image.
+Here are two images which represent all of the above workflow.  The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.  A conditions file specified 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene 24 times, once for each color, and passed the modified scene to a renderer.  The 24 multi-spectral images were combined into a single montage, and converted to an sRGB image.  Each renderer produced its own montage.
 
-The dragon rendered 24 times with PBRT:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
+This dragon scene was rendered with the PBRT renderer, 24 times, with the dragon's color as a variable.
 
-The dragon rendered 24 times with Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
+This dragon scene was rendered with the Mitsuba renderer, 24 times, with the dragon's color as a variable.
 
 ## Getting Started
 You can find instructions for [[Installing Render Toolbox 3]] and [[Getting Started]] here on the wiki.
