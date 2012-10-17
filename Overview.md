@@ -1,26 +1,18 @@
-Render Toolbox is a set of Matlab tools that facilitate 3D scene rendering.  It emphasizes re-rendering of a scene under multiple conditions.  It allows comparison of renderings by different physically-based renderers.
+Render Toolbox is a set of Matlab tools that facilitate 3D scene rendering with physically-based renderers.  It also supports batch-rendering of the same scene multiple times, with variables changing each time.
 
 ## Workflow
-Makes more sense to follow a scene than to describe components cold.
+A typical Render Toolbox workflow starts with scene modeling, continues with batch processing of the scene model, and finishes with rendering of the scene to produce images.  This requires a few different applications and files.
 
-Working with Render Toolbox involves 3D modeling, configuration and processing in Matlab, and rendering.
+#### Modeling
+Most scenes start life in a 3D modeling application, which allows the user to define a 3D scene which contains shapes, materials, lights, and a camera.  The modeling application also lets the user save their scene to a file.
 
-A typical Render Toolbox workflow would involve a 3D modeler, Maltab, and a physically-based renderer.  Along the way it would use several **applications** and file formats.
+Render Toolbox uses Collada scene files, which are XML-based and use an open standard for specifying 3D models.
 
-Blender
-Matlab
-PBRT
-Mitsuba
+So far, we have tested Render Toolbox with the open-source 3D modeler Blender.  Blender produces Collada output that Render Toolbox likes.  Other modelers might work, too, but we have not tested their Collada output.
 
-Collada: scene
-Text: mappings, conditions
-OpenEXR: multispectral images
-Matlab .mat: multispectral image data
-Tiff: sRGB output
+#### Batch Processing
+The Render Toolbox batch renderer is a set of Matlab functions that can read a Collada scene file, modify it, and pass it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
 
-#### Matlab Pre-Processing
-Render Toolbox can modify the modeled scene before rendering.  This pre-processing happens in Matlab, based on user-supplied text files: a `Conditions file` and a `Mappings File`.
+The conditions file is a user-defined text file which contains variable names and values.  Each variable can modify a part of the 3D scene or affect how the scene should be rendered.  The number of values for each variable determines how many times the scene should be rendered.
 
-The `conditions file` contains a
-
-Text: mappings, conditions
+The mappings file specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable "color" could be applied to a 
