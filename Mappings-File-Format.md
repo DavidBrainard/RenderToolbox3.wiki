@@ -65,36 +65,25 @@ See [[Conditions File Format]] for more about conditions files.
 Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
 
 ## Mappings
-A "mapping" assigns a value to part of the scene.  Mappings generally have the form
-`left-hand-target` `operator` `right-hand-value`.
+A "mapping" assigns a value to part of the scene.  Mappings generally have the form:
+
+`left-hand target` `operator` `right-hand value`
+
 There are a few variations on this form, to be used in blocks with different names.
 
-#### Parentheticals
-The `left-hand-target` and `right-hand-value` may contain named variables enclosed in `()` parentheses.  If a conditions file specifies a variable with the same name, the parenthetical will be replaced with a variable value.  The mappings file is reused this way, once per condition.
-
-For example, consider a mapping with a parenthetical for the variable `dragonColor`:
-`DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
-
-Also consider a conditions file with a variable named `dragonColor`:
-```
-dragonColor
-red.spd
-gold.spd
-orange.spd
-```
-The conditions file specifies 3 values for `dragonColor`.  The scene would be rendered 3 times, and each time a different value would be substituted for the parenthetical text `(dragonColor)`.
-
-#### `right-hand-value`
-[scene DOM path]
-<scene DOM path>
+#### Right-Hand Values
+[Collada scene DOM path]
+<adjustments scene DOM path>
 constant
 
-#### `operator`
+#### Operators
 =
 +=
 -=
 *=
 /=
+
+#### Left-Hand values
 
 #### Collada Mappings
 <scene DOM paths>
@@ -109,3 +98,4 @@ generic elements
 <scene DOM paths>
 generic syntax
 generic elements
+
