@@ -45,4 +45,4 @@ dayCafe       myCafeScene.dae    1     0     dayLight.spd
 dayPark       myParkScene.dae    0     1     dayLight.spd
 dayHarbor     myHarborScene.dae  1     0     dayLight.spd
 ```
-In this example, 3 different scenes would be rendered: a cafe, a park, and a harbor.  Each one would be rendered twice, once with night time lighting, and once with day time lighting.  There would be 6 total renderings, and each output image would have a unique, intuitive name.  (Note that Collada scene files usually use the `.dae` extension, and sampled spectrum files often use the `.spd` extension.)
+In this example, 3 different scenes would be rendered: a cafe, a park, and a harbor.  Each one would be rendered twice, once with night time lighting, and once with day time lighting.  There would be 6 total renderings, and each output image would have a unique, intuitive name.  Note that Collada scene files usually use the `.dae` extension, and sampled spectrum files often use the `.spd` extension.
