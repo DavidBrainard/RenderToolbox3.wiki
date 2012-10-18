@@ -75,7 +75,7 @@ There are a few variations on this form, to be used in blocks with different nam
 There are three types of `right-hand value`:
 * **[Collada path]** A value enclosed in `[]` square braces should contain a Scene DOM path.  This value will be looked up in the Collada scene file.
 * **\<Adjustments path\>** A value enclosed in `<>` angle braces should contain a Scene DOM path.  This value will be looked up in the adjustments file for the current renderer.
-* **Unenclosed** Unenclosed values will be treated as regular, constant strings.
+* **Unenclosed** values will be treated as regular, constant strings.
 
 See [[Scene DOM Paths]] for more about Scene DOM paths.
 
@@ -90,12 +90,16 @@ There are 5 types of `operator`:
 #### Left-Hand targets
 There are two types of `left-hand target`:
 * **\<Adjustments path\>** A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` blocks.
-* **Unenclosed** Unenclosed targets are interpreted differently, depending on the block name:
+* **Unenclosed** targets are interpreted differently, depending on the block name:
   * `Collada` target should be a Scene DOM path.  `right-hand value` applies to the Collada scene file.
   * `PBRT` target should use generic mappings syntax.  `right-hand value` applies to the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
   * `Mitsuba` target should use generic mappings syntax.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
   * `Generic` target should use generic mappings syntax.  `right-hand value` will be applies to the adjustments file for the current renderer.  Only generic scene elements are allowed.
 
 #### Generic mappings syntax
+Convenience upon Scene DOM paths.
+delcare with `id:category:type`
+configure with `id:property.type`
+renderer-native vs generic scene elements.
 
-#### Conditions File Variables
+#### Parenthetical (Variables)
