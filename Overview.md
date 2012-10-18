@@ -1,4 +1,4 @@
-Render Toolbox 3 is a set of Matlab tools that facilitate 3D scene rendering with physically-based renderers.  It also supports batch-rendering of the same scene multiple times, with variables changing each time.
+Render Toolbox 3 is a set of [Matlab](http://www.mathworks.com/products/matlab/) tools that facilitates 3D scene rendering with physically-based renderers.  It emphasizes batch-rendering of the same scene multiple times, with variables changing each time.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
 
@@ -15,7 +15,7 @@ Render Toolbox 3 uses [Collada](http://www.khronos.org/collada/) scene files.  C
 [Blender](http://www.blender.org/) is a nice, open-source 3D modeling application that can export Collada files.  We developed Render Toolbox 3 with Blender in mind.
 
 #### Batch Processing
-Render Toolbox 3 has a "batch renderer", which runs in [Matlab](http://www.mathworks.com/products/matlab/).  The batch renderer can copy and modify a scene file before passing it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
+Render Toolbox 3 has a "batch renderer", which runs in Matlab.  The batch renderer can copy and modify a scene file before passing it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
 
 The conditions file is a user-defined text file that uses the Render Toolbox 3 [[Conditions File Format]].  It contains variables and values which can modify the scene or affect how the scene is rendered.  It also determines how many times to render the scene.
 
