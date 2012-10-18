@@ -24,23 +24,24 @@ foo   bar   mySpectrum
 #### Variable Names
 Variables can have arbitrary names.  It's probably a good idea if they contain only alphanumeric characters.  
 
-A few variable names are reserved for special RenderToolbox3 behaviors:
-* `sceneFile` specifies a scene file to render
+A few special variables affect the RenderToolbox3 batch rendering process:
+* `sceneFile` specifies the scene file to render for each condition
 * `renderer` specifies which renderer should render the scene ("PBRT" or "Mitsuba").
 * `imageName` specifies a base name for the output image (default is numbered images).
 * `mappingsFile` specifies a mappings file, which associates variables with parts of the scene
-* `adjustmentsFile` specifies an adjustmentsFile, which specifies scene elements that Collada doesn't know about
-All of these special variables are optional.  All of them besides `imageName` can be specified in other ways.  When a variable is specified more than once, the value in the conditions file takes precedence.
+* `adjustmentsFile` specifies a renderer adjustmentsFile, which specifies scene elements that Collada doesn't know about
+All of these special variables are optional.  All of them besides `imageName` can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
 
 A typical conditions file would mix arbitrary variables with special variables:
 ```
-imageName     sceneFile          foo   bar   mySpectrum
+imageName     sceneFile          foo   bar   myLightingSpectrum
 % night time
 nightCafe     myCafeScene.dae    1     0     moonLight.spd
 nightPark     myParkScene.dae    0     1     moonLight.spd
 nightHarbor   myHarborScene.dae  1     0     moonLight.spd
-% dat time
+% day time
 dayCafe       myCafeScene.dae    1     0     dayLight.spd
 dayPark       myParkScene.dae    0     1     dayLight.spd
 dayHarbor     myHarborScene.dae  1     0     dayLight.spd
 ```
+In this example, three different scenes would be rendered: a cafe, a park, and a harbor.  Each one would be rendered twice, once with night time lighting, and once with day time lighting.  There would be 6 total renderings, and each output image would have a unique, intuitive name.
