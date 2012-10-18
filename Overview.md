@@ -34,7 +34,7 @@ Render Toolbox 3 also has tools for combining multiple multi-spectral images int
 A montage of 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) dragons represents the typical Render Toolbox 3 workflow:
 * **Modeling** The scene was modeled in Blender and saved in a Collada file, which included a camera, lights, a floor, walls, and a 3D dragon model.
 * **Batch Processing** A conditions file specified 24 "Color Checker" colors.  A mappings file associated the colors with the dragon's surface material.  The batch renderer copied and modified the scene file 24 times, once for each color.
-* **Rendering** Each renderer produced 24 multi-spectral images, one for each color.  Each batch of 24 was combined into a single sRGB montage.
+* **Rendering** Each renderer produced 24 multi-spectral images, one for each color.  Each batch of 24 was condensed into a single sRGB montage.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
 
