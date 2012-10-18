@@ -72,9 +72,10 @@ A "mapping" assigns a value to part of the scene.  Mappings generally have the f
 There are a few variations on this form, to be used in blocks with different names.
 
 #### Right-Hand Values
-[Collada scene DOM path]
-<adjustments scene DOM path>
-constant
+There are three valid types of `right-hand value`:
+* **[Collada path]** A value enclosed in `[]` square braces should contain a Scene DOM path.  This value will be looked up in the Collada scene file.
+* **<adjustments path>** A value enclosed in `<>` angle braces should contain a Scene DOM path.  This value will be looked up in the adjustments file for the current renderer.
+* **constant** other values will be treated as regular strings
 
 #### Operators
 =
