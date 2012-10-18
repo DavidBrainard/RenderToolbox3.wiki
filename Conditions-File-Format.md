@@ -25,13 +25,13 @@ foo   bar   mySpectrum
 Variables can have arbitrary names.  It's probably a good idea if they contain only alphanumeric characters.  
 
 A few special variables affect the RenderToolbox3 batch rendering process:
-* `sceneFile` specifies the scene file to render for each condition
+* `sceneFile` specifies the scene to render for each condition.
 * `renderer` specifies which renderer should render the scene ("PBRT" or "Mitsuba").
+* `adjustmentsFile` specifies a renderer adjustmentsFile, which includes scene elements that Collada doesn't know about.
 * `imageName` specifies a base name for the output image (default is numbered images).
-* `mappingsFile` specifies a mappings file, which associates variables with parts of the scene
-* `groupName` specifies which blocks of mappings to use from the mappings file
-* `adjustmentsFile` specifies a renderer adjustmentsFile, which specifies scene elements that Collada doesn't know about
-All of these special variables are optional.  All of them besides `imageName` can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
+* `mappingsFile` specifies a mappings file, which associates variables with parts of the scene.
+* `groupName` specifies which blocks of mappings to use from the mappings file.
+All of these special variables are optional.  All of them besides `imageName` and 'groupName' can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
 
 A typical conditions file would mix arbitrary variables with special variables:
 ```
