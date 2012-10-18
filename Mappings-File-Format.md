@@ -31,11 +31,37 @@ Block names determine how RenderToolbox3 interprets mappings and applies them to
 * `PBRT` mappings modify the the PBRT scene adjustments file.
 * `Mitsuba` mappings modify the the Mitsuba scene adjustments file.
 * `Generic` mappings modify the scene adjustments file for either renderer.  Only a few generic scene elements are defined in RenderToolbox3.
-Blocks with any other name will not be used.
+
+Mappings in a block with any other name will go unused.
 
 'PBRT', 'Mitsuba', and 'Generic' blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  These mappings operate on the [[Adjustments File]] for the chosen renderer.
 
 #### Block Groups
+Blocks can belong to named groups.  Group names allow related blocks to be selected, and other blocks to be ignored.  The group name must follow the block name:
+```
+PBRT plasticGroup {
+    % specify PBRT-style plastic material stuff
+}
+Mitsuba plasticGroup {
+    % specify Mitsuba-style plastic material stuff
+}
+PBRT metalGroup {
+    % specify PBRT-style metal material stuff
+}
+Mitsuba metalGroup {
+    % specify Mitsuba-style material stuff
+}
+```
+Here there are 2 pairs of blocks: one pair uses the group name `plasticGroup` and the other uses the name `metalGroup`.
+
+The 4 blocks could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
+```
+groupName    foo   bar
+metalGroup   0     1
+metalGroup   1     1
+```
+See [[Conditions File Format]] for more about conditions files.
+
 
 #### Collada Mappings
 
