@@ -1,4 +1,4 @@
-RenderToolbox3 is a set of [Matlab](http://www.mathworks.com/products/matlab/) tools that facilitates 3D scene rendering with physically-based renderers.  It emphasizes batch-rendering of the same scene multiple times, with variables changing each time.
+RenderToolbox3 is a set of [Matlab](http://www.mathworks.com/products/matlab/) tools that facilitates 3D rendering with physically-based renderers.  It emphasizes batch-rendering of the same scene multiple times, with variables changing each time.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
 
