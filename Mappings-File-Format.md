@@ -103,19 +103,19 @@ configure with `id:property.type`
 renderer-native vs generic scene elements.
 
 #### Conditions File (variables)
-The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These should refer to variables in the conditions file.
+The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.
 
-If the conditions file specifies a variable with the same name, the parenthetical will be replaced with a variable value for the current condition.  This allows the mappings file to be updated for each condition.
+For each condition, the mappings file will be updated with variable values.  Each instance of parenthetical text will be replaced with the matching variable's current value.
 
-For example, consider a mapping with a parenthetical for the variable `dragonColor`:
+For example, consider a mapping with parenthetical text for the variable `dragonColor`:
 
 `DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
 
-Also consider a conditions file with the same variable:
+Also consider a conditions file that specifies the same `dragonColor` variable:
 ```
 dragonColor
 red.spd
 gold.spd
 orange.spd
 ```
-Since the conditions file specifies 3 values for `dragonColor`, scene would be rendered 3 times.  Each time, a different value would be substituted for the parenthetical text `(dragonColor)` in the mapping.
+Since the conditions file specifies 3 values for `dragonColor`, the scene would be rendered 3 times.  Each time, a different value would be substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
