@@ -62,6 +62,13 @@ metalGroup   1     1
 ```
 See [[Conditions File Format]] for more about conditions files.
 
+Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
+
+#### Mappings
+parentheses
+scene DOM paths
+generic syntax
+generic elements
 
 #### Collada Mappings
 
