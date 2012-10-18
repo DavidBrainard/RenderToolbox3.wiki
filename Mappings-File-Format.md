@@ -14,12 +14,15 @@ Generic {
     DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
 }
 ```
-There are two mappings blocks, each begins with a name and is enclosed in `{}` braces.
+There are two mappings blocks, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one mapping.  The second block is named `Generic` and contains two mappings.  Block names determine how RenderToolbox3 interprets each mapping.
 
-The first block is named `Collada`.  Mappings inside this block will modify the Collada scene file.
-
-The second block is named `Generic`.  Mappings inside this block will modify the scene after it's been converted to the native format for a renderer.  One of the mappings in this block uses `()` parentheses to refer to a conditions file variable named `dragonColor`.
-
-
+#### Comments
+Any line that begins with a `%` character is ignored as a comment (except the first line).  For example:
+```
+Collada {
+    % don't swap camera handedness
+    %Camera:scale = -1 1 1
+}
+```
 
 This block can introduce scene elements that renderers know about, but Collada doesn't kn
