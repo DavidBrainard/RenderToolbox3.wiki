@@ -103,9 +103,7 @@ configure with `id:property.type`
 renderer-native vs generic scene elements.
 
 #### Conditions File (variables)
-The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.
-
-For each condition, the mappings file will be updated with variable values.  Each instance of parenthetical text will be replaced with the matching variable's current value.
+The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.  For each condition, parenthetical text will be replaced with values for the matching variables.
 
 For example, consider a mapping with parenthetical text for the variable `dragonColor`:
 
