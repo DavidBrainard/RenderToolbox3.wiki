@@ -2,7 +2,7 @@ Render Toolbox 3 is a set of Matlab tools that facilitate 3D scene rendering wit
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
 
-Above, the dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
+Above, a dragon scene was rendered with the PBRT renderer, 4 times, with the dragon's material as a variable.
 
 ## Workflow
 A typical Render Toolbox 3 workflow starts with scene **modeling**, continues with **batch processing** of the scene file, and finishes with **rendering** of the scene to produce images.  This requires a few different applications and files.
@@ -10,7 +10,7 @@ A typical Render Toolbox 3 workflow starts with scene **modeling**, continues wi
 #### Modeling
 Most scenes start life in a 3D modeling application, which allows the user to define a 3D scene which contains a camera, lights, shapes, and materials.  The modeling application also lets the user save a scene file.
 
-Render Toolbox 3 uses [Collada](https://collada.org/mediawiki/index.php/COLLADA) scene files.  Collada is an XML-based, open standard for specifying 3D models.
+Render Toolbox 3 uses [Collada](http://www.khronos.org/collada/) scene files.  Collada is an XML-based, open standard for specifying 3D models.
 
 [Blender](http://www.blender.org/) is a nice, open-source 3D modeling application that can export Collada files.  We developed Render Toolbox 3 with Blender in mind.
 
