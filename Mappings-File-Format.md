@@ -75,7 +75,7 @@ There are a few variations on this form, to be used in blocks with different nam
 There are three types of `right-hand value`:
 * **[Collada path]** A value enclosed in `[]` square braces should contain a Scene DOM path.  This value will be looked up in the Collada scene file.
 * **\<Adjustments path\>** A value enclosed in `<>` angle braces should contain a Scene DOM path.  This value will be looked up in the adjustments file for the current renderer.
-* **Constant** Unenclosed values will be treated as regular strings.
+* **Unenclosed** Unenclosed values will be treated as regular, constant strings.
 
 See [[Scene DOM Paths]] for more about Scene DOM paths.
 
@@ -91,7 +91,7 @@ There are 5 types of `operator`:
 There are two types of `left-hand target`:
 * **\<Adjustments path\>** A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` blocks.
 * **Unenclosed** Unenclosed targets are interpreted differently, depending on the block name:
-- **Collada** Target should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the Collada scene file.
-- **PBRT** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
-- **Mitsuba** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
-- **Generic** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  Only generic scene elements are allowed.
+  * **Collada** Target should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the Collada scene file.
+  * **PBRT** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
+  * **Mitsuba** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
+  * **Generic** Target should contain generic mappings syntax.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  Only generic scene elements are allowed.
