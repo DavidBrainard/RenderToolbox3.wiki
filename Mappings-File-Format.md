@@ -97,10 +97,12 @@ There are two types of `left-hand target`:
   * `Generic` target should use generic mappings syntax.  `right-hand value` will be applies to the adjustments file for the current renderer.  Only generic scene elements are allowed.
 
 #### Generic mappings syntax
-Convenience upon Scene DOM paths.
-delcare with `id:category:type`
-configure with `id:property.type`
-renderer-native vs generic scene elements.
+TODO
+Notes to self:
+* Convenience upon Scene DOM paths.
+* declare with `id:category:type`
+* configure with `id:property.type`
+* renderer-native vs generic scene elements.
 
 #### Conditions File (variables)
 The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.  For each condition, parenthetical text will be replaced with values for the matching variables.
