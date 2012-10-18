@@ -1,6 +1,6 @@
 RenderToolbox3 uses a "mappings file" to associate variables in a conditions file with parts of the scene. The mappings file should be a plain text file with mappings laid out in blocks.
 
-#### Layout
+## Layout
 A simple mappings file might look like this:
 ```
 Collada {
@@ -64,14 +64,48 @@ See [[Conditions File Format]] for more about conditions files.
 
 Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
 
-#### Mappings
-parentheses
-scene DOM paths
+## Mappings
+A "mapping" assigns a value to part of the scene.  Mappings generally have the form
+`left-hand-target` `operator` `right-hand-value`.
+There are a few variations on this form, to be used in blocks with different names.
+
+#### Parentheticals
+The `left-hand-target` and `right-hand-value` may contain named variables enclosed in `()` parentheses.  If a conditions file specifies a variable with the same name, the parenthetical will be replaced with a variable value.  The mappings file is reused this way, once per condition.
+
+For example, consider a mapping with a parenthetical for the variable `dragonColor`:
+`DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
+
+Also consider a conditions file with a variable named `dragonColor`:
+```
+dragonColor
+red.spd
+gold.spd
+orange.spd
+```
+The conditions file specifies 3 values for `dragonColor`.  The scene would be rendered 3 times, and each time a different value would be substituted for the parenthetical text `(dragonColor)`.
+
+#### `right-hand-value`
+[scene DOM path]
+<scene DOM path>
+constant
+
+#### `operator`
+=
++=
+-=
+*=
+/=
+
+#### Collada Mappings
+<scene DOM paths>
+generic syntax
+
+#### PBRT and Mitsuba Mappings
+<scene DOM paths>
 generic syntax
 generic elements
 
-#### Collada Mappings
-
 #### Generic Mappings
-
-#### PBRT and Mitsuba Mappings
+<scene DOM paths>
+generic syntax
+generic elements
