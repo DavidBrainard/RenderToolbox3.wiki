@@ -72,20 +72,24 @@ A "mapping" assigns a value to part of the scene.  Mappings generally have the f
 There are a few variations on this form, to be used in blocks with different names.
 
 #### Right-Hand Values
-There are three valid types of `right-hand value`:
+There are three types of `right-hand value`:
 * **[Collada path]** A value enclosed in `[]` square braces should contain a Scene DOM path.  This value will be looked up in the Collada scene file.
 * **\<adjustments path\>** A value enclosed in `<>` angle braces should contain a Scene DOM path.  This value will be looked up in the adjustments file for the current renderer.
 * **constant** Other values will be treated as regular strings.
 
+See [[Scene DOM Paths]] for more about Scene DOM paths.
+
 #### Operators
-There are 5 valid types of `operator`:
+There are 5 types of `operator`:
 * `=` assigns the `right-hand value` to the `left-hand target`.
 * `+=` adds the `right-hand value` to the `left-hand target`.
 * `-=` subtracts the `right-hand value` from the `left-hand target`.
 * `*=` multiplies the `right-hand value` with the `left-hand target`.
 * `/=` divides the `right-hand value` into the `left-hand target`.
 
-#### Left-Hand values
+#### Left-Hand targets
+There are two types of `left-hand target`:
+* **\<adjustments path\>** A value enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type is only valid for 
 
 #### Collada Mappings
 <scene DOM paths>
