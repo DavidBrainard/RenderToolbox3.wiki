@@ -38,11 +38,11 @@ A montage of 24 ["Color Checker"](http://www.babelcolor.com/main_level/ColorChec
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
 
-Above, the dragon scene was rendered with the PBRT renderer, 24 times, with the dragon's color as a variable.
+Above, a dragon scene was rendered with the PBRT renderer, 24 times, with the dragon's color as a variable.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
 
-Above, the dragon scene was rendered with the Mitsuba renderer, 24 times, with the dragon's color as a variable.
+Above, a dragon scene was rendered with the Mitsuba renderer, 24 times, with the dragon's color as a variable.
 
 ## Getting Started
 You can find instructions for [[Installing Render Toolbox 3]] and [[Getting Started]] here on the wiki.
