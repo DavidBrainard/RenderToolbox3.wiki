@@ -1,7 +1,7 @@
 The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the conditions file, and the renderer adjustments file.  It allows these files to exchange values, and allows the user to introduce new values.
 
 ## Layout
-The mappings file should be a plain text file with mappings laid out in blocks.  A mapping is a single line of text that modifies part of the scene.  A block incorporates one or more related mappings.
+The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A mapping is a single line of text that modifies part of the scene.  A block incorporates one or more related mappings.
 
 A simple mappings file might look like this:
 ```
@@ -16,7 +16,7 @@ Generic {
     DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
 }
 ```
-There are two blocks, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
+There are two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
 
 #### Comments
 Any line that begins with a `%` character is ignored as a comment.  For example:
