@@ -27,6 +27,22 @@ Collada {
 }
 ```
 
+#### Conditions File Variables
+Mappings may contain named variables enclosed in `()` parentheses.  These variables should match variables in the conditions file.  For each condition, parenthetical text will be replaced with matching variable values.
+
+For example, consider a **mapping** with parenthetical text for the variable `dragonColor`:
+
+`DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
+
+Also consider a conditions file that specifies the same `dragonColor` variable:
+```
+dragonColor
+red.spd
+gold.spd
+orange.spd
+```
+The conditions file specifies 3 values for `dragonColor`, so the scene would be rendered 3 times.  Each time, a different value would be substituted into the **mapping**, in place of the parenthetical text `(dragonColor)`.
+
 ## Blocks
 **Blocks** incorporate related **mappings**.  Block names help RenderToolbox3 to interpret **mappings** correctly.  Block groups allow users to activate and deactivate specific **blocks**.
 
@@ -102,22 +118,6 @@ RenderToolbox3 uses 2 types of `left-hand target`:
   * `Generic` target should use generic mappings syntax.  `right-hand value` will be applied to the adjustments file for the current renderer.  Only generic scene elements are allowed.
 
 See below for more about generic mappings syntax.
-
-#### Conditions File (variables)
-The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.  For each condition, parenthetical text will be replaced with matching variable values.
-
-For example, consider a **mapping** with parenthetical text for the variable `dragonColor`:
-
-`DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
-
-Also consider a conditions file that specifies the same `dragonColor` variable:
-```
-dragonColor
-red.spd
-gold.spd
-orange.spd
-```
-Since the conditions file specifies 3 values for `dragonColor`, the scene would be rendered 3 times.  Each time, a different value would be substituted into the **mapping**, in place of the parenthetical text `(dragonColor)`.
 
 ## Generic mappings syntax
 RenderToolbox3 defiens a "generic **mapping** syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` **blocks**.
