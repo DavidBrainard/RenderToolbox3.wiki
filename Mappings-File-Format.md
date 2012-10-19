@@ -43,6 +43,8 @@ orange.spd
 ```
 The conditions file specifies 3 values for `dragonColor`, so the scene would be rendered 3 times.  Each time, a different value would be substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
 
+See [[Conditions File Format]] for more about conditions files.
+
 ## Blocks
 Blocks incorporate related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Block can also have **groups**, which allow users to activate and deactivate specific blocks.
 
@@ -77,12 +79,10 @@ Here there are 2 pairs of blocks: one pair uses the group name `plasticGroup` an
 
 The 4 blocks could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
 ```
-groupName    foo   bar
-metalGroup   0     1
-metalGroup   1     1
+groupName
+metalGroup
+metalGroup
 ```
-See [[Conditions File Format]] for more about conditions files.
-
 Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
 
 ## Mappings
