@@ -17,7 +17,7 @@ git://github.com/ydnality/pbrt-v2-spectral.git
 The pbrt-v2-spectral source code has been modified from the [official](https://github.com/mmp/pbrt-v2) PBRT source code in a few ways:
 * It samples the spectrum in the range 395-705nm.
 * It uses 31 spectrum samples instead of RGB colors.
-* It writes output files in a custom, multi-spectral `.dat.` format.
+* It writes output files in a custom, multi-spectral `.dat` format.
 
 #### Build pbrt-v2-spectral
 Once you have the source code, there are a few ways to build pbrt-v2-spectral.  `README_BUILDING.txt` describes a few, including `make`, [SCons](http://www.scons.org/) and [XCode](https://developer.apple.com/xcode/).  It is located with the source code here:
@@ -36,7 +36,6 @@ When you succeed in building pbrt-v2-spectral, you should end up with a `pbrt` e
 ```
 (path-to-pbrt/pbrt-v2-spectral)/src/build/Products/pbrt
 ```
- 
 Remember this location when you go to install RenderToolbox3.
 
 ## Mitsuba
