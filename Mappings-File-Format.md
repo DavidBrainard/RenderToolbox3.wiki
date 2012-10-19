@@ -31,9 +31,9 @@ Collada {
 Mappings may contain named variables enclosed in `()` parentheses.  These variables should match variables in the conditions file.  For each condition, parenthetical text will be replaced with matching variable values.
 
 For example, consider a mapping with parenthetical text for the variable `dragonColor`:
-
-`DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
-
+```
+DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
+```
 Also consider a conditions file that specifies the same `dragonColor` variable:
 ```
 dragonColor
