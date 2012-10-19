@@ -49,7 +49,7 @@ Also note that as of Mitsuba 0.4, Mitsuba can write multi-spectral output files!
 Section 4 of the Mitsuba reference manual contains detailed instructions for building Mitsuba, on various platforms.  RenderToolbox3 makes a few minor modifications to the build process.
 
 ##### setup.py
-Setion 4.1.1 has you choose a platform-specific configuration script, and copy with the name `setup.py`.  In `setup.py`:
+Setion 4.1.1 has you choose a platform-specific configuration script, and copy it with the name `setup.py`.  In `setup.py`:
 * In the definition of `CCFLAGS`, find the flag `-DSPECTRUM_SAMPLES`.  Edit it to read `-DSPECTRUM_SAMPLES=31`.  This enables rendering with sampled spectra instead of RGB colors.
 * In the definitions of `CCFLAGS` and `LINKFLAGS`, make sure any system paths point to the correct locations.  On OS X, this might mean changing `'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk'` to something like `/Developer/SDKs/MacOSX10.6.sdk`.
 
