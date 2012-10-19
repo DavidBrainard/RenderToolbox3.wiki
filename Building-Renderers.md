@@ -29,7 +29,7 @@ On OS X, the easiest way to build is with the XCode project, located in the same
 (path-to-pbrt/pbrt-v2-spectral)/src/pbrt.xcodeproj
 ```
 
-On Linux and OS X, the `make` utility should work, but may require some system configuration in teh `Makefile`.  We, the developers of RenderToolbox3, haven't tried method.
+On Linux and OS X, the `make` utility should work, but may require some system configuration in the `Makefile`.  We, the developers of RenderToolbox3, haven't tried this method, much.
 
 #### Output
 When you succeed in building pbrt-v2-spectral, you should end up with a `pbrt` executable in some folder such as 
