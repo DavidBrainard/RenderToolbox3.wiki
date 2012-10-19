@@ -18,6 +18,18 @@ Generic {
 ```
 There are two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
 
+#### Comments
+Any line that begins with a `%` character is ignored as a comment.  For example:
+```
+Collada {
+    % on second thought, don't swap camera handedness
+    %Camera:scale = -1 1 1
+}
+```
+
+## Blocks
+**Blocks** incorporate related **mappings**.  Block names help RenderToolbox3 to interpret **mappings** correctly.  Block groups allow users to activate and deactivate specific **blocks**.
+
 #### Block Names
 **Block** names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid **block** names:
 * `Collada` **mappings** modify the Collada scene file.
@@ -56,15 +68,6 @@ metalGroup   1     1
 See [[Conditions File Format]] for more about conditions files.
 
 **Blocks** with no group name are always used.  If the conditions file does not specify a `groupName` variable, all **blocks** are used.
-
-#### Comments
-Any line that begins with a `%` character is ignored as a comment.  For example:
-```
-Collada {
-    % on second thought, don't swap camera handedness
-    %Camera:scale = -1 1 1
-}
-```
 
 ## Mappings
 A **mapping** applies a value to part of the scene.  **Mappings** generally have the form:
