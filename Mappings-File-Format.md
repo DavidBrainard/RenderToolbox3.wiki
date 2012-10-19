@@ -120,7 +120,7 @@ RenderToolbox3 uses 2 types of `left-hand target`:
 See below for more about generic mappings syntax.
 
 ## Generic mappings syntax
-RenderToolbox3 defiens a "generic mapping syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` blocks.
+RenderToolbox3 defiens a "generic mapping syntax" for use in `left-hand targets`, which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` blocks.
 
 Generic mappings can declare scene elements, or configure existing elements.  A declaration must take the following form:
 ```
