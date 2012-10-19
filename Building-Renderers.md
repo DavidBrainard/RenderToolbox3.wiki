@@ -15,7 +15,7 @@ Or you can read on and try to build the renderers from source.
 
 Note that Mitsuba is distributed with the version control tool [Mercurial](http://mercurial.selenic.com/), and built with the open-source tool [SCons](http://www.scons.org/).
 
-Also note that as of Mitsuba 0.4, Mitsuba can write multi-spectral output files!  So there is no need to 
+Also note that as of Mitsuba 0.4, Mitsuba can write multi-spectral output files!  So it works with RenderToolbox3 almost off-the-shelf.
 
 #### Build Modifications
 Section 4 of the Mitsuba reference manual contains detailed instructions for building Mitsuba, on various platforms.  RenderToolbox3 makes a few minor modifications to the build process.
