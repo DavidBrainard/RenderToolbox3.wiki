@@ -90,7 +90,7 @@ RenderToolbox3 uses 5 types of `operator`:
 * `+=` adds the `right-hand value` to the `left-hand target`.
 * `-=` subtracts the `right-hand value` from the `left-hand target`.
 * `*=` multiplies the `right-hand value` with the `left-hand target`.
-* `/=` divides the `right-hand value` into the `left-hand target`.
+* `/=` divides the `left-hand target` by the `right-hand value`.
 
 #### Left-Hand targets
 RenderToolbox3 uses 2 types of `left-hand target`:
