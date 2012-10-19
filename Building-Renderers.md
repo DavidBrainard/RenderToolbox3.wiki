@@ -52,7 +52,7 @@ scons -j n
 ```
 where `n` is the number of processor cores you want to use for the build process.
 
-Building with SCons is notoriously slow, so go make some tea.
+Scons works well, but it's notoriously slow.  So go make some tea or compose an opera.
 
 When SCons is finished, you should see
 ```
