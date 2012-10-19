@@ -41,7 +41,7 @@ Remember this location when you go to install RenderToolbox3.
 ## Mitsuba
 [Mitsuba](http://www.mitsuba-renderer.org/) is another physically based renderer.  The Mitsuba documentation is excellent, and includes detailed instructions for building the renderer from source.  Here is a link to the Mitsuba [reference manual](http://www.mitsuba-renderer.org/docs.html).
 
-Note that Mitsuba is distributed with the version control tool [Mercurial](http://mercurial.selenic.com/), and built with the open-source tool [SCons](http://www.scons.org/).
+Note that Mitsuba is distributed with the version control tool [Mercurial](http://mercurial.selenic.com/), and built with the build tool [SCons](http://www.scons.org/).
 
 Also note that as of Mitsuba 0.4, Mitsuba can write multi-spectral output files!  So it works with RenderToolbox3 almost off-the-shelf.
 
