@@ -10,19 +10,35 @@ Or you can read on and try to build the renderers from source.
 #### Get pbrt-v2-spectral
 pbrt-v2-spectral is hosted at GitHub.  You can download the source in .zip format [here](https://github.com/ydnality/pbrt-v2-spectral/zipball/master).
 
-You can also use the version control tool [Git](http://git-scm.com/) to clone the pbrt-v2-spectral repository here:
+You can also use the version control tool [Git](http://git-scm.com/) to clone the pbrt-v2-spectral repository from here:
 ```
-https://github.com/ydnality/pbrt-v2-spectral.git
+git://github.com/ydnality/pbrt-v2-spectral.git
 ```
-
-
+The pbrt-v2-spectral source code has been modified from the [official](https://github.com/mmp/pbrt-v2) PBRT source code in a few ways:
+* It samples the spectrum in the range 395-705nm.
+* It uses 31 spectrum samples instead of RGB colors.
+* It writes output files in a custom, multi-spectral `.dat.` format.
 
 #### Build pbrt-v2-spectral
-* I used XCode
-* make should also work
+Once you have the source code, there are a few ways to build pbrt-v2-spectral.  `README_BUILDING.txt` describes a few, including `make`, [SCons](http://www.scons.org/) and [XCode](https://developer.apple.com/xcode/).  It is located with the source code here:
+```
+(path-to-pbrt/pbrt-v2-spectral)/src/README_BUILDING.txt
+```
+
+
+On OS X, the easiest way to build is with the XCode project, located in the same folder.
+```
+(path-to-pbrt/pbrt-v2-spectral)/src/pbrt.xcodeproj
+```
+
+On Linux and OS X, the `make` utility should work, but may require some system configuration.  We, the developers of RenderToolbox3, haven't tried method.
 
 #### Output
-* remember where you put the pbrt executable
+When you succeed in building pbrt-v2-spectral, you should end up with a `pbrt` executable in some folder such as 
+```
+(path-to-pbrt/pbrt-v2-spectral)/src/build/Products/pbrt
+``` 
+Remember this location when you go to install RenderToolbox3.
 
 ## Mitsuba
 [Mitsuba](http://www.mitsuba-renderer.org/) is another physically based renderer.  The Mitsuba documentation is excellent, and includes detailed instructions for building the renderer from source.  Here is a link to the Mitsuba [reference manual](http://www.mitsuba-renderer.org/docs.html).
