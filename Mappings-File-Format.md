@@ -163,4 +163,6 @@ myLight:light:directional
 myLight:intensity.spectrum = mySpectrum.spd
 
 ```
-The words `material`, `ward`, `alphaU`, and `float` are all defined as part of the RenderToolbox3 generic Ward material.  Likewise, the words `light`, `directional`, `intensity`, and `spectrum` are all defined as part of the RenderToolbox3 generic directional light source.
+The words `material`, `ward`, `alphaU`, and `float` are all defined as part of the RenderToolbox3 generic Ward material.
+
+Likewise, the words `light`, `directional`, `intensity`, and `spectrum` are all defined as part of the RenderToolbox3 generic directional light source.
