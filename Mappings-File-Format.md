@@ -1,7 +1,7 @@
 The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the conditions file, and the renderer adjustments file.  It allows these files to exchange values, and allows the user to introduce new values.
 
 ## Layout
-The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A **mapping** is a single line of text that modifies part of the scene.  A **block** incorporates one or more related **mappings**.
+The mappings file should be a plain text file with mappings laid out in blocks.  A mapping is a single line of text that modifies part of the scene.  A block incorporates one or more related mappings.
 
 A simple mappings file might look like this:
 ```
@@ -16,7 +16,7 @@ Generic {
     DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
 }
 ```
-There are two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
+There are two blocks, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
 
 #### Comments
 Any line that begins with a `%` character is ignored as a comment.  For example:
@@ -30,7 +30,7 @@ Collada {
 #### Conditions File Variables
 Mappings may contain named variables enclosed in `()` parentheses.  These variables should match variables in the conditions file.  For each condition, parenthetical text will be replaced with matching variable values.
 
-For example, consider a **mapping** with parenthetical text for the variable `dragonColor`:
+For example, consider a mapping with parenthetical text for the variable `dragonColor`:
 
 `DragonMaterial-material:diffuseReflectance.spectrum` `=` `(dragonColor)`
 
@@ -41,24 +41,24 @@ red.spd
 gold.spd
 orange.spd
 ```
-The conditions file specifies 3 values for `dragonColor`, so the scene would be rendered 3 times.  Each time, a different value would be substituted into the **mapping**, in place of the parenthetical text `(dragonColor)`.
+The conditions file specifies 3 values for `dragonColor`, so the scene would be rendered 3 times.  Each time, a different value would be substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
 
 ## Blocks
-**Blocks** incorporate related **mappings**.  Block names help RenderToolbox3 to interpret **mappings** correctly.  Block groups allow users to activate and deactivate specific **blocks**.
+Blocks incorporate related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Block can also have **groups**, which allow users to activate and deactivate specific blocks.
 
 #### Block Names
-**Block** names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid **block** names:
-* `Collada` **mappings** modify the Collada scene file.
-* `PBRT` **mappings** modify the the PBRT scene adjustments file.
-* `Mitsuba` **mappings** modify the the Mitsuba scene adjustments file.
-* `Generic` **mappings** modify the scene adjustments file for either renderer.  A few [[Generic Scene Elements]] are defined in RenderToolbox3.
+Block names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid block names:
+* `Collada` mappings modify the Collada scene file.
+* `PBRT` mappings modify the the PBRT scene adjustments file.
+* `Mitsuba` mappings modify the the Mitsuba scene adjustments file.
+* `Generic` mappings modify the scene adjustments file for either renderer.  A few [[Generic Scene Elements]] are defined in RenderToolbox3.
 
-**Blocks** with any other names will go unused.
+Blocks with any other names will go unused.
 
-`PBRT`, `Mitsuba`, and `Generic` **blocks** can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  **Mappings** in these **blocks** apply to on the [[Adjustments File]] for the current renderer.
+`PBRT`, `Mitsuba`, and `Generic` blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  Mappings in these blocks apply to on the [[Adjustments File]] for the current renderer.
 
 #### Block Groups
-**Blocks** can belong to named groups.  Group names allow related **blocks** to be selected, and other **blocks** to be ignored.  The group name must follow the **block** name:
+Blocks can belong to named groups.  Group names allow related blocks to be selected, and other blocks to be ignored.  The group name must follow the block name:
 ```
 PBRT plasticGroup {
     % specify PBRT-style plastic material stuff
@@ -73,9 +73,9 @@ Mitsuba metalGroup {
     % specify Mitsuba-style material stuff
 }
 ```
-Here there are 2 pairs of **blocks**: one pair uses the group name `plasticGroup` and the other uses the name `metalGroup`.
+Here there are 2 pairs of blocks: one pair uses the group name `plasticGroup` and the other uses the name `metalGroup`.
 
-The 4 **blocks** could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
+The 4 blocks could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
 ```
 groupName    foo   bar
 metalGroup   0     1
@@ -83,10 +83,10 @@ metalGroup   1     1
 ```
 See [[Conditions File Format]] for more about conditions files.
 
-**Blocks** with no group name are always used.  If the conditions file does not specify a `groupName` variable, all **blocks** are used.
+Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
 
 ## Mappings
-A **mapping** applies a value to part of the scene.  **Mappings** generally have the form:
+A mapping applies a value to part of the scene.  Mappings generally have the form:
 
 `left-hand target` `operator` `right-hand value`
 
@@ -110,8 +110,8 @@ RenderToolbox3 uses 5 types of `operator`:
 
 #### Left-Hand targets
 RenderToolbox3 uses 2 types of `left-hand target`:
-* `<Adjustments path>` A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` **blocks**.
-* Unenclosed targets are interpreted differently, depending on the **block** name:
+* `<Adjustments path>` A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` blocks.
+* Unenclosed targets are interpreted differently, depending on the block name:
   * `Collada` target should be a Scene DOM path.  `right-hand value` applies to the Collada scene file.
   * `PBRT` target should use generic mappings syntax.  `right-hand value` applies to the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
   * `Mitsuba` target should use generic mappings syntax.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
@@ -120,9 +120,9 @@ RenderToolbox3 uses 2 types of `left-hand target`:
 See below for more about generic mappings syntax.
 
 ## Generic mappings syntax
-RenderToolbox3 defiens a "generic **mapping** syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` **blocks**.
+RenderToolbox3 defiens a "generic mapping syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` blocks.
 
-Generic **mappings** can declare scene elements, or configure existing elements.  A declaration must take the following form:
+Generic mappings can declare scene elements, or configure existing elements.  A declaration must take the following form:
 ```
 id:category:type
 ```
