@@ -96,13 +96,53 @@ RenderToolbox3 uses 2 types of `left-hand target`:
   * `Mitsuba` target should use generic mappings syntax.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
   * `Generic` target should use generic mappings syntax.  `right-hand value` will be applied to the adjustments file for the current renderer.  Only generic scene elements are allowed.
 
+See below for more about generic mappings syntax.
+
 #### Generic mappings syntax
-TODO
-Notes to self:
-* Convenience upon Scene DOM paths.
-* declare with `id:category:type`
-* configure with `id:property.type`
-* renderer-native vs generic scene elements.
+RenderToolbox3 defiens a "generic **mapping** syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in `PBRT`, `Mitsuba`, and `Generic` **blocks**.
+
+Generic **mappings** can declare scene elements, or configure existing elements.  A declaration must take the following form:
+```
+id:category:type
+```
+Where ``id`` is a unique identifier of the new scene element, ``category`` is the name of a broad class of scene elements, like "Material" or "emitter", and `type` is a specific kind of scene element, like "plastic" or "directional".
+
+Declarations should not use an `operator` or `right-hand value`.
+
+A scene element configuration must take the following form:
+```
+id:property:type
+```
+Where `id` is the unique identifier of an existing scene element, ``property`` is the name of a property that the element exposes, such as "roughness" or "irradiance", and ``type`` is a value-type that is allowed for the named property, such as "float" or "spectrum".
+
+Configurations should be followed by an `operator` and a `right-hand value`.
+
+Inside a `PBRT` block, generic mappings may use `category`, `property`, and `type` names that only PBRT knows about.  For example, these generic mappings would declare and configure a new PBRT material:
+```
+myMaterial:Material:plastic
+myMaterial:roughness.float = 0.2
+```
+The words `Material`, `plastic`, `roughness`, and `float` are all native to PBRT's scene file format.
+
+Likewise, inside a `Mitsuba` block, generic mappings may use `category`, `property`, and `type` names that only Mitsuba knows about.  For example, these generic mappings would declare and configure a new Mitsuba light source:
+```
+myLight:emitter:directional
+myLight:irradiance.spectrum = mySpectrum.spd
+```
+The words `emitter`, `directional`, `irradiance`, and `spectrum` are all native to Mitsuba's scene file format.
+
+Inside a `Generic` block, generic mappings must use `category`, `property`, and `type` names that are defined in RenderToolbox3'sn  [[Generic Scene Elements]].  For example, these generic mappings would declare and configure a new material and light source, for use with either renderer:
+```
+% a generic anisotropic Ward material
+myMaterial:material:ward
+myMaterial:alphaU.float = 0.1
+
+% a generic directional light
+myLight:light:directional
+myLight:intensity.spectrum = mySpectrum.spd
+
+```
+The words `material`, `ward`, `alphaU`, and `float` are all defined as part of the RenderToolbox3 generic Ward material.  Likewise, the words `light`, `directional`, `intensity`, and `spectrum` are all defined as part of the RenderToolbox3 generic directional light source.
 
 #### Conditions File (variables)
 The `left-hand target` and `right-hand value` may contain named variables enclosed in `()` parentheses.  These variables should match the variables in the conditions file.  For each condition, parenthetical text will be replaced with matching variable values.
