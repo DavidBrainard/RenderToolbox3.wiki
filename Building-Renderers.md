@@ -39,7 +39,7 @@ Near the top, find `SPECTRUM_MIN_WAVELENGTH` and `SPECTRUM_MAX_WAVELENGTH`, and 
 
 That should do it.
 
-##### Output
+#### Output
 Once you've been through the steps in Section 4 of the reference manual, you should be able to build Mitsuba.  In a terminal, you can type
 ```
 cd (path-to-mitsuba)
