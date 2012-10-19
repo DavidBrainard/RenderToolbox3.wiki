@@ -5,10 +5,17 @@ If you use OS X 10.6 or higher, you can get pre-built renderers from the RenderT
 Or you can read on and try to build the renderers from source.
 
 ## PBRT
-[PBRT](http://www.pbrt.org/index.php) a physically-based renderer.  By default, PBRT doesn't write multi-spectral outuput files, so RenderToolbox3 uses a special variation on PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  Thanks to Andy Lin and others at Stanfort University for making pbrt-v2-spectral available.
+[PBRT](http://www.pbrt.org/index.php) a physically-based renderer.  By default, PBRT can't write multi-spectral outuput files, so RenderToolbox3 uses a special variation on PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  Thanks to Andy Lin and others at Stanford University for making pbrt-v2-spectral available.
 
 #### Get pbrt-v2-spectral
-get git
+pbrt-v2-spectral is hosted at GitHub.  You can download the source in .zip format [here](https://github.com/ydnality/pbrt-v2-spectral/zipball/master).
+
+You can also use the version control tool [Git](http://git-scm.com/) to clone the pbrt-v2-spectral repository here:
+```
+https://github.com/ydnality/pbrt-v2-spectral.git
+```
+
+
 
 #### Build pbrt-v2-spectral
 * I used XCode
