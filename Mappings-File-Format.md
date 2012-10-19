@@ -17,18 +17,18 @@ Generic {
 There are two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
 
 #### Block Names
-**Block** names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid block names:
-* `Collada` mappings modify the Collada scene file.  This is the first step in batch processing.
-* `PBRT` mappings modify the the PBRT scene adjustments file.
-* `Mitsuba` mappings modify the the Mitsuba scene adjustments file.
-* `Generic` mappings modify the scene adjustments file for either renderer.  A few [[Generic Scene Elements]] are defined in RenderToolbox3.
+**Block** names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid **block** names:
+* `Collada` **mappings** modify the Collada scene file.  This is the first step in batch processing.
+* `PBRT` **mappings** modify the the PBRT scene adjustments file.
+* `Mitsuba` **mappings** modify the the Mitsuba scene adjustments file.
+* `Generic` **mappings** modify the scene adjustments file for either renderer.  A few [[Generic Scene Elements]] are defined in RenderToolbox3.
 
-Mappings in a block with any other name will go unused.
+**Blocks** with any other names will go unused.
 
-`PBRT`, `Mitsuba`, and `Generic` blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  These mappings apply to on the [[Adjustments File]] for the current renderer.
+`PBRT`, `Mitsuba`, and `Generic` **blocks** can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  **Mappings** in these **blocks** apply to on the [[Adjustments File]] for the current renderer.
 
 #### Block Groups
-**Blocks** can belong to named groups.  Group names allow related blocks to be selected, and other blocks to be ignored.  The group name must follow the block name:
+**Blocks** can belong to named groups.  Group names allow related **blocks** to be selected, and other **blocks** to be ignored.  The group name must follow the **block** name:
 ```
 PBRT plasticGroup {
     % specify PBRT-style plastic material stuff
@@ -43,9 +43,9 @@ Mitsuba metalGroup {
     % specify Mitsuba-style material stuff
 }
 ```
-Here there are 2 pairs of blocks: one pair uses the group name `plasticGroup` and the other uses the name `metalGroup`.
+Here there are 2 pairs of **blocks**: one pair uses the group name `plasticGroup` and the other uses the name `metalGroup`.
 
-The 4 blocks could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
+The 4 **blocks** could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
 ```
 groupName    foo   bar
 metalGroup   0     1
@@ -53,7 +53,7 @@ metalGroup   1     1
 ```
 See [[Conditions File Format]] for more about conditions files.
 
-Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
+**Blocks** with no group name are always used.  If the conditions file does not specify a `groupName` variable, all **blocks** are used.
 
 #### Comments
 Any line that begins with a `%` character is ignored as a comment.  For example:
@@ -65,7 +65,7 @@ Collada {
 ```
 
 ## Mappings
-A **mapping** applies a value to part of the scene.  Mappings generally have the form:
+A **mapping** applies a value to part of the scene.  **Mappings** generally have the form:
 
 `left-hand target` `operator` `right-hand value`
 
@@ -90,7 +90,7 @@ RenderToolbox3 uses 5 types of `operator`:
 #### Left-Hand targets
 RenderToolbox3 uses 2 types of `left-hand target`:
 * **\<Adjustments path\>** A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` **blocks**.
-* **Unenclosed** targets are interpreted differently, depending on the block name:
+* **Unenclosed** targets are interpreted differently, depending on the **block** name:
   * `Collada` target should be a Scene DOM path.  `right-hand value` applies to the Collada scene file.
   * `PBRT` target should use generic mappings syntax.  `right-hand value` applies to the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
   * `Mitsuba` target should use generic mappings syntax.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
@@ -118,4 +118,4 @@ red.spd
 gold.spd
 orange.spd
 ```
-Since the conditions file specifies 3 values for `dragonColor`, the scene would be rendered 3 times.  Each time, a different value would be substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
+Since the conditions file specifies 3 values for `dragonColor`, the scene would be rendered 3 times.  Each time, a different value would be substituted into the **mapping**, in place of the parenthetical text `(dragonColor)`.
