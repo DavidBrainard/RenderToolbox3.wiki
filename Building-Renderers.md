@@ -24,8 +24,6 @@ Once you have the source code, there are a few ways to build pbrt-v2-spectral.  
 ```
 (path-to-pbrt/pbrt-v2-spectral)/src/README_BUILDING.txt
 ```
-
-
 On OS X, the easiest way to build is with the XCode project, located in the same folder.
 ```
 (path-to-pbrt/pbrt-v2-spectral)/src/pbrt.xcodeproj
@@ -37,7 +35,8 @@ On Linux and OS X, the `make` utility should work, but may require some system c
 When you succeed in building pbrt-v2-spectral, you should end up with a `pbrt` executable in some folder such as 
 ```
 (path-to-pbrt/pbrt-v2-spectral)/src/build/Products/pbrt
-``` 
+```
+ 
 Remember this location when you go to install RenderToolbox3.
 
 ## Mitsuba
