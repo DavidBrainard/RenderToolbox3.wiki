@@ -122,7 +122,7 @@ See below for more about generic mappings syntax.
 ## Generic mappings syntax
 RenderToolbox3 defiens a "generic mapping syntax" which is easier to use than Scene DOM paths.  Generic syntax is allowed in the `left-hand target` of `PBRT`, `Mitsuba`, and `Generic` blocks.
 
-Generic mappings can declare scene elements, or configure existing elements.  A declaration must take the following form:
+Generic mappings can **declare** scene elements, or **configure** existing elements.  A **declaration** must take the following form:
 ```
 id:category:type
 ```
@@ -130,7 +130,7 @@ Where ``id`` is a unique identifier of the new scene element, ``category`` is th
 
 Declarations should not use an `operator` or `right-hand value`.
 
-A scene element configuration must take the following form:
+A scene element **configuration** must take the following form:
 ```
 id:property:type
 ```
