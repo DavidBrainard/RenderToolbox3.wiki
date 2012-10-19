@@ -4,14 +4,62 @@ If you use OS X 10.6 or higher, you can get pre-built renderers from the RenderT
 
 Or you can read on and try to build the renderers from source.
 
-## Mitsuba
-* official docs are goood
-* get SCons
-* steps I took
-* remember where you put Mitsuba.app
-
 ## PBRT
 * pbrt-v2-spectral from Andy
 * I used XCode
 * make might also work
 * remember where you put the pbrt executable
+
+## Mitsuba
+[Mitsuba](http://www.mitsuba-renderer.org/) is another physically based renderer.  The Mitsuba documentation is excellent, and includes detailed instructions for building the renderer from source.  Here is a link to the Mitsuba [reference manual](http://www.mitsuba-renderer.org/docs.html).
+
+Note that Mitsuba is distributed with the version control tool [Mercurial](http://mercurial.selenic.com/), and built with the open-source tool [SCons](http://www.scons.org/).
+
+Also note that as of Mitsuba 0.4, Mitsuba can write multi-spectral output files!  So there is no need to 
+
+#### Build Modifications
+Section 4 of the Mitsuba reference manual contains detailed instructions for building Mitsuba, on various platforms.  RenderToolbox3 makes a few minor modifications to the build process.
+
+##### setup.py
+Setion 4.1.1 has you choose a platform-specific configuration script, and copy with the name `setup.py`.  In `setup.py`:
+* In the definition of `CCFLAGS`, find the flag `-DSPECTRUM_SAMPLES`.  Edit it to read `-DSPECTRUM_SAMPLES=31`.  This enables rendering with sampled spectra instead of RGB colors.
+* In the definitions of `CCFLAGS` and `LINKFLAGS`, make sure any system paths point to the correct locations.  On OS X, this might mean changing `'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk'` to something like `/Developer/SDKs/MacOSX10.6.sdk`.
+
+##### spectrum.h (optional)
+By default, Mitusba samples the spectrum in the 360-830nm range .  This should work fine.  But you may wish to use a smaller range, to get a different tradeoff between rendering time and sample resolution.  The pre-built Mitsuba on the downloads page uses the range 395-705nm.  To do the same, edit `spectrum.h`, which you can find in 
+```
+(path-to-mitsuba)/include/mitsuba/core/spectrum.h
+```
+
+Near the top, find `SPECTRUM_MIN_WAVELENGTH` and `SPECTRUM_MAX_WAVELENGTH`, and edit them to read
+```
+#define SPECTRUM_MIN_WAVELENGTH   395
+#define SPECTRUM_MAX_WAVELENGTH   705
+```
+
+That should do it.
+
+##### Output
+Once you've been through the steps in Section 4 of the reference manual, you should be able to build Mitsuba.  In a terminal, you can type
+```
+cd (path-to-mitsuba)
+scons
+```
+or
+```
+cd (path-to-mitsuba)
+scons -j n
+```
+where `n` is the number of processor cores you want to use for the build process.
+
+Building with SCons is notoriously slow, so go make some tea.
+
+When SCons is finished, you should see
+```
+scons: done building targets.
+```
+This should result in a new Mitsuba executable or app bundle.  On OS X, it would be
+```
+(path-to-mitsuba)/Mitsuba.app
+```
+Remember this location when you go to install RenderToolbox3.
