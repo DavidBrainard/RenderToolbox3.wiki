@@ -51,7 +51,7 @@ Section 4 of the Mitsuba reference manual contains detailed instructions for bui
 ##### setup.py
 Setion 4.1.1 has you choose a platform-specific configuration script, and copy it with the name `setup.py`.  In `setup.py`:
 * In the definition of `CCFLAGS`, find the flag `-DSPECTRUM_SAMPLES`.  Edit it to read `-DSPECTRUM_SAMPLES=31`.  This enables rendering with sampled spectra instead of RGB colors.
-* In the definitions of `CCFLAGS` and `LINKFLAGS`, make sure any system paths point to the correct locations.  On OS X, this might mean changing `'/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk'` to something like `/Developer/SDKs/MacOSX10.6.sdk`.
+* In the definitions of `CCFLAGS` and `LINKFLAGS`, make sure any system paths point to the correct locations.  On OS X, this might mean changing `/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk` to something like `/Developer/SDKs/MacOSX10.6.sdk`.
 
 ##### spectrum.h (optional)
 By default, Mitusba samples the spectrum in the 360-830nm range .  This should work fine.  But you may wish to use a smaller range, to get a different tradeoff between rendering time and sample resolution.  The pre-built Mitsuba on the downloads page uses the range 395-705nm.  To do the same, edit `spectrum.h`, which you can find in 
