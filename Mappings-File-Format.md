@@ -16,7 +16,7 @@ Generic {
     DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
 }
 ```
-There are two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
+This file has two **blocks**, each begins with a name and is enclosed in `{}` braces.  The first block is named `Collada` and contains one **mapping**.  The second block is named `Generic` and contains two **mappings**.  Block names determine how RenderToolbox3 interprets each mapping.
 
 #### Comments
 Any line that begins with a `%` character is ignored as a comment.  For example:
