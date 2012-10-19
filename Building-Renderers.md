@@ -1,4 +1,4 @@
-RenderToolbox3 uses sampled spectra instead of RGB colors.  This improves rendering accuracy, but requires the renderers to be build from source with a few modifications.
+RenderToolbox3 uses sampled spectra instead of RGB colors.  This improves rendering accuracy, but requires the renderers to be built from source with a few modifications.
 
 If you use OS X 10.6 or higher, you can get pre-built renderers from the RenderToolbox3 [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page.
 
