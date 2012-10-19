@@ -80,7 +80,7 @@ Here there are 2 pairs of blocks: one pair uses the group name `plasticGroup` an
 The 4 blocks could be switched on and off in pairs, with a conditions file that specifies a `groupName` variable:
 ```
 groupName
-metalGroup
+plasticGroup
 metalGroup
 ```
 Blocks with no group name are always used.  If the conditions file does not specify a `groupName` variable, all blocks are used.
