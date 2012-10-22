@@ -28,7 +28,7 @@ RenderToolbox3 uses 5 types of `operator`:
 * `/=` divides the `left-hand target` by the `right-hand value`.
 
 #### Left-Hand targets
-RenderToolbox3 uses 2 types of `left-hand target`:
+RenderToolbox3 uses 2 types of `left-hand target`.  The interpretation of the target depends on the [mappings file](Mappings File Format) block that contains the mapping.
 * `<Adjustments path>` A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` blocks.
 * Unenclosed targets are interpreted differently, depending on the block name:
   * `Collada` target should be a Scene DOM path.  `right-hand value` applies to the Collada scene file.
@@ -39,7 +39,7 @@ RenderToolbox3 uses 2 types of `left-hand target`:
 See below for more about generic mappings syntax.
 
 ## Generic Mappings
-RenderToolbox3 defines a "generic mapping" syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in the `left-hand target` of `PBRT`, `Mitsuba`, and `Generic` blocks.
+RenderToolbox3 defines a "generic mapping" syntax which is easier to use than Scene DOM paths.  Generic mapping syntax is allowed in the `left-hand target` of mappings contained in `PBRT`, `Mitsuba`, and `Generic` blocks of the [mappings file](Mappings File Format).
 
 Generic mappings can **declare** scene elements, or **configure** existing elements.  A **declaration** must take the following form:
 ```
