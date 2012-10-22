@@ -12,7 +12,7 @@ git@github.com:DavidBrainard/RenderToolbox3.git
 
 Either way, remember where you put the code.  This is your `path-to-RenderToolbox3`.
 
-#### Required Applications and Libraries.
+#### Required Applications and Libraries
 #####Renderers
 RenderToolbox3 uses the physically-based renderers PBRT and Mitsuba.  These are separate open-source projects, that do not run in Matlab.
 
@@ -20,17 +20,17 @@ If you're using OS X 10.6 or later, you can download pre-built versions of the r
 
 Otherwise, see [[Building Renderers]] for more about how to build the renderers from source.
 
-Once you have the renderers, remember where you put them.  These will be your `path-to-PBRT` and `path-to-Mitsuba`
+Once you have the renderers, remember where you put them.  These will be your `path-to-PBRT` and `path-to-Mitsuba`.
 
 ##### Psychophysics Toolbox
 RenderToolbox3 uses a few functions from the [Psychophysics Toolbox](http://www.psychtoolbox.org/), aka Psychtoolbox.  You can download Psychtoolbox with the [official instructions](http://www.psychtoolbox.org/PsychtoolboxDownload), or from the Psychtoolbox [GitHub site](https://github.com/kleinerm/Psychtoolbox-3).
 
-Psychtoolbox is a large project which includes several intricate Mex-functions.  These might not work with all platforms, and might be difficult to build.  Don't worry about these.  RenderToolbox3 only uses a few .m functions and .mat data files from Psychtoolbox.  These are located in the folders:
+Psychtoolbox is a large project which includes several intricate mex-functions.  These might not work with all platforms, and might be difficult to build.  Don't worry about these.  RenderToolbox3 only uses a few .m functions and .mat data files from Psychtoolbox.  These are located in the folders:
 * `PsychCal/`
 * `PsychColorimetric/`
 * `PsychColorimetricData/`
 
-Remember where you put Psychtoolbox.  This will be your `path-to-Psychtoolbox`
+Remember where you put Psychtoolbox.  This will be your `path-to-Psychtoolbox`.
 
 ##### Brainard Lab Toolbox
 RenderToolbox3 uses a few functions from the [David Brainard lab](http://color.psych.upenn.edu/lab/) at the [http://www.upenn.edu/](University of Pennsylvania).
@@ -52,14 +52,44 @@ RenderToolbox3 needs to find Matlab functions and data files, so add the followi
 
 From the Matlab desktop, try **File** -> **Set Path...** -> **Add with Subfolders...**
 
+You will probably end up with a lot of extra `.svn` and `.git` folders in your Matlab path.  These are great for version control, but useless to Matlab.  You can remove them with RenderToolbox3 CleanMatlabPath() utility.  Just type:
+```
+CleanMatlabPath();
+```
+Then save your path.
+
 ##### Preferences
-InitializeRenderToolbox(true)
-setpref('PBRT', 'app', 'path-to-pbrt-v2-spectral')
-setpref('Mitsuba', 'executable', 'path-to-mitsuba')
+RenderToolbox3 needs to locate the renderers which are outside of Matlab.  It uses Matlab's `getpref()`/`setpref()` mechanism to store the paths to the renderers.
+
+First, let RenderToolbox3 create its own preference entries:
+```
+InitializeRenderToolbox(true);
+```
+The `true` argument causes preferences entries to be created from scratch.
+
+Then modify the preferences based on where you installed the renderers:
+```
+setpref('PBRT', 'app', 'path-to-PBRT')
+setpref('Mitsuba', 'executable', 'path-to-Mitsuba')
+```
 
 #### Building Mex Functions
-ReadMultichannelEXR()
+##### ReadMultichannelEXR()
+RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
 
-OpenEXR
-http://www.openexr.com/index.html
-http://www.macports.org/index.php
+If you're using OS X 10.6 or later, you should be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.
+
+Otherwise, you must build the mex-function from source.  The RenderToolbox3 Matlab code includes the script 
+`MakeReadMultichannelEXR` to make this easier.  It's located at
+```
+path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
+```
+
+In Matlab, you should be able to type:
+```
+cd path-to-RenderToolbox3/Utilities/ReadMultispectralEXR
+MakeReadMultichannelEXR;
+```
+This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open an figure and display some image channel data, to verify that the function is working.
+
+Note that in order to build this mex-function, you must have the OpenEXR library installed.  On OS X [MacPorts](http://www.macports.org/index.php) makes this easy.  On other platforms, you must install OpenEXR by other means.  You may also need to edit the `MakeReadMultichannelEXR` script to locate the library installation location.
