@@ -69,8 +69,8 @@ The `true` argument causes preferences entries to be created from scratch.
 
 Then modify the preferences based on where you installed the renderers:
 ```
-setpref('PBRT', 'app', 'path-to-PBRT')
-setpref('Mitsuba', 'executable', 'path-to-Mitsuba')
+setpref('PBRT', 'app', path-to-PBRT)
+setpref('Mitsuba', 'executable', path-to-Mitsuba)
 ```
 
 #### Building Mex Functions
