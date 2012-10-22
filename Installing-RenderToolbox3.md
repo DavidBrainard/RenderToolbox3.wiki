@@ -92,4 +92,4 @@ MakeReadMultichannelEXR;
 ```
 This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open a figure and display channel data from a test image, to verify that the function is working.
 
-**Note**: in order to build this mex-function, you must have the OpenEXR library installed.  On OS X [MacPorts](http://www.macports.org/index.php) makes this easy.  On other platforms, you must install OpenEXR by other means.  You may also need to edit the `MakeReadMultichannelEXR` script to locate the library installation location.
+**Note**: in order to build this mex-function, you must have the OpenEXR library installed.  On OS X, [MacPorts](http://www.macports.org/index.php) is a good tool for installing things like OpenEXR.  On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
