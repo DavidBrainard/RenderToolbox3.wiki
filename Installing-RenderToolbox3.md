@@ -52,7 +52,7 @@ RenderToolbox3 needs to find Matlab functions and data files, so add the followi
 
 From the Matlab desktop, try **File** -> **Set Path...** -> **Add with Subfolders...**
 
-You will probably end up with a lot of extra `.svn` and `.git` folders in your Matlab path.  These are great for version control, but useless to Matlab.  You can remove them with RenderToolbox3 `CleanMatlabPath()` utility.  Just type:
+You will probably end up with a lot of extra `.svn` and `.git` folders in your Matlab path.  These are great for version control, but useless to Matlab.  You can remove them with RenderToolbox3 `CleanMatlabPath()` utility.  In Matlab, type:
 ```
 CleanMatlabPath();
 ```
