@@ -59,7 +59,7 @@ CleanMatlabPath();
 Then save your path.
 
 ##### Preferences
-RenderToolbox3 needs to locate the renderers which are outside of Matlab.  It uses Matlab's `getpref()`/`setpref()` mechanism to store the paths to the renderers.
+RenderToolbox3 needs to locate the renderers, which are separate from Matlab.  It uses Matlab's `getpref()`/`setpref()` mechanism to store the paths to the renderers.
 
 First, let RenderToolbox3 create its own preference entries:
 ```
