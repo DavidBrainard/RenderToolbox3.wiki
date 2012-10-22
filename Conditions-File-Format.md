@@ -31,7 +31,9 @@ A few special variables affect the RenderToolbox3 batch rendering process:
 * `imageName` specifies a base name for the output image (default is numbered images).
 * `mappingsFile` specifies a mappings file, which associates variables with parts of the scene.
 * `groupName` specifies which blocks of mappings to use from the mappings file.
-All of these special variables are optional.  All of them besides `imageName` and 'groupName' can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
+All of these special variables are optional.
+
+All of them besides `imageName` and 'groupName' can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
 
 See [[Adjustments Files]] for more about adjustments files.  See [[Mappings File Format]] for more about mappings files.
 
