@@ -1,7 +1,9 @@
-RenderToolbox3 uses a "conditions file" to organize variables used by the batch renderer.  Some variables control the rendering process and these use special keyword names.  Other variables are user-defined and have arbitrary names.  Every variable has several values, and the number of values determines how many variants of the scene should be rendered.
+RenderToolbox3 uses a "conditions file" to organize variables used by the batch renderer.  Some variables control the rendering process and these use special keyword names.  Other variables are user-defined and have arbitrary names.  Every variable gets a list of values, and the number of values determines how many variants of the scene should be rendered.
 
 #### Layout
-The conditions file should be a plain text file with variables laid out in rows and columns.  A typical conditions file might look like this:
+The conditions file should be a plain text file with variables laid out in rows and columns.
+
+A typical conditions file might look like this:
 ```
 imageName     sceneFile          foo   bar   myLightingSpectrum
 % night time
