@@ -80,7 +80,7 @@ RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](ht
 If you're using OS X 10.6 or later, you should be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.
 
 Otherwise, you must build the mex-function from source.  The RenderToolbox3 Matlab code includes the script 
-`MakeReadMultichannelEXR` to make this easier.  It's located at
+`MakeReadMultichannelEXR` to make this easier.  It's located at:
 ```
 path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
 ```
