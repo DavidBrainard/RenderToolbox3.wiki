@@ -48,7 +48,7 @@ The conditions file specifies 3 values for `dragonColor`, so the scene would be 
 See [[Conditions File Format]] for more about conditions files.
 
 ## Blocks
-Blocks incorporate related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Block can also have **groups**, which allow users to activate and deactivate specific blocks.
+Blocks incorporate related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Blocks can also have **groups**, which allow users to activate and deactivate specific blocks.
 
 #### Block Names
 Block names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid block names:
