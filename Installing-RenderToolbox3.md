@@ -2,8 +2,24 @@ RenderToolbox3 runs in [Matlab](http://www.mathworks.com/products/matlab/).  Fro
 
 Depending on your platform, you might also need to compile some things.  If you use OS X 10.6 or later, you should be able all set.
 
-## RenderToolbox3 Matlab Code
+#### RenderToolbox3 Matlab Code
+GitHub static zip or git clone.
+remember where
 
-## Required Libraries and Applications.
+#### Required Libraries and Applications.
+PBRT and Mitsuba.  For OS X 10.6 or later, see [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads).  Otherwise, see [[Building Renderers]].
+remember where PBRT
+remember where Mitsuba
 
-## Configuring Matlab
+OpenEXR
+
+Psychophysics toolbox
+
+#### Configuring Matlab
+InitializeRenderToolbox(true)
+
+setpref('PBRT', 'app')
+setpref('Mitsuba', 'executable')
+
+#### Building Mex Functions
+ReadMultichannelEXR()
