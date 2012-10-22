@@ -17,7 +17,7 @@ RenderToolbox3 uses [Collada](http://www.khronos.org/collada/) scene files.  Col
 #### Batch Processing
 RenderToolbox3 has a "batch renderer", which runs in Matlab.  The batch renderer can copy and modify a scene file before passing it on to a renderer.  The inputs to the batch renderer are the Collada scene file, a "conditions file", and a "mappings file".
 
-The conditions file is a user-defined text file that uses the RenderToolbox3 [[Conditions File Format]].  It contains variables and values which can modify the scene or affect how the scene is rendered.  It also determines how many times to render the scene.
+The conditions file is a user-defined text file that uses the RenderToolbox3 [[Conditions File Format]].  It contains variables and values which can modify the scene or affect how the scene is rendered.  It also determines how many variants of the scene to render.
 
 The mappings file is a user-defined text file that uses the RenderToolbox3 [[Mappings File Format]].  It specifies how to take variables from the conditions file and apply them to the scene file.  For example, a variable named "surfaceColor" could be applied to a material, and a variable named "lightColor" could be applied to a light source.
 
