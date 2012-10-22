@@ -3,7 +3,7 @@ RenderToolbox3 uses a "conditions file" to organize variables used by the batch 
 #### Layout
 The conditions file should be a plain text file with variables laid out in rows and columns.
 
-A typical conditions file might look like this:
+A typical conditions file would look like this:
 ```
 imageName     sceneFile          foo   bar   myLightingSpectrum
 % night time
