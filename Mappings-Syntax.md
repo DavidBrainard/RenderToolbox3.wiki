@@ -3,11 +3,11 @@ A mapping is a line of text that associates a value with part of a 3D scene.  Ma
 Mappings must be specified in a [mappings file](Mappings File Format).
 
 ## Basic Form
-Mappings generally have the form:
+A mapping is a line of text with the general form:
 
 `left-hand target` `operator` `right-hand value`
 
-There are a few variations on this form.
+There are a few variations on this form, using different types of target, operator, or value.
 
 #### Right-Hand Values
 RenderToolbox3 uses 3 types of `right-hand value`:
