@@ -1,24 +1,33 @@
-RenderToolbox3 uses a "conditions file" to organize variables used during batch processing.  The conditions file should be a plain text file with variables laid out in a table.
+RenderToolbox3 uses a "conditions file" to organize variables used during batch processing.  Some variables control the rendering process and use special keyword names.  Other variables are user-defined and have arbitrary names.  Every variable has several values, and number of values determines how many variants of the scene will be rendered.
 
 #### Layout
-A simple conditions file might look like this:
+The conditions file should be a plain text file with variables laid out in rows and columns.  A typical conditions file might look like this:
 ```
-foo   bar   mySpectrum
-1     0     firstSpectrum.spd
-3     1     secondSpectrum.spd
-5     0     thirdSpectrum.spd
+imageName     sceneFile          foo   bar   myLightingSpectrum
+% night time
+nightCafe     myCafeScene.dae    1     0     moonLight.spd
+nightPark     myParkScene.dae    0     1     moonLight.spd
+nightHarbor   myHarborScene.dae  1     0     moonLight.spd
+% day time
+dayCafe       myCafeScene.dae    1     0     dayLight.spd
+dayPark       myParkScene.dae    0     1     dayLight.spd
+dayHarbor     myHarborScene.dae  1     0     dayLight.spd
 ```
-The first row contains three variable names: `foo`, `bar`, and `mySpectrum`.  Each subsequent row contains a value for each variable.  Rows must be separated by newlines, and columns must be separated by tabs.
+The first row contains variable names: `imageName` and `sceneFile` are keywords that would control the rendering process.  `foo`, `bar`, and `myLightingSpectrum` represent user-defined variables.
+
+Subsequent rows contains one value per variable.  In this example, each variable has 6 values, representing 6 scene variants.
+
+Rows must be separated by newlines, and columns must be separated by tabs.
 
 #### Comments
 Any line that begins with a `%` character is ignored as a comment (except the first line).  For example:
 ```
-foo   bar   mySpectrum
-1     0     firstSpectrum.spd
-3     1     secondSpectrum.spd
-% it doesn't work when foo=5
-%5    0     thirdSpectrum.spd
-7     1     fourthSpectrum.spd
+imageName     sceneFile          foo   bar   myLightingSpectrum
+% night time
+nightCafe     myCafeScene.dae    1     0     moonLight.spd
+% it doesn't work when bar=1
+%nightPark     myParkScene.dae    0     1     moonLight.spd
+nightHarbor   myHarborScene.dae  1     0     moonLight.spd
 ```
 
 #### Variable Names
