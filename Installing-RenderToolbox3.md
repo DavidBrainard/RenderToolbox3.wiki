@@ -85,7 +85,7 @@ Otherwise, you must build the mex-function from source.  The RenderToolbox3 Matl
 path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
 ```
 
-In Matlab, you should be able to type:
+In Matlab, type:
 ```
 cd path-to-RenderToolbox3/Utilities/ReadMultispectralEXR
 MakeReadMultichannelEXR;
