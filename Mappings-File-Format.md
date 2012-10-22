@@ -1,4 +1,4 @@
-The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the conditions file, and the renderer adjustments file.  It allows these files to exchange values, and allows the user to introduce new values.
+The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the [conditions file](Conditions File Format), and the renderer [adjustments file](Adjustments File).  It allows these files to exchange values, and allows the user to introduce new values.
 
 The mappings file contains multiple [mappings](Mappings Syntax).
 
