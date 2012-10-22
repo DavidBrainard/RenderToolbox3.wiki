@@ -7,6 +7,8 @@ A mapping is a line of text with the general form:
 
 `left-hand target` `operator` `right-hand value`
 
+The `right-hand value` specifies a value, to apply to part of the 3D scene.  The `operator` controls how the value will be applied to the scene.  The `left-hand target` specifies the part of the 3D scene to modify.
+
 There are a few variations on this form, using different types of target, operator, or value.
 
 #### Right-Hand Values
