@@ -32,9 +32,9 @@ RenderToolbox3 uses 2 types of `left-hand target`.  The interpretation of the ta
 * `<Adjustments path>` A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid in `PBRT` and `Mitsuba` blocks.
 * Unenclosed targets are interpreted differently, depending on the block name:
   * `Collada` target should be a Scene DOM path.  `right-hand value` applies to the Collada scene file.
-  * `PBRT` target should use **generic mappings syntax**.  `right-hand value` applies to the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
-  * `Mitsuba` target should use **generic mappings syntax**.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
-  * `Generic` target should use **generic mappings syntax**.  `right-hand value` will be applied to the adjustments file for the current renderer.  Only generic scene elements are allowed.
+  * `PBRT` target should use **generic mappings**.  `right-hand value` applies to the PBRT adjustments file.  PBRT-native type names and parameter names are allowed.
+  * `Mitsuba` target should use **generic mappings**.  `right-hand value` applies to the Mitsuba adjustments file.  Mitsuba-native type names and parameter names are allowed.
+  * `Generic` target should use **generic mappings**.  `right-hand value` will be applied to the adjustments file for the current renderer.  Only generic scene elements are allowed.
 
 See below for more about generic mappings syntax.
 
