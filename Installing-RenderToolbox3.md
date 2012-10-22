@@ -33,7 +33,7 @@ Psychtoolbox is a large project which includes several intricate mex-functions. 
 Remember where you put Psychtoolbox.  This will be your `path-to-Psychtoolbox`.
 
 ##### Brainard Lab Toolbox
-RenderToolbox3 uses a few functions from the [David Brainard lab](http://color.psych.upenn.edu/lab/) at the [http://www.upenn.edu/](University of Pennsylvania).
+RenderToolbox3 uses a few functions from [David Brainard's lab](http://color.psych.upenn.edu/lab/) at the [University of Pennsylvania](http://www.upenn.edu/).
 
 You can checkout the Brainard Lab toolbox with the version control tool [Subversion](http://subversion.apache.org/), aka svn.  From a terminal, you can type:
 ```
