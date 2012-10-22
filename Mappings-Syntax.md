@@ -1,5 +1,9 @@
-## Mappings
-A mapping applies a value to part of the scene.  Mappings generally have the form:
+A mapping is a line of text that associates a value with part of a 3D scene.  Mappings can modify values in a Collada scene file.  They can also specify scene elements that Collada doesn't know about, but renderers do know about.  Combined with a [conditions file](Conditions File Format), mappings can create scene variants to be rendered. 
+
+Mappings must be specified in a [mappings file](Mappings File Format).
+
+## Basic Form
+Mappings generally have the form:
 
 `left-hand target` `operator` `right-hand value`
 
@@ -32,8 +36,8 @@ RenderToolbox3 uses 2 types of `left-hand target`:
 
 See below for more about generic mappings syntax.
 
-## Generic mappings syntax
-RenderToolbox3 defines a "generic mapping syntax" which is easier to use than Scene DOM paths.  Generic syntax is allowed in the `left-hand target` of `PBRT`, `Mitsuba`, and `Generic` blocks.
+## Generic Mappings
+RenderToolbox3 defines a "generic mapping" syntax which is easier to use than Scene DOM paths.  Generic syntax is allowed in the `left-hand target` of `PBRT`, `Mitsuba`, and `Generic` blocks.
 
 Generic mappings can **declare** scene elements, or **configure** existing elements.  A **declaration** must take the following form:
 ```
