@@ -25,9 +25,9 @@ Any line that begins with a `%` character is ignored as a comment (except the fi
 imageName     sceneFile          foo   bar   myLightingSpectrum
 % night time
 nightCafe     myCafeScene.dae    1     0     moonLight.spd
-% it doesn't work when bar=1
-%nightPark     myParkScene.dae    0     1     moonLight.spd
-nightHarbor   myHarborScene.dae  1     0     moonLight.spd
+nightPark     myParkScene.dae    0     1     moonLight.spd
+% the harbor scene file is broken
+%nightHarbor   myHarborScene.dae  1     0     moonLight.spd
 ```
 
 #### Variable Names
