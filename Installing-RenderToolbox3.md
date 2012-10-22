@@ -25,7 +25,7 @@ Once you have the renderers, remember where you put them.  These will be your `p
 ##### Psychophysics Toolbox
 RenderToolbox3 uses a few functions from the [Psychophysics Toolbox](http://www.psychtoolbox.org/), aka Psychtoolbox.  You can download Psychtoolbox with the [official instructions](http://www.psychtoolbox.org/PsychtoolboxDownload), or from the Psychtoolbox [GitHub site](https://github.com/kleinerm/Psychtoolbox-3).
 
-Psychtoolbox is a large project which includes several intricate mex-functions.  These might not work with all platforms, and might be difficult to build.  Don't worry about these.  RenderToolbox3 only uses a few .m functions and .mat data files from Psychtoolbox.  These are located in the folders:
+Psychtoolbox is a large project which includes several intricate mex-functions.  These might not work with all platforms, and might be difficult to build.  Don't worry about these.  RenderToolbox3 only uses a few .m functions and .mat data files from Psychtoolbox.  These are located in the Psychtoolbox subfolders:
 * `PsychCal/`
 * `PsychColorimetric/`
 * `PsychColorimetricData/`
