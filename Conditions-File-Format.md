@@ -32,8 +32,8 @@ nightPark     myParkScene.dae    0     1     moonLight.spd
 %nightHarbor   myHarborScene.dae  1     0     moonLight.spd
 ```
 
-#### Variable Names
-Variables with special keyword names affect the RenderToolbox3 batch rendering process:
+#### Keyword Variables
+Variables with keyword names affect the RenderToolbox3 batch rendering process:
 * `sceneFile` specifies the scene to render for each condition.
 * `renderer` specifies which renderer should render the scene ("PBRT" or "Mitsuba").
 * `adjustmentsFile` specifies a renderer adjustmentsFile, which includes scene elements that Collada doesn't know about.
@@ -41,8 +41,9 @@ Variables with special keyword names affect the RenderToolbox3 batch rendering p
 * `mappingsFile` specifies a mappings file, which associates variables with parts of the scene.
 * `groupName` specifies which blocks of mappings to use from the mappings file.
 
-All of the special keyword variables are optional.  All of them besides `imageName` and 'groupName' can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
+All of the keyword variables are optional.  All of them besides `imageName` and 'groupName' can be specified by other means when invoking the batch renderer.  When a variable is specified more than once, the value in the conditions file takes precedence.
 
 See [[Adjustments Files]] for more about adjustments files.  See [[Mappings File Format]] for more about mappings files.
 
+#### User-Defined Variables
 User-defined variables can have arbitrary names.  It's probably a good idea if they contain only alphanumeric characters.
