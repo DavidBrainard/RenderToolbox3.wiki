@@ -8,7 +8,9 @@ In order for RenderToolbox3 to define a generic scene element:
 * We have to know that they agree.
 * We have to know how to specify the behavior for both renderers.
 
-So far, this makes for a short list of generic scene elements.  Consider the example of a rough metal material.  Both renderers define materials for modeling model metals, and they and parametrize the materials in similar ways.  So it would seem that both renderers agree on metal behaviors.  However, the renderers use different microfacet models, so it's difficult to specify the same "roughness" to both renderers.
+So far, this makes for a short list of generic scene elements.
+
+Consider the example of a rough metal material.  Both renderers define materials for modeling model metals, and they and parametrize the materials in similar ways.  So it would seem that both renderers should agree on metal-related behaviors.  However, the renderers use different surface microfacet models, so it's difficult to specify the same "roughness" to both renderers.
 
 #### RenderToolbox3 Generic Scene Elements
 Will there be a good way to generate this list automagically?
