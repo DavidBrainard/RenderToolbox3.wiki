@@ -12,7 +12,7 @@ So far, this makes for a short list of generic scene elements.
 
 Consider a rough metal material.  Both renderers define surface reflectance functions that model metals, and they parametrize the functions in similar ways.  So it would seem that both renderers should agree on metal-related behaviors.  However, the renderers use different surface microfacet models, so it's unclear how to specify the same "roughness" to both renderers.  We may yet figure this out.
 
-#### RenderToolbox3 Generic Scene Elements
+#### Generic Scene Elements
 Here is the list of generic scene elements defined in RenderToolbox3.  The list uses [scene target](Mappings Syntax) syntax.  This is the syntax expected for generic scene elements in [mappings files](Mappings File Format).
 
 `myID` on the left-hand side represents any scene element unique identifier.  Default property values for each scene element are given as right-hand values.  You should change `myID` and right-hand values when you use generic scene elements.
