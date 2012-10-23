@@ -15,7 +15,7 @@ Consider the example of a rough metal material.  Both renderers define surface r
 #### RenderToolbox3 Generic Scene Elements
 Here is the list of generic scene elements defined in RenderToolbox3.  The list uses [scene target](Mappings Syntax) syntax.  This is the syntax expected for generic scene elements in [mappings files](Mappings File Format).
 
-Default parameter values for each scene element are given as right-hand values.  You should change these values when you use them.
+`myID` on the left-hand side represents any scene element unique identifier.  Default property values for each scene element are given as right-hand values.  You should change `myID` and right-hand values when you use generic scene elements.
 
 ##### Materials
 Generic materials must be declared with the category name `material`.  Generic materials replace existing materials with the same unique identifiers.
@@ -26,7 +26,6 @@ myID:material:matte
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
 myID:roughness.float = 0.0
 ```
-**Note**: the `roughness` parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
 
 The `ward` material specifies diffuse and anisotropic Ward specular scattering from a smooth surface.
 ```
@@ -44,9 +43,29 @@ myID:eta.spectrum = Cu.eta.spd
 myID:k.spectrum = Cu.k.spd
 myID:roughness.float = 0.4
 ```
-**Note**: the `roughness` parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
+**Note**: the `roughness` property is experimental.  Renderers may produce different results with non-zero roughnesses.
 
 **Note**: `Cu.eta.spd` and `Cu.k.spd` are measured spectrum files locate in the `RenderData/` sub-folder of RenderToolbox3. 
 
 ##### Lights
-Generic lights must be declared with the category name `light`.  Generic lights modify existing lights with the same unique identifiers.  This allows light spectra to be changed, without erasing position and orientation specified in the modeler.
+Generic lights must be declared with the category name `light`.  Generic lights modify existing lights with the same unique identifiers.  This allows light spectra to be changed without erasing position, orientation, and other properties specified in the modeler.
+
+The `point` light specifies a tiny light that emits in all directions.
+```
+myID:light:point
+myID:intensity.spectrum = '300:1.0 800:1.0'
+```
+
+The `directional` light specifies parallel light, as from a distant sun.
+```
+myID:light:directional
+myID:intensity.spectrum = '300:1.0 800:1.0'
+```
+
+The `spot` light specifies a tiny light that emits in a conic region, with falloff at the edges.
+```
+myID:light:spot
+myID:intensity.spectrum = '300:1.0 800:1.0'
+```
+
+**Note**: the physical units of the `intensity` property depend on the geometry of the light source.
