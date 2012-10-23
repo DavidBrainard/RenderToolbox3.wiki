@@ -37,7 +37,7 @@ myID:alphaU.float = 0.1
 myID:alphaV.float = 0.1
 ```
 
-The 'metal' material specifies scattering from a rough, conducting material.
+The `metal` material specifies scattering from a rough, conducting material.
 ```
 myID:material:metal
 myID:eta.spectrum = Cu.eta.spd
@@ -45,6 +45,7 @@ myID:k.spectrum = Cu.k.spd
 myID:roughness.float = 0.4
 ```
 **Note**: the roughness parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
+
 **Note**: `Cu.eta.spd` and `Cu.k.spd` are measured spectrum files locate in the `RenderData` subfolder of RenderToolbox3. 
 
 ##### Lights
