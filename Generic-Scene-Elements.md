@@ -20,14 +20,14 @@ On the left-hand side of each mapping, `myID` represents any scene element uniqu
 ##### Materials
 Generic materials must be declared with the category name `material`.  Generic materials replace existing materials with the same unique identifiers.
 
-The `matte` material specifies diffuse Lambertian scattering from a rough surface.
+The `matte` material specifies Lambertian diffuse scattering from a rough surface.
 ```
 myID:material:matte
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
 myID:roughness.float = 0.0
 ```
 
-The `ward` material specifies diffuse and anisotropic Ward specular scattering from a smooth surface.
+The `ward` material specifies Lambertian diffuse scattering and anisotropic Ward specular scattering from a smooth surface.
 ```
 myID:material:ward
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
@@ -36,7 +36,7 @@ myID:alphaU.float = 0.1
 myID:alphaV.float = 0.1
 ```
 
-The `metal` material specifies scattering from a rough, conducting material.
+The `metal` material specifies metallic/conductive scattering from a rough surface.
 ```
 myID:material:metal
 myID:eta.spectrum = Cu.eta.spd
