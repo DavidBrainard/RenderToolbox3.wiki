@@ -18,6 +18,7 @@ The pbrt-v2-spectral source code has been modified from the [official](https://g
 * It samples the spectrum in the range 395-705nm.
 * It uses 31 spectrum samples instead of RGB colors.
 * It writes output files in a custom, multi-spectral `.dat` format.
+* It defines an "anisoward" material, which implements the [anisotropic Ward distribution](http://en.wikipedia.org/wiki/Specular_highlight#Ward_anisotropic_distribution).
 
 #### Build pbrt-v2-spectral
 Once you have the source code, there are a few ways to build pbrt-v2-spectral.  `README_BUILDING.txt` describes a few, including `make`, [SCons](http://www.scons.org/) and [XCode](https://developer.apple.com/xcode/).  It is located with the source code here:
