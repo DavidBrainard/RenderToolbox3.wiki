@@ -26,7 +26,7 @@ myID:material:matte
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
 myID:roughness.float = 0.0
 ```
-**Note**: the roughness parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
+**Note**: the `roughness` parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
 
 The `ward` material specifies diffuse and anisotropic Ward specular scattering from a smooth surface.
 ```
@@ -44,9 +44,9 @@ myID:eta.spectrum = Cu.eta.spd
 myID:k.spectrum = Cu.k.spd
 myID:roughness.float = 0.4
 ```
-**Note**: the roughness parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
+**Note**: the `roughness` parameter is experimental.  The renderers may produce different results with non-zero roughnesses.
 
-**Note**: `Cu.eta.spd` and `Cu.k.spd` are measured spectrum files locate in the `RenderData` subfolder of RenderToolbox3. 
+**Note**: `Cu.eta.spd` and `Cu.k.spd` are measured spectrum files locate in the `RenderData/` sub-folder of RenderToolbox3. 
 
 ##### Lights
 Generic lights must be declared with the category name `light`.  Generic lights modify existing lights with the same unique identifiers.  This allows light spectra to be changed, without erasing position and orientation specified in the modeler.
