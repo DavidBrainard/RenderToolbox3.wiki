@@ -38,13 +38,80 @@ For example, this Scene DOM Path specifies the x-rotation value of the Camera in
 ```
 Camera:rotate|sid=rotationX
 ```
-The path has a few parts:
+This path has a few parts:
 * `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
 * `:rotate` means, "Descend through a child element whose name is 'rotate'.
 * `:rotate|sid=rotationX` means, "Descent through a child element whose name is 'rotate', and whose 'sid' attribute has the value 'rotationX'.
 
-Since the path ends with a child element, it indicates the string value of the element.  In this example, the value is `1 0 0 0`.
+The path indicates the string value of the element last element.  In this example, the value is `1 0 0 0`.
 
-Read on for more about the Scene DOM Path syntax
+Read on for more about the Scene DOM Path syntax.
 
-#### Scene DOM Path Syntax.
+#### Scene DOM Path Syntax
+Scene DOM Paths are made of parts.  Each part contains the name of an element, child element, or attribute.  Some parts also contain operators, which determine how to interpret the element or attribute name.
+
+Parts can be combined into paths in two ways: as strings concatenated strings, or as elements of a Matlab cell array of strings.  For example, the following Scene DOM Paths are equivalent:
+```
+% string form
+myPath = 'Camera:rotate|sid=rotationX';
+
+% cell array of strings form
+myPath = {'Camera', ':rotate|sid=rotationX'};
+```
+This wiki page generally uses the string form.
+
+##### Parent Node Unique Identifier
+The first path part must be the unique identifier of an element, and should contain no operator.  The unique identifier corresponds to the value of an element's "id" attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
+
+A simple path to an element with the id "myCamera" would look like this:
+```
+myCamera
+```
+
+Subsequent path parts begin with an operator, followed by the name of an element or attribute.
+
+#### Child Elements, `:`
+The ':' operator specifies child elements.  For example, a camera may
+have several child elements that describe spatial transformations.  A
+path to the camera's "scale" transformation might look like this:
+  {'myCamera', ':scale'}
+
+#### Attributes, `.`
+The '.' operator specifies attributes of an element.  For example a
+spatial transformation might have a "sub-identifier" that distinguishes
+it from similar transformations.  A path to the "sid" sub-identifier of
+the camera's "rotate" transformation might look like this:
+  {'myCamera', ':rotate', '.sid'}
+
+#### Disambiguated Child Elements, `|` and `+`
+The '|' and '=' operators check the behavior of the ":" operator.  For
+example, it might be necessary to point to a specific "rotate"
+transformation, with a specific sub-identifier.  A path to the "rotateX"
+transformation of camera might look like this:
+  {'myCamera', ':rotate|sid=rotateX'}
+In this example, "sid" would be a check-name, and "rotateX" would be a
+check-value.
+
+#### Element or Attribute Name, `$`
+The '$' operator specifies the name of an element or attribute, as
+opposed to its value.  For example it might be necessary to modify the
+name of an existing node in order to reinterpret its value.  A path to
+the name of a camera "translate" node might look like this:
+  {'myCamera', ':translate', '$'}
+This path would point to the string element name "translate".  If the
+path were used to set the node name, for example changing "translate" to
+"scale", then the original path would be invalidated.  The new equivalent
+path would then be
+  {'myCamera', ':scale', '$'}
+
+The '$' operator works with element node and attribute nodes.  A path to
+the 'sid' attribute of a camera's rotate node might look like this:
+  {'myCamera', ':rotate|sid=rotateX', '.sid', '$'}
+This would point to the string attribute name "sid".
+
+##### A Long Scene DOM Path
+A longer path might point to a node after disambiguating multiple
+elements, with different names, based on different attributes.  For
+example, the following path points to the value of an object reference
+buried deep within a real Collada file:
+  {'Sphere-mesh', ':mesh', ':polylist|material=SphereMaterial', ':input|semantic=VERTEX', '.source'}
