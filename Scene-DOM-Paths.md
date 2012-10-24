@@ -60,9 +60,9 @@ myPath = {'Camera', ':rotate|sid=rotationX'};
 This wiki page generally uses the string form.
 
 ##### Parent Element id
-The first part of a path must contain the unique identifier of an element.  The unique identifier corresponds to the value of an element's "id" attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
+The first part of a path must contain the unique identifier of an element.  The unique identifier corresponds to the value of an element's `id` attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
 
-A simple path to an element with the id "myCamera" would look like this:
+A simple path to an element with the `id` value "myCamera" would look like this:
 ```
 myCamera
 ```
@@ -70,14 +70,14 @@ myCamera
 Subsequent path parts must begin with an operator, followed by the name of an element or attribute.
 
 ##### Child Elements, `:`
-The `:` operator specifies child elements.  For example, a camera may have several child elements that describe spatial transformations.  A path to the camera's "scale" transformation might look like this:
+The `:` operator specifies child elements.  For example, a camera may have several child elements that describe spatial transformations.  A path to the camera's scale transformation might look like this:
 ```
 myCamera:scale
 ```
 The `:` operator may appear multiple times in a path.
 
 ##### Attributes, `.`
-The `.` operator specifies attributes of an element.  For example a spatial transformation might have a "sub-identifier" that distinguishes it from similar transformations.  A path to the "sid" sub-identifier of the camera's "rotate" transformation might look like this:
+The `.` operator specifies attributes of an element.  For example a spatial transformation might have a sub-identifier that distinguishes it from similar transformations.  A path to the `sid` sub-identifier of the camera's rotate transformation might look like this:
 ```
 myCamera:rotate.sid
 ```
@@ -93,7 +93,7 @@ In this example, "sid" would be a check-name, and "rotateX" would be a check-val
 The `|` and `=` operators may appear multiple times in a path.
 
 ##### Element or Attribute Name, `$`
-The `$` operator specifies the *name* of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera "translate" element might look like this:
+The `$` operator specifies the *name* of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera `translate` element might look like this:
 ```
 myCamera:translate$
 ```
@@ -101,7 +101,7 @@ This path would point to the element *name*, "translate".  If this path were use
 ```
 myCamera:scale
 ```
-The `$` operator works with attributes as well as elements.  A path to the *name* of the "sid" attribute of a camera's rotate element might look like this:
+The `$` operator works with attributes as well as elements.  A path to the *name* of the `sid` attribute of a camera's rotate element might look like this:
 ```
 myCamera:rotate|sid=rotateX.sid$
 ```
