@@ -38,9 +38,8 @@ The following Scene DOM Path could be used with the XML example above.  It speci
 ```
 Camera:rotate|sid=rotationX
 ```
-This path has a few parts:
+This path has two parts:
 * `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
-* `:rotate` means, "Descend through a child element whose name is 'rotate'.
 * `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', _and whose 'sid' attribute has the value 'rotationX'_.
 
 Following the path would lead to the x-rotation value, `1 0 0 0`.
