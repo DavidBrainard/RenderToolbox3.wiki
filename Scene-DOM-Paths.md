@@ -32,3 +32,15 @@ Note that 3 of the child elements have the same name, `rotate`.  But you can tel
 For more about XML, see the [W3Schools tutorial](http://www.w3schools.com/xml/).
 
 #### Scene DOM Path Syntax
+Scene DOM Paths are also based on **elements** and **attributes**.  Each Scene DOM Path starts with the unique identifier a parent element, descends through names of child elements, and ends with the name of an element or attribute.
+
+For example, this Scene DOM Path specifies the x-rotation value of the Camera in the XML example above:
+```
+Camera:rotate|sid=rotationX
+```
+The path has a few parts:
+* `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
+* `:rotate` means, "Descend through a child element whose name is 'rotate'.
+* `:rotate|sid=rotationX` means, "Descent through a child element whose name is 'rotate', and whose 'sid' attribute has the value 'rotationX'.
+
+The value at the end of the path 
