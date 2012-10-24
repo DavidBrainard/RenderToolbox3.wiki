@@ -49,7 +49,7 @@ Read on for more about the Scene DOM Path syntax.
 #### Scene DOM Path Syntax
 Scene DOM Paths are made of parts.  Parts contain the name of an element or attribute.  Some parts also contain operators, which determine how to interpret the element or attribute name.
 
-Parts can be combined into paths in two ways: as strings concatenated strings, or as elements of a Matlab cell array of strings.  For example, the following Scene DOM Paths are equivalent:
+Parts can be combined into paths in two ways: as concatenated strings, or as elements of a Matlab cell array of strings.  For example, the following Scene DOM Paths are equivalent:
 ```
 % string form
 myPath = 'Camera:rotate|sid=rotationX';
