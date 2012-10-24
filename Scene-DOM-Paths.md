@@ -67,7 +67,7 @@ A simple path to an element with the id "myCamera" would look like this:
 myCamera
 ```
 
-Subsequent path parts begin with an operator, followed by the name of an element or attribute.
+Subsequent path parts must begin with an operator, followed by the name of an element or attribute.
 
 ##### Child Elements, `:`
 The ':' operator specifies child elements.  For example, a camera may have several child elements that describe spatial transformations.  A path to the camera's "scale" transformation might look like this:
