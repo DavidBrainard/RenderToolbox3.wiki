@@ -8,7 +8,7 @@ XML is nice because it allows RenderToolbox3 to read and write file data through
 #### XML Structure
 XML files use a structured syntax based on **elements** and **attributes**.
 
-**Elements** give XML files a tree-like structure: every element has a parent element, and some elements have child elements.  All elements have a string name, and some elements also store a string value.
+**Elements** give XML files a tree-like structure: every element has a parent, and some elements have children.  All elements have a string name, and some elements have a string value.
 
 **Attributes** are attached to elements, and describe them.  Each attribute is attached to one element, and an element may have any number of attributes.  All attributes have a string name and a string value.
 
@@ -23,5 +23,8 @@ Here is an XML example, taken from a Collada scene file:
         <instance_camera url="#Camera-camera"/>
       </node>
 ```
+In this example there are 7 **elements**.  Their names are `node`, `translate`, `rotate`, `scale`, and `instance_camera`.  The `node` element is the parent of all the other elements.  The rest are child elements.
+
+The `node` element has two **attributes**, named `id` and `type`, that describe it.  The attributes have string values `"Camera"` and `"NODE"`.
 
 #### Scene DOM Path Syntax
