@@ -3,7 +3,7 @@ RenderTooblox3 defines a syntax called "Scene DOM Paths", which facilitates work
 * Mitsuba [Adjustments Files]
 * PBRT [Adjustments Files]
 
-XML is nice because it allows RenderToolbox3 to read and write file data through a convenient [Document Object Model](http://en.wikipedia.org/wiki/Document_Object_Model), aka DOM, instead of reading plain text. Scene DOM Paths specify parts of an XML file that the DOM should access.
+XML is nice because it allows RenderToolbox3 to read and write file data through a convenient [Document Object Model](http://en.wikipedia.org/wiki/Document_Object_Model), aka DOM, instead of reading and writing plain text. Scene DOM Paths specify which parts of an XML file the DOM should access.
 
 #### Overview of XML Structure
 XML files use a structured syntax based on **elements** and **attributes**.
@@ -31,7 +31,7 @@ Note that 3 of the child elements have the same name, `rotate`.  But you can tel
 
 For more about XML, see the [W3Schools tutorial](http://www.w3schools.com/xml/).
 
-#### Scene DOM Path Syntax
+#### Sample Scene DOM Path
 Scene DOM Paths are also based on **elements** and **attributes**.  Each Scene DOM Path starts with the unique identifier a parent element, descends through names of child elements, and ends with the name of an element or attribute.
 
 For example, this Scene DOM Path specifies the x-rotation value of the Camera in the XML example above:
@@ -43,4 +43,8 @@ The path has a few parts:
 * `:rotate` means, "Descend through a child element whose name is 'rotate'.
 * `:rotate|sid=rotationX` means, "Descent through a child element whose name is 'rotate', and whose 'sid' attribute has the value 'rotationX'.
 
-The value at the end of the path 
+Since the path ends with a child element, it indicates the string value of the element.  In this example, the value is `1 0 0 0`.
+
+Read on for more about the Scene DOM Path syntax
+
+#### Scene DOM Path Syntax.
