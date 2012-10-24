@@ -59,7 +59,7 @@ myPath = {'Camera', ':rotate|sid=rotationX'};
 ```
 This wiki page generally uses the string form.
 
-##### Parent Node Unique Identifier
+##### Parent Element id
 The first path part must be the unique identifier of an element, and should contain no operator.  The unique identifier corresponds to the value of an element's "id" attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
 
 A simple path to an element with the id "myCamera" would look like this:
@@ -89,24 +89,24 @@ myCamera:rotate|sid=rotateX
 In this example, "sid" would be a check-name, and "rotateX" would be a check-value.
 
 ##### Element or Attribute Name, `$`
-The '$' operator specifies the name of an element or attribute, as opposed to its value.  For example it might be necessary to modify the name of an existing node in order to reinterpret its value.  A path to the name of a camera "translate" node might look like this:
+The '$' operator specifies the name of an element or attribute, as opposed to its value.  For example it might be necessary to modify the name of an existing element or attribute in order to reinterpret its value.  A path to the name of a camera "translate" element might look like this:
 ```
 myCamera:translate$
 ```
-This path would point to the string element name "translate".  If the path were used to set the node name, for example changing "translate" to "scale", then the original path would be invalidated.  The new equivalent
+This path would point to the string element name "translate".  If the path were used to set the element name, for example changing "translate" to "scale", then the original path would be invalidated.  The new equivalent
 path would then be
 ```
 myCamera:scale$
 ```
 
-The '$' operator works with element node and attribute nodes.  A path to the 'sid' attribute of a camera's rotate node might look like this:
+The '$' operator works with elements and and attributes.  A path to the 'sid' attribute of a camera's rotate element might look like this:
 ```
 myCamera:rotate|sid=rotateX.sid$
 ```
 This would point to the string attribute name "sid".
 
 ##### A Long Scene DOM Path
-A longer path might point to a node after disambiguating multiple elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference buried deep within a real Collada file:
+A longer path might point to an element after disambiguating multiple elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference buried deep within a real Collada file:
 ```
 Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
 ```
