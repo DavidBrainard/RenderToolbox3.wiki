@@ -34,7 +34,7 @@ For more about XML, see the [W3Schools tutorial](http://www.w3schools.com/xml/).
 #### Sample Scene DOM Path
 Scene DOM Paths are also based on **elements** and **attributes**.  Each Scene DOM Path starts with the unique identifier a parent element, descends through names of child elements, and ends with the name of an element or attribute.
 
-For example, this Scene DOM Path specifies the x-rotation value of the Camera in the XML example above:
+The following Scene DOM Path specifies the x-rotation value of the Camera, in the XML example above:
 ```
 Camera:rotate|sid=rotationX
 ```
