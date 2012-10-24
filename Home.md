@@ -2,13 +2,16 @@ Welcome to the RenderToolbox3 wiki!
 
 Here's an [[Overview]] of RenderToolbox3 with pictures, not details.
 
-And here are some details:
+Here are some tutorial pages:
+* [[Getting Started]]
+* [[SimpleSphere Example Scene]]
+* [[ColorChecker Dragon Example Scene]]
 
-These pages are about getting RenderToolbox3:
+These pages have details about getting RenderToolbox3:
 * [[Installing RenderToolbox3]]
 * [[Building Renderers]]
 
-These pages are about files and syntax used in RenderToolbox3:
+These pages have details about files and syntax used in RenderToolbox3:
 * [[Conditions File Format]]
 * [[Mappings File Format]]
 * [[Mappings Syntax]]
