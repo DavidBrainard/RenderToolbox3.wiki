@@ -40,7 +40,7 @@ Camera:rotate|sid=rotationX
 ```
 This path has two parts:
 * `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
-* `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', _and whose 'sid' attribute has the value 'rotationX'_.
+* `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', _and whose 'sid' attribute has the value 'rotationX'_".
 
 Following the path would lead to the x-rotation value, `1 0 0 0`.
 
@@ -70,43 +70,41 @@ myCamera
 Subsequent path parts must begin with an operator, followed by the name of an element or attribute.
 
 ##### Child Elements, `:`
-The ':' operator specifies child elements.  For example, a camera may have several child elements that describe spatial transformations.  A path to the camera's "scale" transformation might look like this:
+The `:` operator specifies child elements.  For example, a camera may have several child elements that describe spatial transformations.  A path to the camera's "scale" transformation might look like this:
 ```
 myCamera:scale
 ```
 
 ##### Attributes, `.`
-The '.' operator specifies attributes of an element.  For example a spatial transformation might have a "sub-identifier" that distinguishes it from similar transformations.  A path to the "sid" sub-identifier of the camera's "rotate" transformation might look like this:
+The `.` operator specifies attributes of an element.  For example a spatial transformation might have a "sub-identifier" that distinguishes it from similar transformations.  A path to the "sid" sub-identifier of the camera's "rotate" transformation might look like this:
 ```
 myCamera:rotate.sid
 ```
 
 ##### Child Elements with Check Values, `|` and `=`
-The '|' and '=' operators check the behavior of the ":" operator.  For example, it might be necessary to point to a specific "rotate" transformation, with a specific sub-identifier.  A path to the "rotateX" transformation of camera might look like this:
+The `|` and `=` operators check the behavior of the `:` operator.  For example, it might be necessary to disambiguate several child elements that share the name "rotate", by using the value of a sub-identifier attribute.  A path to the "rotateX" transformation of camera might look like this:
 ```
 myCamera:rotate|sid=rotateX
 ```
 In this example, "sid" would be a check-name, and "rotateX" would be a check-value.
 
 ##### Element or Attribute Name, `$`
-The '$' operator specifies the name of an element or attribute, as opposed to its value.  For example it might be necessary to modify the name of an existing element or attribute in order to reinterpret its value.  A path to the name of a camera "translate" element might look like this:
+The `$` operator specifies the *name* of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera "translate" element might look like this:
 ```
 myCamera:translate$
 ```
-This path would point to the string element name "translate".  If the path were used to set the element name, for example changing "translate" to "scale", then the original path would be invalidated.  The new equivalent
-path would then be
+This path would point to the element *name*, "translate".  If this path were used to rename the element, for example changing "translate" to "scale", then the original path would be invalidated.  The new path to the same element would be:
 ```
-myCamera:scale$
+myCamera:scale
 ```
-
-The '$' operator works with elements and and attributes.  A path to the 'sid' attribute of a camera's rotate element might look like this:
+The `$` operator works with attributes as well as elements.  A path to the *name* of the "sid" attribute of a camera's rotate element might look like this:
 ```
 myCamera:rotate|sid=rotateX.sid$
 ```
-This would point to the string attribute name "sid".
+This would point to the string name "sid".
 
 ##### A Long Scene DOM Path
-A longer path might point to an element after disambiguating multiple elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference buried deep within a real Collada file:
+A longer path could point to a child element after disambiguating multiple intermediate elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference, buried deep within a real Collada scene file:
 ```
 Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
 ```
