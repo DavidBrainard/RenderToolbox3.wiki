@@ -59,7 +59,7 @@ myPath = {'Camera', ':rotate|sid=rotationX'};
 ```
 This wiki page generally uses the string form.
 
-##### Parent Element id
+##### Parent Element `id`
 The first part of a path must contain the unique identifier of an element.  The unique identifier corresponds to the value of an element's `id` attribute.  Not all elements have an `id`.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
 
 A simple path to an element with the `id` value "myCamera" would look like this:
