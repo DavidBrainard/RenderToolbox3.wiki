@@ -40,7 +40,7 @@ Camera:rotate|sid=rotationX
 ```
 This path has two parts:
 * `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
-* `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', _and whose 'sid' attribute has the value 'rotationX'_".
+* `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', and whose 'sid' attribute has the value 'rotationX'".
 
 Following the path would lead to the x-rotation value, `1 0 0 0`.
 
