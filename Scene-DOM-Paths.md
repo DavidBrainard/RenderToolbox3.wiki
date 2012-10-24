@@ -43,7 +43,7 @@ This path has a few parts:
 * `:rotate` means, "Descend through a child element whose name is 'rotate'.
 * `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', _and whose 'sid' attribute has the value 'rotationX'_.
 
-The path indicates the string value of the element last element.  In this example, the value is `1 0 0 0`.
+Following the path would lead to the x-rotation value, `1 0 0 0`.
 
 Read on for more about the Scene DOM Path syntax.
 
