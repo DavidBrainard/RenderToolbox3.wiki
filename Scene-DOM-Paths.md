@@ -60,7 +60,7 @@ myPath = {'Camera', ':rotate|sid=rotationX'};
 This wiki page generally uses the string form.
 
 ##### Parent Element id
-The first path part must be the unique identifier of an element.  The unique identifier corresponds to the value of an element's "id" attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
+The first part of a path must contain the unique identifier of an element.  The unique identifier corresponds to the value of an element's "id" attribute.  Not all elements have ids.  Those that do are usually intuitive parts of a scene, like the camera, lights, shapes, and materials.  
 
 A simple path to an element with the id "myCamera" would look like this:
 ```
@@ -74,12 +74,14 @@ The `:` operator specifies child elements.  For example, a camera may have sever
 ```
 myCamera:scale
 ```
+The `:` operator may appear multiple times in a path.
 
 ##### Attributes, `.`
 The `.` operator specifies attributes of an element.  For example a spatial transformation might have a "sub-identifier" that distinguishes it from similar transformations.  A path to the "sid" sub-identifier of the camera's "rotate" transformation might look like this:
 ```
 myCamera:rotate.sid
 ```
+The `.` operator must appear in the the last part of a path.
 
 ##### Child Elements with Check Values, `|` and `=`
 The `|` and `=` operators check the behavior of the `:` operator.  For example, it might be necessary to disambiguate several child elements that share the name "rotate", by using the value of a sub-identifier attribute.  A path to the "rotateX" transformation of camera might look like this:
@@ -87,6 +89,8 @@ The `|` and `=` operators check the behavior of the `:` operator.  For example, 
 myCamera:rotate|sid=rotateX
 ```
 In this example, "sid" would be a check-name, and "rotateX" would be a check-value.
+
+The `|` and `=` operators may appear multiple times in a path.
 
 ##### Element or Attribute Name, `$`
 The `$` operator specifies the *name* of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera "translate" element might look like this:
@@ -102,6 +106,8 @@ The `$` operator works with attributes as well as elements.  A path to the *name
 myCamera:rotate|sid=rotateX.sid$
 ```
 This would point to the string name "sid".
+
+The `$` operator must appear in the the last part of a path.
 
 ##### A Long Scene DOM Path
 A longer path could point to a child element after disambiguating multiple intermediate elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference, buried deep within a real Collada scene file:
