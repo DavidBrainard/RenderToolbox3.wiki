@@ -1,11 +1,11 @@
-RenderTooblox3 defines a syntax called "Scene DOM Paths", which facilitate working with XML files.  RenderTooblox3 works with a few kinds of XML file:
+RenderTooblox3 defines a syntax called "Scene DOM Paths", which facilitates working with XML files.  RenderTooblox3 works with a few kinds of XML file:
 * Collada scene files
 * Mitsuba [Adjustments Files]
-* PBRT [Adjustments files]
+* PBRT [Adjustments Files]
 
-XML is nice because it allows RenderToolbox3 to read and write file data through a convenient [Document Object Model](http://en.wikipedia.org/wiki/Document_Object_Model), aka DOM, instead of reading plain text. Scene DOM Paths are a way to specify parts of an XML file that the DOM should access.
+XML is nice because it allows RenderToolbox3 to read and write file data through a convenient [Document Object Model](http://en.wikipedia.org/wiki/Document_Object_Model), aka DOM, instead of reading plain text. Scene DOM Paths specify parts of an XML file that the DOM should access.
 
-#### XML Structure
+#### Overview of XML Structure
 XML files use a structured syntax based on **elements** and **attributes**.
 
 **Elements** give XML files a tree-like structure: every element has a parent, and some elements have children.  All elements have a string name, and some elements have a string value.
