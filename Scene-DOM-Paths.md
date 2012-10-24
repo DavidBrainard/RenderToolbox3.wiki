@@ -25,7 +25,7 @@ Here is an XML example, taken from a Collada scene file:
 ```
 In this example there are 7 **elements**.  Their names are `node`, `translate`, `rotate`, `scale`, and `instance_camera`.  The `node` element is the parent of all the other elements.  The rest are child elements.
 
-The `node` element has two **attributes**, named `id` and `type`, that describe it.  The attributes have string values `Camera` and `NODE`.  Each child element has one attribute, named `sid` or `url`.
+The `node` element has two **attributes**, named `id` and `type`.  The attributes have string values `Camera` and `NODE`.  Each child element has one attribute, named `sid` or `url`.
 
 Note that 3 of the child elements have the same name, `rotate`.  But you can tell them apart by looking at the value of the `sid` attribute.
 
