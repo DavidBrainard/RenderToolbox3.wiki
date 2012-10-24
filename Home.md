@@ -9,7 +9,7 @@ These pages are about getting RenderToolbox3:
 * [[Building Renderers]]
 
 These pages are about files and syntax used in RenderToolbox3:
-[[Conditions File Format]]
-[[Mappings File Format]]
-[[Mappings Syntax]]
-[[Generic Scene Elements]]
+* [[Conditions File Format]]
+* [[Mappings File Format]]
+* [[Mappings Syntax]]
+* [[Generic Scene Elements]]
