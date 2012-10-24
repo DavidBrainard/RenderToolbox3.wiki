@@ -96,12 +96,14 @@ myCamera:translate$
 ```
 This path would point to the string element name "translate".  If the path were used to set the node name, for example changing "translate" to "scale", then the original path would be invalidated.  The new equivalent
 path would then be
-```myCamera:scale$
+```
+myCamera:scale$
 ```
 
 The '$' operator works with element node and attribute nodes.  A path to the 'sid' attribute of a camera's rotate node might look like this:
 ```
 myCamera:rotate|sid=rotateX.sid$
+```
 This would point to the string attribute name "sid".
 
 ##### A Long Scene DOM Path
