@@ -93,15 +93,15 @@ In this example, "sid" would be a check-name, and "rotateX" would be a check-val
 The `|` and `=` operators may appear multiple times in a path.
 
 ##### Element or Attribute Name, `$`
-The `$` operator specifies the *name* of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera `translate` element might look like this:
+The `$` operator specifies the **name** of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera `translate` element might look like this:
 ```
 myCamera:translate$
 ```
-This path would point to the element *name*, "translate".  If this path were used to rename the element, for example changing "translate" to "scale", then the original path would be invalidated.  The new path to the same element would be:
+This path would point to the element **name**, "translate".  If this path were used to rename the element, for example changing "translate" to "scale", then the original path would be invalidated.  The new path to the same element would be:
 ```
 myCamera:scale
 ```
-The `$` operator works with attributes as well as elements.  A path to the *name* of the `sid` attribute of a camera's rotate element might look like this:
+The `$` operator works with attributes as well as elements.  A path to the **name** of the `sid` attribute of a camera's rotate element might look like this:
 ```
 myCamera:rotate|sid=rotateX.sid$
 ```
