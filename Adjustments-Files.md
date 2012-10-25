@@ -88,7 +88,7 @@ Scene elements are replaced and modified based on unique identifiers.  Unique id
 When matching `id`s appear in adjustments files of mappings files, the corresponding scene elements will be replaced or modified.  Whether an element is replaced or modified depends on the element's type.  The default behavior in RenderToolbox3 is to replace materials, but modify lights.
 
 ##### PBRT
-Consider scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
+Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
 ```
 # material DragonMaterial-material
 MakeNamedMaterial "DragonMaterial-material" 
@@ -138,7 +138,7 @@ LightSource "distant"
 The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
 
 ##### Mitsuba
-unadjusted scene file excerpt
+Again, consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a Mitsuba scene file that contains the following declarations:
 ```
 <bsdf id="DragonMaterial-material" type="diffuse">
     <rgb name="reflectance" value="1 0.593133 0.331203"/>
@@ -148,7 +148,9 @@ unadjusted scene file excerpt
     <rgb name="irradiance" value="1 1 1"/>
 </emitter>
 ```
-scene target mappings excerpt with Mitsuba material and Generic light
+The unadjusted scene contains a material named "DragonMaterial-material", of the default type `diffuse`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
+
+The following mappings specify a replacement material of the Mitsuba type `roughplastic`.  They also specify sampled spectra to use for the material reflectance and the light.
 ```
 Mitsuba {
     DragonMaterial-material:bsdf:roughplastic
@@ -162,15 +164,18 @@ Generic {
     Sun-light:intensity.spectrum = D65.spd
 }
 ```
-adjusted scene file excerpt
+**Note**: again, these adjustments are specified using [Scene Target](Mappings Syntax) syntax.
+
+Using these adjustments, the scene could be converted to a Mitsuba scene file that contains the following declarations:
 ```
 <bsdf id="DragonMaterial-material" type="roughplastic">
     <float name="alpha" value="0.1"/>
-    <spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" name="diffuseReflectance"/>
+    <spectrum filename="mccBabel-23.spd" name="diffuseReflectance"/>
 </bsdf>
 
 <emitter id="Sun-light" type="directional">
     <rgb name="irradiance" value="1 1 1"/>
-    <spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" name="irradiance"/>
+    <spectrum filename="D65.spd" name="irradiance"/>
 </emitter>
 ```
+The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
