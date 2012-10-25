@@ -20,7 +20,7 @@ The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments file
 Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
-Here is an excerpt from the default PBRT adjustments file, named `PBRTDefaultAdjustments.xml`.  Like Collada scene files, the adjustments file uses XML.
+Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema expected by the RenderToolbox3 `ColladaToPBRT()` converter.
 ```
 <Sampler id="sampler" type="lowdiscrepancy">
     <parameter name="pixelsamples" type="integer">8</parameter>
@@ -31,7 +31,9 @@ Here is an excerpt from the default PBRT adjustments file, named `PBRTDefaultAdj
     <parameter name="strategy" type="string">all</parameter>
 </SurfaceIntegrator>
 ```
-RenderToolbox3 incorporates the adjustments file into its `ColladaToPBRT()` scene file conversion function.  The result would be a PBRT scene file which contains the specified **sample generator** and **integreator**:
+These adjustments specify a **sample generator** and an **integreator**, with some default properties.
+
+The `ColladaToPBRT()` converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a PBRT scene file that contained the specified sample generator and integreator.
 ```
 # Sampler
 Sampler "lowdiscrepancy" 
@@ -44,7 +46,7 @@ SurfaceIntegrator "directlighting"
 ```
 
 ##### Mitsuba
-Here is an excerpt from the default Mitsuba adjustments file, located named `MitsubaDefaultAdjustments.xml'.  Like the Collada scene files and Mitsuba scene files, the adjustments file uses XML.
+Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema expected by Mitsuba's Collada scene file converter.  Mitsuba's adjustments files are very similar to Mitsuba scene files.
 ```
 <sampler id="Camera-camera_sampler" type="ldsampler">
     <integer name="sampleCount" value="4"/>
@@ -54,7 +56,10 @@ Here is an excerpt from the default Mitsuba adjustments file, located named `Mit
     <integer name="shadingSamples" value="100"/>
 </integrator>
 ```
-Mitsuba incorporates the adjustments file into its built-in scene file converter.  The result would be a Mitsuba `.xml` scene file which contains the specified **sample generator** and **integreator**:
+These adjustments specify a **sample generator** and an **integreator**, with some default properties.
+
+Mitsuba's converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a Mitsuba scene file that contained the specified sample generator and integreator.
+greator**:
 ```
 <sensor id="Camera-camera" type="perspective">
     ...
