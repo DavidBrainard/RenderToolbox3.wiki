@@ -4,13 +4,14 @@ Collada files are designed to be portable and compatible with many applications.
 
 In contrast, adjustments files are designed to work with individual renderers.  Thus, they can contain renderer-specific scene elements, like light transport **sample generators** and **integrators**, and **sampled spectra**.
 
+#### Merging Collada Scene and Adjustments
 Before rendering, RenderToolbox3 merges the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
 * converting the Collada scene file to renderer-specific format
 * supplementing the scene with new elements from the adjustments file
 * replacing elements of the scene with elements from the adjustments file
 * modifying elements of the scene with values from the adjustments file
 
-Usually you won't need to write your own adjustments file.  RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify renderer-specific adjustments in the [Mappings File](Mappings File Format).
+Usually you won't need to write your own adjustments file.  RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify additional renderer-specific adjustments in the [Mappings File](Mappings File Format).
 
 Read on to learn about how adjustments work, behind the scenes.
 
@@ -77,8 +78,8 @@ Mitsuba incorporates the adjustments file into its built-in scene file converter
 </integrator>
 ```
 
-#### Adjustments Via Mappings
-The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the default adjustments files.  These can be new scene elements, or they can replace or modify scene elements that began life in the modeling application and the Collada Scene file.
+#### Mappings File Adjustments
+The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the default adjustments files.  These can be new scene elements, or they can replace or modify scene elements that began life in the modeling application and the Collada Scene file.  RenderToolbox3 combines default and additional adjustments into one grand adjustments file, and applies it to the scene.
 
 The examples below use the mappings file to introduce **sampled spectra** to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
 
