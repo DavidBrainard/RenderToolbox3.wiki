@@ -46,7 +46,7 @@ SurfaceIntegrator "directlighting"
 ```
 
 ##### Mitsuba
-Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema expected by Mitsuba's Collada scene file converter.  Mitsuba's adjustments files are very similar to Mitsuba scene files.
+Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema that is very similar to Mitsuba scene files.
 ```
 <sampler id="Camera-camera_sampler" type="ldsampler">
     <integer name="sampleCount" value="4"/>
