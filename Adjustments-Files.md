@@ -82,7 +82,7 @@ Adjustments can replace or modify scene elements, based on unique identifiers.  
 Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
 
 ##### PBRT
-Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
+Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file with default material and RGB colors:
 ```
 # material DragonMaterial-material
 MakeNamedMaterial "DragonMaterial-material" 
@@ -96,10 +96,11 @@ LightSource "distant"
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-The unadjusted scene contains a material named "DragonMaterial-material", of the default type `uber`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
+This unadjusted scene contains a material named "DragonMaterial-material", of the default type `uber`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which are undesirable for physically-based rendering.
 
 The following mappings specify a replacement material of the PBRT type `plastic`.  They also specify **sampled spectra** to use for the material reflectance and the light.
 ```
+% PBRT-style plastic
 PBRT {
     DragonMaterial-material:Material:plastic
     DragonMaterial-material:roughness.float = 0.003
@@ -107,16 +108,17 @@ PBRT {
     DragonMaterial-material:Ks.spectrum = 300:1.0
 }
 
+% daylight spectrum
 Generic {
-    % use daylight
     Sun-light:light:directional
     Sun-light:intensity.spectrum = D65.spd
 }
 ```
-**Note**: these adjustments are specified using [Scene Target](Mappings Syntax) syntax.
+These adjustments are specified using [Scene Target](Mappings Syntax) syntax.
 
-Using these adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
+Using these adjustments, the scene could be converted to a PBRT scene file that contains replacement material and **sampled spectra**:
 ```
+# material DragonMaterial-material
 MakeNamedMaterial "DragonMaterial-material" 
   "string type" "plastic" 
   "spectrum Kd" "mccBabel-23.spd" 
@@ -129,10 +131,10 @@ LightSource "distant"
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use **sampled spectra** specified in `.spd` files.
+The adjusted scene contains a material named "DragonMaterial-material", of the PBRT type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
 
 ##### Mitsuba
-Again, consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a Mitsuba scene file that contains the following declarations:
+Again, consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a Mitsuba scene file that contains default material and RGB colors:
 ```
 <bsdf id="DragonMaterial-material" type="diffuse">
     <rgb name="reflectance" value="1 0.593133 0.331203"/>
@@ -142,7 +144,7 @@ Again, consider a scene that contains a dragon model and a distant sun light.  T
     <rgb name="irradiance" value="1 1 1"/>
 </emitter>
 ```
-The unadjusted scene contains a material named "DragonMaterial-material", of the default type `diffuse`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
+This unadjusted scene contains a material named "DragonMaterial-material", of the default type `diffuse`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which are undesirable for physically-based rendering.
 
 The following mappings specify a replacement material of the Mitsuba type `roughplastic`.  They also specify **sampled spectra** to use for the material reflectance and the light.
 ```
@@ -158,9 +160,9 @@ Generic {
     Sun-light:intensity.spectrum = D65.spd
 }
 ```
-**Note**: again, these adjustments are specified using [Scene Target](Mappings Syntax) syntax.
+Again, these adjustments are specified using [Scene Target](Mappings Syntax) syntax.
 
-Using these adjustments, the scene could be converted to a Mitsuba scene file that contains the following declarations:
+Using these adjustments, the scene could be converted to a Mitsuba scene file that contains replacement material and **sampled spectra**:
 ```
 <bsdf id="DragonMaterial-material" type="roughplastic">
     <float name="alpha" value="0.1"/>
@@ -172,4 +174,4 @@ Using these adjustments, the scene could be converted to a Mitsuba scene file th
     <spectrum filename="D65.spd" name="irradiance"/>
 </emitter>
 ```
-The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use **sampled spectra** specified in `.spd` files.
+The adjusted scene contains a material named "DragonMaterial-material", of the Mitsuba type `roughplastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
