@@ -14,6 +14,11 @@ Usually you won't need to write your own adjustments file.  RenderTooblox3 has d
 
 Read on to learn about how adjustments work, behind the scenes.
 
+##### Unique Identifiers
+Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
+
+Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
+
 #### Default Adjustments Files
 The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a Modeling application like Blender.
 
@@ -75,11 +80,6 @@ Mitsuba's scene converter would include these scene elements along with scene el
 
 #### Adjustments in the Mappings File
 The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce **sampled spectra** to a scene.
-
-##### Unique Identifiers
-Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
-
-Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
 
 ##### PBRT
 Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file with default material and RGB colors:
