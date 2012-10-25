@@ -35,7 +35,7 @@ Like Collada scene files, the adjustments file uses XML.
     <parameter name="strategy" type="string">all</parameter>
 </SurfaceIntegrator>
 ```
-RenderToolbox3 incorporates the adjustments file into its `ColladaToPBRT()` scene file conversion function.  The result would be a `.pbrt` scene file which contains the specified **sample generator** and **integreator**:
+RenderToolbox3 incorporates the adjustments file into its `ColladaToPBRT()` scene file conversion function.  The result would be a PBRT scene file which contains the specified **sample generator** and **integreator**:
 ```
 # Sampler
 Sampler "lowdiscrepancy" 
@@ -78,27 +78,17 @@ Mitsuba incorporates the adjustments file into its built-in scene file converter
 ```
 
 #### Adjustments Via Mappings
-Surface reflectance replaces scene element, light spectrum modifies scene element.  No way to specify these in Modeler, no good way to expect these in Collada file.
+The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the default adjustments files.  These can be new scene elements, or they can replace or modify scene elements that began life in the modeling application and the Collada Scene file.
 
-Replacement and modification are based on unique identifiers.
+The examples below use the mappings file to introduce sampled spectra to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
+
+##### Unique Identifiers
+Scene elements are replaced and modified based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
+
+When matching `id`s appear in adjustments files of mappings files, the corresponding scene elements will be replaced or modified.  Whether an element is replaced or modified depends on the element's type.  The default behavior in RenderToolbox3 is to replace materials, but modify lights.
 
 ##### PBRT
-scene target mappings excerpt with PBRT material and Generic light
-```
-Generic {
-    % use daylight
-    SunX-light:light:directional
-    SunX-light:intensity.spectrum = D65.spd
-}
-PBRT plasticGroup {
-    DragonMaterial-material:Material:plastic
-    DragonMaterial-material:roughness.float = 0.003
-    DragonMaterial-material:Kd.spectrum = mccBabel-23.spd
-    DragonMaterial-material:Ks.spectrum = 300:1.0
-}
-```
-
-unadjusted scene file excerpt
+Consider scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
 ```
 # material DragonMaterial-material
 MakeNamedMaterial "DragonMaterial-material" 
@@ -106,66 +96,81 @@ MakeNamedMaterial "DragonMaterial-material"
   "rgb Kd" [1.000000 0.593133 0.331203] 
   "float index" [1] 
 
-# light source SunX-light
+# light source Sun-light
 LightSource "distant" 
   "rgb L" [1 1 1] 
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-adjusted scene file excerpt
+The unadjusted scene contains a material named "DragonMaterial-material", of the default type `uber`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
+
+The following mappings specify a replacement material of the PBRT type `plastic`.  They also specify sampled spectra to use for the material reflectance and the light.
+```
+PBRT {
+    DragonMaterial-material:Material:plastic
+    DragonMaterial-material:roughness.float = 0.003
+    DragonMaterial-material:Kd.spectrum = mccBabel-23.spd
+    DragonMaterial-material:Ks.spectrum = 300:1.0
+}
+
+Generic {
+    % use daylight
+    Sun-light:light:directional
+    Sun-light:intensity.spectrum = D65.spd
+}
+```
+**Note**: these adjustments are specified using [Scene Target](Mappings Syntax) syntax.
+
+Using these adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
 ```
 MakeNamedMaterial "DragonMaterial-material" 
   "string type" "plastic" 
-  "spectrum Kd" "/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" 
+  "spectrum Kd" "mccBabel-23.spd" 
   "spectrum Ks" [300:1.0] 
   "float roughness" [0.003] 
 
-# light source SunX-light
+# light source Sun-light
 LightSource "distant" 
-  "spectrum L" "/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" 
+  "spectrum L" "D65.spd" 
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
+The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
 
 ##### Mitsuba
+unadjusted scene file excerpt
+```
+<bsdf id="DragonMaterial-material" type="diffuse">
+    <rgb name="reflectance" value="1 0.593133 0.331203"/>
+</bsdf>
+
+<emitter id="Sun-light" type="directional">
+    <rgb name="irradiance" value="1 1 1"/>
+</emitter>
+```
 scene target mappings excerpt with Mitsuba material and Generic light
 ```
-Generic {
-    % use daylight
-    SunX-light:light:directional
-    SunX-light:intensity.spectrum = D65.spd
-}
-Mitsuba plasticGroup {
+Mitsuba {
     DragonMaterial-material:bsdf:roughplastic
     DragonMaterial-material:alpha.float = 0.1
     DragonMaterial-material:diffuseReflectance.spectrum = mccBabel-23.spd
 }
-```
-unadjusted scene file excerpt
-```
-	<bsdf id="DragonMaterial-material" type="diffuse">
-		<rgb name="reflectance" value="1 0.593133 0.331203"/>
-	</bsdf>
 
-	<emitter id="SunX-light" type="directional">
-		<rgb name="irradiance" value="1 1 1"/>
-		<transform name="toWorld">
-			<lookat origin="-10, 0, 10" target="-9, 0, 10"/>
-		</transform>
-	</emitter>
+Generic {
+    % use daylight
+    Sun-light:light:directional
+    Sun-light:intensity.spectrum = D65.spd
+}
 ```
 adjusted scene file excerpt
 ```
-	<emitter id="SunX-light" type="directional">
-		<rgb name="irradiance" value="1 1 1"/>
-		<transform name="toWorld">
-			<lookat origin="-10, 0, 10" target="-9, 0, 10"/>
-		</transform>
-		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" name="irradiance"/>
-	</emitter>
+<bsdf id="DragonMaterial-material" type="roughplastic">
+    <float name="alpha" value="0.1"/>
+    <spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" name="diffuseReflectance"/>
+</bsdf>
 
-	<bsdf id="DragonMaterial-material" type="roughplastic">
-		<float name="alpha" value="0.1"/>
-		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" name="diffuseReflectance"/>
-	</bsdf>
+<emitter id="Sun-light" type="directional">
+    <rgb name="irradiance" value="1 1 1"/>
+    <spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" name="irradiance"/>
+</emitter>
 ```
