@@ -4,8 +4,7 @@ Collada files are designed to be portable and compatible with many applications.
 
 In contrast, adjustments files are designed to work with individual renderers.  Thus, they can contain renderer-specific scene elements, like light transport **sample generators** and **integrators**, and **sampled spectra**.
 
-#### Merging Adjustments
-Before rendering, RenderToolbox3 merges the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
+Before rendering, RenderToolbox3 combines the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
 * converting the Collada scene file to renderer-specific format
 * supplementing the scene with new elements from the adjustments file
 * replacing elements of the scene with elements from the adjustments file
