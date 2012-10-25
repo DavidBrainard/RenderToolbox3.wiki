@@ -15,25 +15,23 @@ Usually you won't need to write your own adjustments file.  RenderTooblox3 has d
 Read on to learn about how adjustments work, behind the scenes.
 
 #### Default Adjustments
-Integrator and sampler are added to the scene.  No way to specify these in Modeler, no good way to expect these in Collada file.
+The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a Modeling application like Blender.
 
-Actual default adjustments files in RenderData/.
-
-Adjustments are renderer-specific.
+Two such scene elements are light transport **sample generators** and **integreators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
-default adjustments excerpt
+Here is an excerpt from the default PBRT adjustments file, located at `(path-to-RenderToolbox3)/RenderData/PBRTDefaultAdjustments.xml`.  Like Collada scene files, the adjustments file uses XML.
 ```
-    <SurfaceIntegrator id="integrator" type="directlighting">
-        <parameter name="maxdepth" type="integer">5</parameter>
-        <parameter name="strategy" type="string">all</parameter>
-    </SurfaceIntegrator>
+<Sampler id="sampler" type="lowdiscrepancy">
+    <parameter name="pixelsamples" type="integer">8</parameter>
+</Sampler>
 
-    <Sampler id="sampler" type="lowdiscrepancy">
-        <parameter name="pixelsamples" type="integer">8</parameter>
-    </Sampler>
+<SurfaceIntegrator id="integrator" type="directlighting">
+    <parameter name="maxdepth" type="integer">5</parameter>
+    <parameter name="strategy" type="string">all</parameter>
+</SurfaceIntegrator>
 ```
-resulting scene file excerpt
+RenderToolbox3 incorporates the adjustments file into its `ColladaToPBRT()` scene file conversion function.  The result would be a `.pbrt` scene file which contains the specified **sample generator** and **integreator**:
 ```
 # Integrator
 SurfaceIntegrator "directlighting" 
@@ -46,29 +44,29 @@ Sampler "lowdiscrepancy"
 ```
 
 ##### Mitsuba
-default adjustments excerpt
+Here is an excerpt from the default Mitsuba adjustments file, located at `(path-to-RenderToolbox3)/RenderData/MitsubaDefaultAdjustments.xml`.  Like the Collada scene files and Mitsuba scene files, the adjustments file uses XML.
 ```
-    <integrator id="integrator" type="direct">
-        <integer name="shadingSamples" value="100"/>
-    </integrator>
-    
+<sampler id="Camera-camera_sampler" type="ldsampler">
+    <integer name="sampleCount" value="4"/>
+</sampler>
+
+<integrator id="integrator" type="direct">
+    <integer name="shadingSamples" value="100"/>
+</integrator>
+```
+Mitsuba incorporates the adjustments file into its built-in scene file converter.  The result would be a Mitsuba `.xml` scene file which contains the specified **sample generator** and **integreator**:
+```
+<sensor id="Camera-camera" type="perspective">
+    ...
     <sampler id="Camera-camera_sampler" type="ldsampler">
         <integer name="sampleCount" value="4"/>
     </sampler>
-```
-resulting scene file excerpt
-```
-	<integrator id="integrator" type="direct">
-		<integer name="shadingSamples" value="100"/>
-	</integrator>
-	<sensor id="Camera-camera" type="perspective">
-...
-		<sampler id="Camera-camera_sampler" type="ldsampler">
-			<integer name="sampleCount" value="4"/>
-		</sampler>
-...
-	</sensor>
+    ...
+</sensor>
 
+<integrator id="integrator" type="direct">
+    <integer name="shadingSamples" value="100"/>
+</integrator>
 ```
 
 #### Adjustments Via Mappings
