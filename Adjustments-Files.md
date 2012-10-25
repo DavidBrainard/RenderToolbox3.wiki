@@ -17,12 +17,12 @@ Read on to learn about how adjustments work, behind the scenes.
 #### Unique Identifiers
 Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
 
-Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
+Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.
 
-#### Supplementing with Default Adjustments
-The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a modeling application like Blender.
+#### Supplementing: Default Adjustments
+The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These supplement the Collada scene with elements that are necessary for physically-based rendering, but are unknown in modeling applications like Blender, or Collada scene files.
 
-Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
+Two supplementary scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
 Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema expected by the RenderToolbox3 `ColladaToPBRT()` converter.
@@ -78,12 +78,12 @@ Mitsuba's scene converter would include these scene elements along with scene el
 </integrator>
 ```
 
-#### Replacing and Modifying with Adjustments in the Mappings File
-The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce **sampled spectra** to a scene.
+#### Replacing and Modifying: Adjustments in the Mappings File
+The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce a new material and **sampled spectra** to a scene.
 
-Consider Collada scene file that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun".  The Collada scene could be converted to PBRT or Mitsuba, but the material would use a boring default type, and the material reflectance and light spectrum would be specified in RGB colors, which are undesirable for physically based renderers.
+Consider a Collada scene file that contains a dragon model and a distant sun light.  The scene could be converted to PBRT or Mitsuba without any adjustments, but the dragon would use a boring default material type, and the material and light would use undesirable RGB colors.
 
-The examples below show how to create adjusted scene files that replace the default material with a renderer-specific material, and replace RBG colors with sampled spectra.
+The examples below show how adjustments can replace the default material with a renderer-specific material, and modify an existing light to use a sampled spectrum.
 
 ##### PBRT
 Without any adjustments, the dragon scene would be converted to a PBRT scene file with default material and RGB colors:
