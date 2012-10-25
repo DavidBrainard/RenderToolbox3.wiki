@@ -17,7 +17,7 @@ Read on to learn about how adjustments work, behind the scenes.
 #### Default Adjustments
 The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a Modeling application like Blender.
 
-Two such scene elements are light transport **sample generators** and **integreators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
+Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
 Here is an excerpt from the default PBRT adjustments file, located at `(path-to-RenderToolbox3)/RenderData/PBRTDefaultAdjustments.xml`.  Like Collada scene files, the adjustments file uses XML.
