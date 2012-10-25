@@ -19,7 +19,7 @@ Adjustments can replace or modify scene elements, based on unique identifiers.  
 
 Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
 
-#### Default Adjustments Files
+#### Supplementing with Default Adjustments
 The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a modeling application like Blender.
 
 Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
@@ -78,7 +78,7 @@ Mitsuba's scene converter would include these scene elements along with scene el
 </integrator>
 ```
 
-#### Adjustments in the Mappings File
+#### Replacing and Modifying with Adjustments in the Mappings File
 The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce **sampled spectra** to a scene.
 
 Consider Collada scene file that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun".  The Collada scene could be converted to PBRT or Mitsuba, but the material would use a boring default type, and the material reflectance and light spectrum would be specified in RGB colors, which are undesirable for physically based renderers.
