@@ -33,14 +33,14 @@ Here is an excerpt from the default PBRT adjustments file, located at `(path-to-
 ```
 RenderToolbox3 incorporates the adjustments file into its `ColladaToPBRT()` scene file conversion function.  The result would be a `.pbrt` scene file which contains the specified **sample generator** and **integreator**:
 ```
+# Sampler
+Sampler "lowdiscrepancy" 
+  "integer pixelsamples" [8]
+
 # Integrator
 SurfaceIntegrator "directlighting" 
   "integer maxdepth" [5] 
   "string strategy" "all" 
-
-# Sampler
-Sampler "lowdiscrepancy" 
-  "integer pixelsamples" [8] 
 ```
 
 ##### Mitsuba
