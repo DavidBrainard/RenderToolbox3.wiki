@@ -157,7 +157,9 @@ adjusted scene file excerpt
 		</transform>
 		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" name="irradiance"/>
 	</emitter>
+
 	<bsdf id="DragonMaterial-material" type="roughplastic">
 		<float name="alpha" value="0.1"/>
 		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" name="diffuseReflectance"/>
 	</bsdf>
+```
