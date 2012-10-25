@@ -10,7 +10,7 @@ Before rendering, RenderToolbox3 merges the Collada scene file and adjustments f
 * replacing elements of the scene with elements from the adjustments file
 * modifying elements of the scene with values from the adjustments file
 
-Usually you won't need to write your own adjustments file because RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify renderer-specific adjustments in the [Mappings File](Mappings File Format).
+Usually you won't need to write your own adjustments file.  RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify renderer-specific adjustments in the [Mappings File](Mappings File Format).
 
 Read on to learn about how adjustments work, behind the scenes.
 
