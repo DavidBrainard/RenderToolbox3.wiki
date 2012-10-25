@@ -2,7 +2,7 @@ RenderToolbox3 uses adjustments files to supplement Collada scene files.  Togeth
 
 Collada files are designed to be portable and compatible with many applications.  Thus, they contain the kinds of scene elements that applications tend to agree on, like cameras, lights, polygon meshes, and RGB colors.
 
-In contrast, adjustments files are designed to work with individual renderers.  Thus, they can contain renderer-specific scene elements, like light transport sample generators and integrators, and sampled spectra.
+In contrast, adjustments files are designed to work with individual renderers.  Thus, they can contain renderer-specific scene elements, like light transport **sample generators** and **integrators**, and **sampled spectra**.
 
 Before rendering, RenderToolbox3 merges the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
 * converting the Collada scene file to renderer-specific format
@@ -80,7 +80,7 @@ Mitsuba incorporates the adjustments file into its built-in scene file converter
 #### Adjustments Via Mappings
 The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the default adjustments files.  These can be new scene elements, or they can replace or modify scene elements that began life in the modeling application and the Collada Scene file.
 
-The examples below use the mappings file to introduce sampled spectra to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
+The examples below use the mappings file to introduce **sampled spectra** to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
 
 ##### Unique Identifiers
 Scene elements are replaced and modified based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
@@ -104,7 +104,7 @@ LightSource "distant"
 ```
 The unadjusted scene contains a material named "DragonMaterial-material", of the default type `uber`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
 
-The following mappings specify a replacement material of the PBRT type `plastic`.  They also specify sampled spectra to use for the material reflectance and the light.
+The following mappings specify a replacement material of the PBRT type `plastic`.  They also specify **sampled spectra** to use for the material reflectance and the light.
 ```
 PBRT {
     DragonMaterial-material:Material:plastic
@@ -135,7 +135,7 @@ LightSource "distant"
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
+The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use **sampled spectra** specified in `.spd` files.
 
 ##### Mitsuba
 Again, consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a Mitsuba scene file that contains the following declarations:
@@ -150,7 +150,7 @@ Again, consider a scene that contains a dragon model and a distant sun light.  T
 ```
 The unadjusted scene contains a material named "DragonMaterial-material", of the default type `diffuse`.  It also contains a light named "Sun-light".  Both scene elements use RGB colors, which is undesirable for physically-based rendering.
 
-The following mappings specify a replacement material of the Mitsuba type `roughplastic`.  They also specify sampled spectra to use for the material reflectance and the light.
+The following mappings specify a replacement material of the Mitsuba type `roughplastic`.  They also specify **sampled spectra** to use for the material reflectance and the light.
 ```
 Mitsuba {
     DragonMaterial-material:bsdf:roughplastic
@@ -178,4 +178,4 @@ Using these adjustments, the scene could be converted to a Mitsuba scene file th
     <spectrum filename="D65.spd" name="irradiance"/>
 </emitter>
 ```
-The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use sampled spectra specified in `.spd` files.
+The adjusted scene contains a material named "DragonMaterial-material", of the specified type `plastic`.  Both The material and the "Sun-light" use **sampled spectra** specified in `.spd` files.
