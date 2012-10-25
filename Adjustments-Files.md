@@ -23,11 +23,53 @@ Adjustments are renderer-specific.
 
 ##### PBRT
 default adjustments excerpt
+```
+    <SurfaceIntegrator id="integrator" type="directlighting">
+        <parameter name="maxdepth" type="integer">5</parameter>
+        <parameter name="strategy" type="string">all</parameter>
+    </SurfaceIntegrator>
+
+    <Sampler id="sampler" type="lowdiscrepancy">
+        <parameter name="pixelsamples" type="integer">8</parameter>
+    </Sampler>
+```
 resulting scene file excerpt
+```
+# Integrator
+SurfaceIntegrator "directlighting" 
+  "integer maxdepth" [5] 
+  "string strategy" "all" 
+
+# Sampler
+Sampler "lowdiscrepancy" 
+  "integer pixelsamples" [8] 
+```
 
 ##### Mitsuba
 default adjustments excerpt
+```
+    <integrator id="integrator" type="direct">
+        <integer name="shadingSamples" value="100"/>
+    </integrator>
+    
+    <sampler id="Camera-camera_sampler" type="ldsampler">
+        <integer name="sampleCount" value="4"/>
+    </sampler>
+```
 resulting scene file excerpt
+```
+	<integrator id="integrator" type="direct">
+		<integer name="shadingSamples" value="100"/>
+	</integrator>
+	<sensor id="Camera-camera" type="perspective">
+...
+		<sampler id="Camera-camera_sampler" type="ldsampler">
+			<integer name="sampleCount" value="4"/>
+		</sampler>
+...
+	</sensor>
+
+```
 
 #### Adjustments Via Mappings
 Surface reflectance replaces scene element, light spectrum modifies scene element.  No way to specify these in Modeler, no good way to expect these in Collada file.
@@ -36,10 +78,36 @@ Replacement and modification are based on unique identifiers.
 
 ##### PBRT
 scene target mappings excerpt with PBRT material and Generic light
+```
+Generic {
+    % use daylight
+    SunX-light:light:directional
+    SunX-light:intensity.spectrum = D65.spd
+}
+PBRT plasticGroup {
+    DragonMaterial-material:Material:plastic
+    DragonMaterial-material:roughness.float = 0.003
+    DragonMaterial-material:Kd.spectrum = mccBabel-23.spd
+    DragonMaterial-material:Ks.spectrum = 300:1.0
+}
+```
+
 unadjusted scene file excerpt
 adjusted scene file excerpt
 
 ##### Mitsuba
 scene target mappings excerpt with Mitsuba material and Generic light
+```
+Generic {
+    % use daylight
+    SunX-light:light:directional
+    SunX-light:intensity.spectrum = D65.spd
+}
+Mitsuba plasticGroup {
+    DragonMaterial-material:bsdf:roughplastic
+    DragonMaterial-material:alpha.float = 0.1
+    DragonMaterial-material:diffuseReflectance.spectrum = mccBabel-23.spd
+}
+```
 unadjusted scene file excerpt
 adjusted scene file excerpt
