@@ -14,7 +14,7 @@ Usually you won't need to write your own adjustments file.  RenderTooblox3 has d
 
 Read on to learn about how adjustments work, behind the scenes.
 
-##### Unique Identifiers
+#### Unique Identifiers
 Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
 
 Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
