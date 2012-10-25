@@ -14,7 +14,7 @@ Usually you won't need to write your own adjustments file.  RenderTooblox3 has d
 
 Read on to learn about how adjustments work, behind the scenes.
 
-#### Default Adjustments
+#### Default Adjustments Files
 The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These specify scene elements which are necessary for physically-based rendering, but which would be difficult or impossible to specify in a Collada scene file using a Modeling application like Blender.
 
 Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
@@ -73,15 +73,13 @@ Mitsuba's converter would include these scene elements along with scene elements
 </integrator>
 ```
 
-#### Mappings File Adjustments
-The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the  adjustments file.  These can be new scene elements, or they can replace or modify scene elements from the Collada Scene file.
-
-The examples below use the mappings file to introduce **sampled spectra** to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
+#### Adjustments in the Mappings File
+The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce **sampled spectra** to a scene.
 
 ##### Unique Identifiers
-Scene elements are replaced and modified based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
+Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
 
-When matching `id`s appear in adjustments files of mappings files, the corresponding scene elements will be replaced or modified.  Whether an element is replaced or modified depends on the element's type.  The default behavior in RenderToolbox3 is to replace materials, but modify lights.
+Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is totally replaced or only modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
 
 ##### PBRT
 Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
