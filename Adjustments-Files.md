@@ -74,7 +74,7 @@ Mitsuba's converter would include these scene elements along with scene elements
 ```
 
 #### Mappings File Adjustments
-The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the default adjustments files.  These can be new scene elements, or they can replace or modify scene elements that began life in the modeling application and the Collada Scene file.  RenderToolbox3 combines default and additional adjustments into one grand adjustments file, and applies it to the scene.
+The [mappings file](Mappings File Format) can specify scene adjustments in addition to those specified in the  adjustments file.  These can be new scene elements, or they can replace or modify scene elements from the Collada Scene file.
 
 The examples below use the mappings file to introduce **sampled spectra** to a scene.  They declare a plastic material which replaces the default material used by each renderer.  They also declare a light, which modifies an existing light that was specified in the modeling application.
 
