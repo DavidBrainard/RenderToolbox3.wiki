@@ -20,7 +20,11 @@ The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments file
 Two such scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
-Here is an excerpt from the default PBRT adjustments file, located at `(path-to-RenderToolbox3)/RenderData/PBRTDefaultAdjustments.xml`.  Like Collada scene files, the adjustments file uses XML.
+Here is an excerpt from the default PBRT adjustments file, located here:
+```
+(path-to-RenderToolbox3)/RenderData/PBRTDefaultAdjustments.xml
+```
+Like Collada scene files, the adjustments file uses XML.
 ```
 <Sampler id="sampler" type="lowdiscrepancy">
     <parameter name="pixelsamples" type="integer">8</parameter>
@@ -44,7 +48,11 @@ SurfaceIntegrator "directlighting"
 ```
 
 ##### Mitsuba
-Here is an excerpt from the default Mitsuba adjustments file, located at `(path-to-RenderToolbox3)/RenderData/MitsubaDefaultAdjustments.xml`.  Like the Collada scene files and Mitsuba scene files, the adjustments file uses XML.
+Here is an excerpt from the default Mitsuba adjustments file, located here:
+```
+(path-to-RenderToolbox3)/RenderData/MitsubaDefaultAdjustments.xml
+```
+Like the Collada scene files and Mitsuba scene files, the adjustments file uses XML.
 ```
 <sampler id="Camera-camera_sampler" type="ldsampler">
     <integer name="sampleCount" value="4"/>
