@@ -100,7 +100,7 @@ LightSource "distant"
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-The material has the `id` "DragonMaterial-material", and it has the default type `uber`.  The light has the `id` "Sun-light".  Both scene elements use RGB colors.
+The material has the `id` "DragonMaterial-material", and it has the default type `uber`.  The light has the `id` "Sun-light".  Both scene elements use `rgb` colors.
 
 The following mappings adjust the scene with a replacement material of the PBRT type `plastic`.  They also adjust the scene to use **sampled spectra** for the plastic reflectance and the light emission:
 ```
@@ -148,7 +148,7 @@ Without any adjustments, the dragon scene would be converted to a Mitsuba scene 
     <rgb name="irradiance" value="1 1 1"/>
 </emitter>
 ```
-The material has the `id` "DragonMaterial-material", and it has the default type `diffuse`.  The light has the `id` "Sun-light".  Both scene elements use RGB colors.
+The material has the `id` "DragonMaterial-material", and it has the default type `diffuse`.  The light has the `id` "Sun-light".  Both scene elements use `rgb` colors.
 
 The following mappings adjust the scene with a replacement material of the Mitsuba type `plastic`.  They also adjust the scene to use **sampled spectra** for the plastic reflectance and the light emission:
 ```
