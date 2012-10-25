@@ -93,7 +93,33 @@ PBRT plasticGroup {
 ```
 
 unadjusted scene file excerpt
+```
+# material DragonMaterial-material
+MakeNamedMaterial "DragonMaterial-material" 
+  "string type" "uber" 
+  "rgb Kd" [1.000000 0.593133 0.331203] 
+  "float index" [1] 
+
+# light source SunX-light
+LightSource "distant" 
+  "rgb L" [1 1 1] 
+  "point from" [0 0 0] 
+  "point to" [0 0 -1] 
+```
 adjusted scene file excerpt
+```
+MakeNamedMaterial "DragonMaterial-material" 
+  "string type" "plastic" 
+  "spectrum Kd" "/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" 
+  "spectrum Ks" [300:1.0] 
+  "float roughness" [0.003] 
+
+# light source SunX-light
+LightSource "distant" 
+  "spectrum L" "/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" 
+  "point from" [0 0 0] 
+  "point to" [0 0 -1] 
+```
 
 ##### Mitsuba
 scene target mappings excerpt with Mitsuba material and Generic light
@@ -110,4 +136,28 @@ Mitsuba plasticGroup {
 }
 ```
 unadjusted scene file excerpt
+```
+	<bsdf id="DragonMaterial-material" type="diffuse">
+		<rgb name="reflectance" value="1 0.593133 0.331203"/>
+	</bsdf>
+
+	<emitter id="SunX-light" type="directional">
+		<rgb name="irradiance" value="1 1 1"/>
+		<transform name="toWorld">
+			<lookat origin="-10, 0, 10" target="-9, 0, 10"/>
+		</transform>
+	</emitter>
+```
 adjusted scene file excerpt
+```
+	<emitter id="SunX-light" type="directional">
+		<rgb name="irradiance" value="1 1 1"/>
+		<transform name="toWorld">
+			<lookat origin="-10, 0, 10" target="-9, 0, 10"/>
+		</transform>
+		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/D65.spd" name="irradiance"/>
+	</emitter>
+	<bsdf id="DragonMaterial-material" type="roughplastic">
+		<float name="alpha" value="0.1"/>
+		<spectrum filename="/Users/ben/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-23.spd" name="diffuseReflectance"/>
+	</bsdf>
