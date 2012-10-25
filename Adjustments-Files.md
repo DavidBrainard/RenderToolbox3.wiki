@@ -4,13 +4,15 @@ Collada files are designed to be portable and compatible with many applications.
 
 In contrast, adjustments files are designed to work with particular physically-based renderers.  Thus, they can contain renderer-specific scene elements, like light transport sample generators and integrators, and sampled spectra.
 
-Before rendering, the Collada scene file and adjustments file are merged into a single renderer-specific scene file.  The merging involves:
-** supplementing the Collada scene with new elements from the adjustments file
-** replacing elements of the Collada scene with elements from the adjustments file
-** modifying elements of the Collada scene with values from the adjustments file
+Before rendering, RenderToolbox3 merges the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
+* supplementing the Collada scene with new elements from the adjustments file
+* replacing elements of the Collada scene with elements from the adjustments file
+* modifying elements of the Collada scene with values from the adjustments file
 
-Example
+Usually you won't need to write your own adjustments file because RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify renderer-specific adjustments in the [Mappings File](Mappings File Format).
 
-Default Adjustments
+Read on to learn about how adjustments work, behind the scenes.
 
-Via Mappings
+#### Default Adjustments
+
+#### Adjustments Via Mappings
