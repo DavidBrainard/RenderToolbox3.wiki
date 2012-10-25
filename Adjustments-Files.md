@@ -58,7 +58,7 @@ Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdj
 ```
 These adjustments specify a **sample generator** and an **integreator**, with some default properties.
 
-Mitsuba's converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a Mitsuba scene file that contained the specified sample generator and integrator, as in this excerpt:
+Mitsuba's scene converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a Mitsuba scene file that contained the specified sample generator and integrator, as in this excerpt:
 ```
 <sensor id="Camera-camera" type="perspective">
     ...
