@@ -15,5 +15,31 @@ Usually you won't need to write your own adjustments file.  RenderTooblox3 has d
 Read on to learn about how adjustments work, behind the scenes.
 
 #### Default Adjustments
+Integrator and sampler are added to the scene.  No way to specify these in Modeler, no good way to expect these in Collada file.
+
+Actual default adjustments files in RenderData/.
+
+Adjustments are renderer-specific.
+
+##### PBRT
+default adjustments excerpt
+resulting scene file excerpt
+
+##### Mitsuba
+default adjustments excerpt
+resulting scene file excerpt
 
 #### Adjustments Via Mappings
+Surface reflectance replaces scene element, light spectrum modifies scene element.  No way to specify these in Modeler, no good way to expect these in Collada file.
+
+Replacement and modification are based on unique identifiers.
+
+##### PBRT
+scene target mappings excerpt with PBRT material and Generic light
+unadjusted scene file excerpt
+adjusted scene file excerpt
+
+##### Mitsuba
+scene target mappings excerpt with Mitsuba material and Generic light
+unadjusted scene file excerpt
+adjusted scene file excerpt
