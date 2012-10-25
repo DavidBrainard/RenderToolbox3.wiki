@@ -79,7 +79,7 @@ The [mappings file](Mappings File Format) can specify scene adjustments to be ad
 ##### Unique Identifiers
 Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
 
-Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is totally replaced or only modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
+Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.  In the examples below, the default behavior is to totally replace materials and to only modify lights.
 
 ##### PBRT
 Consider a scene that contains a dragon model and a distant sun light.  The dragon model uses a material named "DragonMaterial" and the light is named "Sun.  Without any adjustments, the scene could be converted to a PBRT scene file that contains the following declarations:
