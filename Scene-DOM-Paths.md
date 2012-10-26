@@ -121,6 +121,6 @@ This path has 5 parts:
 * `:input|semantic=VERTEX` means, "Descend into the particular part of the polygon list that contains `VERTEX` positions (as opposed to `NORMAL` vectors)".
 * `.source` means, "Get the value of the `source` attribute of the `VERTEX` positions".
 
-Following this path would lead to a reference, indicating where to find actual numerical vertex data.
+Following this path would lead to a reference, indicating where to find actual numerical data.
 
-RenderToolbox3 uses Scene DOM Paths like this internally.  Users probably never need to worry about such long paths.
+RenderToolbox3 uses Scene DOM Paths like this internally.  Users probably don't need to worry about such long paths or data indirection.
