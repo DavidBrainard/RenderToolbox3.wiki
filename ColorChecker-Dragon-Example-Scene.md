@@ -20,8 +20,124 @@ _Above, Mitsuba rendered the Dragon scene, 24 times, with the dragon's color as 
 
 #### Dragon.dae
 
+
 #### MakeDragonColorChecker.m
+```
+%% Render the Dragon scene with 24 ColorChecker colors.
+
+clear;
+clc;
+
+%% Create new files in the same folder as these example files.
+working = fullfile(RenderToolboxRoot(), 'ExampleScenes', 'Dragon');
+cd(working);
+
+%% Choose example files.
+sceneFile = 'Dragon.dae';
+conditionsFile = 'DragonColorCheckerConditions.txt';
+mappingsFile = 'DragonColorCheckerMappings.txt';
+
+%% Choose batch renderer options.
+
+% which colors to use, [] means all 24
+hints.whichConditions = [];
+
+% pixel size of each rendering
+hints.imageWidth = 150;
+hints.imageHeight = 120;
+
+% automatically clean up batch renderer intermediate files?
+hints.isDeleteIntermediates = true;
+
+% put multi-spectral renderings in a subfolder
+hints.outputFolder = fullfile(working, 'outputColorChecker');;
+
+%% Render with Mitsuba and PBRT.
+
+% how to convert multi-spectral images to sRGB
+toneMapFactor = 100;
+isScaleGamma = true;
+
+% make a montage with each renderer
+for renderer = {'Mitsuba', 'PBRT'}
+    
+    % choose one renderer
+    hints.renderer = renderer{1};
+    
+    % make 24 multispectral renderings, saved in .mat files
+    outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
+    
+    % condense multispectral renderings into one sRGB montage, 
+    %   saved in a .tiff file
+    montageName = sprintf('%s (%s)', 'DragonColorChecker', hints.renderer);
+    montageFile = [montageName '.tiff'];
+    [SRGBMontage, XYZMontage] = ...
+        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma);
+    
+    % display the sRGB montage
+    ShowXYZAndSRGB([], SRGBMontage, montageName);
+end
+
+% automatically clean up multi-spectral renderings?
+if hints.isDeleteIntermediates
+    rmdir(batchOutputs, 's')
+end
+```
 
 #### DragonColorCheckerMappings.txt
+```
+Collada {
+    % swap camera handedness from Blender's Collada output
+    Camera:scale|sid=scale = -1 1 1
+}
+
+% specify generic scene elements that apply to PBRT and Mitsuba
+Generic {
+    % make gray walls and floor
+    WallMaterial-material:material:matte
+    WallMaterial-material:diffuseReflectance.spectrum = 300:0.75 800:0.75
+    FloorMaterial-material:material:matte
+    FloorMaterial-material:diffuseReflectance.spectrum = 300:0.5 800:0.5
+
+    % make a color-changing, matte dragon!
+    DragonMaterial-material:material:matte
+    DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
+
+    % use a daylight spectrum for all 3 lights
+    SunX-light:light:directional
+    SunX-light:intensity.spectrum = D65.spd
+    SunY-light:light:directional
+    SunY-light:intensity.spectrum = D65.spd
+    SunZ-light:light:directional
+    SunZ-light:intensity.spectrum = D65.spd
+}
+```
 
 #### DragonColorCheckerConditions.txt
+```
+dragonColor
+mccBabel-1.spd
+mccBabel-2.spd
+mccBabel-3.spd
+mccBabel-4.spd
+mccBabel-5.spd
+mccBabel-6.spd
+mccBabel-7.spd
+mccBabel-8.spd
+mccBabel-9.spd
+mccBabel-10.spd
+mccBabel-11.spd
+mccBabel-12.spd
+mccBabel-13.spd
+mccBabel-14.spd
+mccBabel-15.spd
+mccBabel-16.spd
+mccBabel-17.spd
+mccBabel-18.spd
+mccBabel-19.spd
+mccBabel-20.spd
+mccBabel-21.spd
+mccBabel-22.spd
+mccBabel-23.spd
+mccBabel-24.spd
+```
