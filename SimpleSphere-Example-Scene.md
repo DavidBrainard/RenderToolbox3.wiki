@@ -99,7 +99,7 @@ end
 
 It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
 
-The sphere material properties are contained in blocks of code that use group identifiers: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name. 
+The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name. 
 
 **Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
 ```
@@ -155,8 +155,15 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 #### SimpleSphereConditions.txt
 `SimpleSphereConditions.txt` is the conditions file, which lists variable names and values for each condition.
 
-For SimpleSphere, it lists two variables:
-* `imageName`
+It lists 2 variables:
+* `imageName` specifies the name of the `.mat` file where the batch renderer should save multi-spectral renderings.  These names don't show up in the final montage, but may have other uses.
+* `groupName` controls which blocks of code in the mappings should be used for each condition.
+
+For each variable, it lists 3 values.  The scene will be rendered 3 times, each time using variable values from one row.
+
+For example, the 2nd time the scene is rendered, the batch renderer will choose values from the 2nd row:
+* It will multi-spectral renderings in a file named `simpleSphereWard.mat`.
+* The block of code in the mappings file with the name `wardGroup` will be active, and blocks with other names will be inactive.
 ```
 imageName		groupName
 simpleSphereMatte	matteGroup
@@ -164,3 +171,5 @@ simpleSphereWard	wardGroup
 simpleSphereMetal	metalGroup
 ```
 See [[Conditions File Format]] for more about specifying variables and values.
+
+See [[Mappings File Format]] for more about mappings group names.
