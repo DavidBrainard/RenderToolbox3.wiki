@@ -18,7 +18,7 @@ The ColorChecker Dragon uses 4 files:
 * `Dragon.dae` is the Collada scene file with camera, lights, dragon, floor, walls, and default materials.
 * `MakeDragonColorChecker.m` is the Matlab script that generates renderings and the final montage.
 * `DragonColorCheckerMappings.txt` introduces new materials and sampled spectra to the scene.
-* `DragonColorCheckerConditions.txt` lists 24 sampled spectra for the dragon to use.
+* `DragonColorCheckerConditions.txt` lists 24 sampled spectra, for 24 renderings.
 
 Read more below, about how each file contributes to the final montage.
 
