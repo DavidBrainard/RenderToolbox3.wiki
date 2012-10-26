@@ -39,7 +39,7 @@ The following Scene DOM Path could be used with the XML example above.  It speci
 Camera:rotate|sid=rotationX
 ```
 This path has 2 parts:
-* `Camera` means, "Start with the element whose 'id' attribute has the value `Camera`".
+* `Camera` means, "Start with the element whose `id` attribute has the value `Camera`".
 * `:rotate|sid=rotationX` means, "Descend through a child element whose name is `rotate`, and whose `sid` attribute has the value `rotationX`".
 
 Following the path would lead to the x-rotation value, `1 0 0 0`.
@@ -115,7 +115,7 @@ A longer path could point to a child element after disambiguating multiple inter
 Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
 ```
 This path has 5 parts:
-* `Sphere-mesh` means, "Start with the element that has the id `Sphere-mesh`".
+* `Sphere-mesh` means, "Start with the element identified as `Sphere-mesh`".
 * `:mesh` means, "Descend into the actual mesh data contained inside `Sphere-mesh`".
 * `:polylist|material=SphereMaterial` means, "Descend into the particular polygon list of a material called `SphereMaterial`".
 * `:input|semantic=VERTEX` means, "Descend into the particular part of the polygon list that contains `VERTEX` positions (as opposed to `NORMAL` vectors)".
