@@ -76,10 +76,10 @@ for renderer = {'Mitsuba', 'PBRT'}
     % choose one renderer
     hints.renderer = renderer{1};
     
-    % make 24 multispectral renderings, saved in .mat files
+    % make 24 multi-spectral renderings, saved in .mat files
     outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
     
-    % condense multispectral renderings into one sRGB montage, 
+    % condense multi-spectral renderings into one sRGB montage, 
     %   saved in a .tiff file
     montageName = sprintf('%s (%s)', 'DragonColorChecker', hints.renderer);
     montageFile = [montageName '.tiff'];
