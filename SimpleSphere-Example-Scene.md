@@ -164,8 +164,8 @@ It lists 2 keword variables, which affect how the scene is rendered:
 * `groupName` specifies which blocks of code in the mappings should be used for each condition.
 
 It lists 3 rows of values.  The scene will be rendered 3 times, each time using variable values from one row.  The 2nd time the scene is rendered, the batch renderer would use values from the 2nd row of values:
-* It will save multi-spectral renderings in a file named `simpleSphereWard.mat`.
-* The block of code in the mappings file with the name `wardGroup` will be active, and blocks with other names will be inactive.
+* It would save multi-spectral renderings in a file named `simpleSphereWard.mat`.
+* The block of code in the mappings file with the name `wardGroup` would be active, and blocks with other names would be inactive.
 
 Here is the full text:
 ```
