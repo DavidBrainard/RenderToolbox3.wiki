@@ -30,7 +30,7 @@ In Blender, try creating a new empty scene.  You might need to delete a few obje
 #### MakeSimpleSphere.m
 `MakeSimpleSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
 
-Here is the full text of `MakeSimpleSphere.m`:
+Here is the full text of `MakeSimpleSphere.m`, with lots of comments:
 ```
 %% Render the SimpleSphere scene with 3 materials.
 
@@ -95,6 +95,11 @@ end
 ```
 
 #### SimpleSphereMappings.txt
+`SimpleSphereMappings.txt` modifies the scene with things that Collada doesn't know about.  It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
+
+The sphere material properties are contained in blocks of code that use group identifiers: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name. 
+
+**Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
@@ -139,6 +144,11 @@ Generic metalGroup {
     Material-material:k.spectrum = Au.k.spd
 }
 ```
+**Note**: the names `Camera`, `Point-light`, and `Material-material` are the unique identifiers for elements of the scene.  These identifiers are used in the Collada scene file and the mappings file, and are the points of contact between the two files.
+
+See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings and introducing new elements to the scene.
+
+See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element unique identifiers.
 
 #### SimpleSphereConditions.txt
 ```
