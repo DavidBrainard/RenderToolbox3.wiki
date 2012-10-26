@@ -50,7 +50,8 @@ hints.imageHeight = 120;
 hints.isDeleteIntermediates = true;
 
 % put multi-spectral renderings in a subfolder
-hints.outputFolder = fullfile(working, 'outputColorChecker');;
+batchOutputs = fullfile(working, 'outputColorChecker');
+hints.outputFolder = batchOutputs;
 
 %% Render with Mitsuba and PBRT.
 
