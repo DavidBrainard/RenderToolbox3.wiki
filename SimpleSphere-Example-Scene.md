@@ -21,7 +21,118 @@ _Above, Mitsuba rendered the SimpleSphere scene, 3 times, with the sphere materi
 #### SimpleSphere.dae
 
 #### MakeSimpleSphere.m
+```
+%% Render the SimpleSphere scene with 3 materials.
+
+clear;
+clc;
+
+%% Create new files in the same folder as these example files.
+working = fullfile(RenderToolboxRoot(), 'ExampleScenes', 'SimpleSphere');
+cd(working);
+
+%% Choose example files.
+sceneFile = 'SimpleSphere.dae';
+conditionsFile = 'SimpleSphereConditions.txt';
+mappingsFile = 'SimpleSphereMappings.txt';
+
+%% Choose batch renderer options.
+
+% which materials to use, [] means all 3
+hints.whichConditions = [];
+
+% pixel size of each rendering
+hints.imageWidth = 200;
+hints.imageHeight = 160;
+
+% automatically clean up batch renderer intermediate files?
+hints.isDeleteIntermediates = true;
+
+% put multi-spectral renderings in a subfolder
+hints.outputFolder = fullfile(working, 'outputs');
+
+%% Render with Mitsuba and PBRT.
+
+% how to convert multi-spectral images to sRGB
+toneMapFactor = 100;
+isScaleGamma = true;
+
+% make a montage with each renderer
+for renderer = {'Mitsuba', 'PBRT'}
+    
+    % choose one renderer
+    hints.renderer = renderer{1};
+    
+    % make 3 multispectral renderings, saved in .mat files
+    outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
+    
+    % condense multispectral renderings into one sRGB montage,
+    %   saved in a .tiff file
+    montageName = sprintf('%s (%s)', 'SimpleSphere', hints.renderer);
+    montageFile = [montageName '.tiff'];
+    [SRGBMontage, XYZMontage] = ...
+        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma);
+    
+    % display the sRGB montage
+    ShowXYZAndSRGB([], SRGBMontage, montageName);
+end
+
+% automatically clean up multi-spectral renderings?
+if hints.isDeleteIntermediates
+    rmdir(batchOutputs, 's')
+end
+```
 
 #### SimpleSphereMappings.txt
+```
+Collada {
+    % swap camera handedness from Blender's Collada output
+    Camera:scale|sid=scale = -1 1 1
+
+    % make sure the point light behaves with inverse-square attenuation
+    Point-light:technique_common:point:constant_attenuation = 1
+    Point-light:technique_common:point:linear_attenuation = 0
+    Point-light:technique_common:point:quadratic_attenuation = 1
+}
+
+% specify generic scene elements under the "matteGroup" condition
+Generic matteGroup {
+    % generic matte sphere material
+    Material-material:material:matte
+
+    % make it red
+    Material-material:diffuseReflectance.spectrum = mccBabel-11.spd
+}
+
+% specify generic scene elements under the "wardGroup" condition
+Generic wardGroup {
+    % generic anisotropic ward sphere material
+    Material-material:material:anisoward
+    Material-material:alphaU.float = 0.2
+    Material-material:alphaV.float = 0.2
+
+    % make it green
+    Material-material:diffuseReflectance.spectrum = mccBabel-7.spd
+}
+
+% specify generic scene elements under the "metalGroup" condition
+Generic metalGroup {
+    % generic metal sphere material
+    Material-material:material:metal
+
+    % make the surface somewhat rough
+    Material-material:roughness.float = 0.4
+
+    % make it out of gold!
+    Material-material:eta.spectrum = Au.eta.spd
+    Material-material:k.spectrum = Au.k.spd
+}
+```
 
 #### SimpleSphereConditions.txt
+```
+imageName		groupName
+simpleSphereMatte	matteGroup
+simpleSphereWard	wardGroup
+simpleSphereMetal	metalGroup
+```
