@@ -1,9 +1,10 @@
-Scene description.
+The Dragon example scene contains a dragon model in the corner of a room, illuminated with 3 directional lights.  The ColorChecker version of the scene uses 24 sampled spectra to render the dragon in 24 colors.  The final 4x6 montage of 24 dragons resembles a standard ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) chart.
 
+The scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Dragon/
 ```
-
+Here is what the final montage looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the Dragon scene, 24 times, with the dragon's color as a variable._
