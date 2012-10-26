@@ -18,7 +18,7 @@ The SimpleSphere uses 4 files:
 * `SimpleSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
 * `MakeSimpleSphere.m` is the Matlab script that generates renderings and the final montage.
 * `SimpleSphereMappings.txt` introduces new materials and sampled spectra to the scene.
-* `SimpleSphereConditions.txt` lists 3 image names and 3 mappings groups to use for the 3 renderings.
+* `SimpleSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
 
 Read more below, about how each file contributes to the final montage.
 
