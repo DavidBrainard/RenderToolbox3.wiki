@@ -13,10 +13,10 @@ _Above, the SimpleSphere scene was rendered with the PBRT renderer, 3 times, wit
 _Above, the SimpleSphere scene was rendered with the Mitsuba renderer, 3 times, with the sphere material as a variable._
 
 #### Files
-* SimpleSphere.dae
-* MakeSimpleSphere.m
-* SimpleSphereMappings.txt
-* SimpleSphereConditions.txt
+* `SimpleSphere.dae`
+* `MakeSimpleSphere.m`
+* `SimpleSphereMappings.txt`
+* `SimpleSphereConditions.txt`
 
 #### SimpleSphere.dae
 
