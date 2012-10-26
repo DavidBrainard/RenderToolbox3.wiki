@@ -10,11 +10,13 @@ There are four example scenes in there:
 #### Blender
 To create your own scenes, you must model the camera, lights, shapes, and materials in a modeling application like Blender.  Blender has some helpful [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
-The videos most relevant to RenderToolbox3 are:
+The videos that are most relevant to RenderToolbox3 are:
 * [Download and Install](http://cgcookie.com/blender/2010/08/31/into-to-blender-downloading-and-installing/)
 * [Interface and Navigation](http://cgcookie.com/blender/2010/08/31/blender-interface-and-navigation/)
 * [Modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/)
 * [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/)
 * [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/)
+
+**Note**: in order to work with materials in RenderToolbox3, you must first define a material in the modeler to act as a placeholder.  The [modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/) video tells how to do this.
 
 When you have a scene you like, you must export it to a Collada scene file.  Try clicking **File** -> **Export** -> **COLLADA (.dae)**.
