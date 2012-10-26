@@ -32,7 +32,7 @@ In Blender, try creating a new empty scene.  You might need to delete a few obje
 #### MakeDragonColorChecker.m
 `MakeDragonColorChecker.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
 
-Here is the full text of `MakeDragonColorChecker.m`, with lots of comments:
+Here is the full text, with comments:
 ```
 %% Render the Dragon scene with 24 ColorChecker colors.
 
@@ -104,6 +104,8 @@ It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba 
 **Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75.
 
 The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets replaced with a different sampled spectrum, for each of 24 different conditions.
+
+Here is the full text, with comments:
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
@@ -141,6 +143,8 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 `DragonColorCheckerConditions.txt` is the conditions file, which lists variable names and values for each condition.
 
 For the ColorChecker Dragon, it is just a list of 24 `.spd` spectrum files.  These are located in the `RenderData/` subfolder of RenderToolbox3.  Each file name replaces the `(dragonColor)` text in the mappings file, above.
+
+Here is the full text, with comments:
 ```
 dragonColor
 mccBabel-1.spd
