@@ -32,7 +32,7 @@ In Blender, try creating a new empty scene.  You might need to delete a few obje
 #### MakeDragonColorChecker.m
 `MakeDragonColorChecker.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
 
-Here is the full text of `MakeDragonColorChecker.m`:
+Here is the full text of `MakeDragonColorChecker.m`, with lots of comments:
 ```
 %% Render the Dragon scene with 24 ColorChecker colors.
 
@@ -97,6 +97,12 @@ end
 ```
 
 #### DragonColorCheckerMappings.txt
+`DragonColorCheckerMappings.txt` modifies the scene with things that Collada doesn't know about.  It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing the default material from the Collada scene.  It specifies a sampled spectrum to use for each material's reflectance.  It also specifies a daylight sampled spectrum to use for each of the scene's 3 lights.
+
+**Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75.
+
+The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets filled in with 24 different sampled spectra that specify the color of the dragon.
+
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
@@ -124,6 +130,11 @@ Generic {
     SunZ-light:intensity.spectrum = D65.spd
 }
 ```
+**Note**: the names `Camera`, `WallMaterial-material`, `FloorMaterial-material`, `DragonMaterial-material`, `SunX-light`, `SunY-light`, and `SunZ-light` are the unique identifiers for elements of the scene.  These identifiers are used in the Collada scene file and the mappings file, and are the points of contact between the two files.
+
+See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings and introducing new elements to the scene.
+
+See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element unique identifiers.
 
 #### DragonColorCheckerConditions.txt
 ```
