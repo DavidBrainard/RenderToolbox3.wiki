@@ -25,7 +25,9 @@ Read more below, about how each file contributes to the final montage.
 **Note**: the `Dragon/` folder contains other files as well, which can render the Dragon scene in different ways.
 
 #### Dragon.dae
+`Dragon.dae` is the Collada scene file that is the basis for the ColorChecker Dragon renderings and montage.  You can view the scene with a modeling application like Blender.
 
+In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `Dragon.dae`.  You should be able to explore the scene and each scene object.
 
 #### MakeDragonColorChecker.m
 ```
