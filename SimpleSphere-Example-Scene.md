@@ -30,7 +30,7 @@ In Blender, try creating a new empty scene.  You might need to delete a few obje
 #### MakeSimpleSphere.m
 `MakeSimpleSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
 
-Here is the full text of `MakeSimpleSphere.m`, with lots of comments:
+Here is the full text, with comments:
 ```
 %% Render the SimpleSphere scene with 3 materials.
 
@@ -104,6 +104,8 @@ The sphere material properties are contained in blocks of code that use group na
 Switching on and off whole blocks of code allows a lot of flexibility.  In this example, the sphere materials specified for the different groups can use unrelated parameters and different numbers of parameters.
 
 **Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
+
+Here is the full text, with comments:
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
@@ -164,6 +166,8 @@ It lists 2 keword variables, which affect how the scene is rendered:
 For each variable, it lists 3 values.  The scene will be rendered 3 times, each time using variable values from one row.  For example, the 2nd time the scene is rendered, the batch renderer will choose values from the 2nd row of values:
 * It will save multi-spectral renderings in a file named `simpleSphereWard.mat`.
 * The block of code in the mappings file with the name `wardGroup` will be active, and blocks with other names will be inactive.
+
+Here is the full text:
 ```
 imageName		groupName
 simpleSphereMatte	matteGroup
