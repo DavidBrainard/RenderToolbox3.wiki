@@ -97,7 +97,9 @@ end
 ```
 
 #### DragonColorCheckerMappings.txt
-`DragonColorCheckerMappings.txt` modifies the scene with things that Collada doesn't know about.  It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing the default material from the Collada scene.  It specifies a sampled spectrum to use for each material's reflectance.  It also specifies a daylight sampled spectrum to use for each of the scene's 3 lights.
+`DragonColorCheckerMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
+
+It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing the default material from the Collada scene.  It specifies a sampled spectrum to use for each material's reflectance.  It also specifies a daylight sampled spectrum to use for each of the scene's 3 lights.
 
 **Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75.
 
@@ -136,6 +138,9 @@ See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings an
 See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element unique identifiers.
 
 #### DragonColorCheckerConditions.txt
+`DragonColorCheckerConditions.txt` is the conditions file, which lists variable names and values for each condition.
+
+For the ColorChecker Dragon, it is just a list of 24 `.spd` spectrum files.  These are located in the `RenderData/` subfolder of RenderToolbox3.  Each file name replaces the `(dragonColor)` text in the mappings file, above.
 ```
 dragonColor
 mccBabel-1.spd
@@ -163,3 +168,4 @@ mccBabel-22.spd
 mccBabel-23.spd
 mccBabel-24.spd
 ```
+See [[Conditions File Format]] for more about specifying variables and values.
