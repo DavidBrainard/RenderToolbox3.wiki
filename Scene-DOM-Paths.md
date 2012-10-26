@@ -117,7 +117,9 @@ Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
 This path has 5 parts:
 * `Sphere-mesh` means, "Start with the element that has the id 'Sphere-mesh'".
 * `:mesh` means, "Descend into the actual mesh contained in 'Sphere-mesh'".
-* ':polylist|material=SphereMaterial' means, "Descend into the particular polygon list for a material called 'SphereMaterial'".
-* ':input|semantic=VERTEX' means, "Descend into the particular part of the polygon list that contains vertex positions (as opposed to normal vectors)".
-* '.source' means, "Get the value of the 'source' attribute of the vertex positions".
+* `:polylist|material=SphereMaterial` means, "Descend into the particular polygon list for a material called 'SphereMaterial'".
+* `:input|semantic=VERTEX` means, "Descend into the particular part of the polygon list that contains vertex positions (as opposed to normal vectors)".
+* `.source` means, "Get the value of the 'source' attribute of the vertex positions".
 Following the path would lead to a reference to actual numerical data.
+
+RenderToolbox3 uses Scene DOM Paths like this internally.  Users probably never need to worry about such long paths.
