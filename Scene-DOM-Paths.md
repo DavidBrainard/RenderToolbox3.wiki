@@ -109,7 +109,7 @@ This would point to the string name "sid".
 
 The `$` operator must appear in the the last part of a path.
 
-##### A Long Scene DOM Path
+##### A Longer Scene DOM Path
 A longer path could point to a child element after disambiguating multiple intermediate elements, with different names, based on different attributes.  For example, the following path points to the value of an object reference, buried deep within a real Collada scene file:
 ```
 Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
