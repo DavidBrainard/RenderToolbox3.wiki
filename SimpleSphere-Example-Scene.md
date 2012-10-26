@@ -155,7 +155,7 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 #### SimpleSphereConditions.txt
 `SimpleSphereConditions.txt` is the conditions file, which lists variable names and values for each condition.
 
-It lists 2 variables:
+It lists 2 keword variables, which affect how the scene is rendered:
 * `imageName` specifies the name of the `.mat` file where the batch renderer should save multi-spectral renderings.  These names don't show up in the final montage, but may have other uses.
 * `groupName` controls which blocks of code in the mappings should be used for each condition.
 
