@@ -160,7 +160,7 @@ It lists 2 variables:
 * `groupName` controls which blocks of code in the mappings should be used for each condition.
 
 For each variable, it lists 3 values.  The scene will be rendered 3 times, each time using variable values from one row.  For example, the 2nd time the scene is rendered, the batch renderer will choose values from the 2nd row:
-* It will multi-spectral renderings in a file named `simpleSphereWard.mat`.
+* It will save multi-spectral renderings in a file named `simpleSphereWard.mat`.
 * The block of code in the mappings file with the name `wardGroup` will be active, and blocks with other names will be inactive.
 
 ```
