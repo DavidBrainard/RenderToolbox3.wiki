@@ -157,7 +157,7 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 
 It lists 2 keword variables, which affect how the scene is rendered:
 * `imageName` specifies the name of the `.mat` file where the batch renderer should save multi-spectral renderings.  These names don't show up in the final montage, but may have other uses.
-* `groupName` controls which blocks of code in the mappings should be used for each condition.
+* `groupName` specifies which blocks of code in the mappings should be used for each condition.
 
 For each variable, it lists 3 values.  The scene will be rendered 3 times, each time using variable values from one row.  For example, the 2nd time the scene is rendered, the batch renderer will choose values from the 2nd row of values:
 * It will save multi-spectral renderings in a file named `simpleSphereWard.mat`.
