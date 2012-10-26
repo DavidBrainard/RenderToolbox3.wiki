@@ -74,10 +74,10 @@ for renderer = {'Mitsuba', 'PBRT'}
     % choose one renderer
     hints.renderer = renderer{1};
     
-    % make 3 multispectral renderings, saved in .mat files
+    % make 3 multi-spectral renderings, saved in .mat files
     outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
     
-    % condense multispectral renderings into one sRGB montage,
+    % condense multi-spectral renderings into one sRGB montage,
     %   saved in a .tiff file
     montageName = sprintf('%s (%s)', 'SimpleSphere', hints.renderer);
     montageFile = [montageName '.tiff'];
@@ -95,7 +95,9 @@ end
 ```
 
 #### SimpleSphereMappings.txt
-`SimpleSphereMappings.txt` modifies the scene with things that Collada doesn't know about.  It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
+`SimpleSphereMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
+
+It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
 
 The sphere material properties are contained in blocks of code that use group identifiers: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name. 
 
@@ -151,9 +153,14 @@ See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings an
 See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element unique identifiers.
 
 #### SimpleSphereConditions.txt
+`SimpleSphereConditions.txt` is the conditions file, which lists variable names and values for each condition.
+
+For SimpleSphere, it lists two variables:
+* `imageName`
 ```
 imageName		groupName
 simpleSphereMatte	matteGroup
 simpleSphereWard	wardGroup
 simpleSphereMetal	metalGroup
 ```
+See [[Conditions File Format]] for more about specifying variables and values.
