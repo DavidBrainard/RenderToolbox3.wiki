@@ -14,10 +14,13 @@ _Above, PBRT rendered the SimpleSphere scene, 3 times, with the sphere material 
 _Above, Mitsuba rendered the SimpleSphere scene, 3 times, with the sphere material as a variable._
 
 #### Files
-* `SimpleSphere.dae`
-* `MakeSimpleSphere.m`
-* `SimpleSphereMappings.txt`
-* `SimpleSphereConditions.txt`
+The SimpleSphere uses 4 files:
+* `SimpleSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
+* `MakeSimpleSphere.m` is the Matlab script that generates renderings and the final montage.
+* `SimpleSphereMappings.txt` introduces new materials and sampled spectra to the scene.
+* `SimpleSphereConditions.txt` lists 3 image names and 3 mappings groups to use for the 3 renderings.
+
+Read more below, about how each file contributes to the final montage.
 
 #### SimpleSphere.dae
 
