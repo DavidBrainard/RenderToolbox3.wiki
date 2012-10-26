@@ -17,6 +17,6 @@ The videos that are most relevant to RenderToolbox3 are:
 * [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/)
 * [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/)
 
-**Note**: in order to work with materials in RenderToolbox3, you must first define a material in the modeler to act as a placeholder.  The [modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/) video tells how to do this.
+**Note**: in order to work with materials in RenderToolbox3, you must first define a material in the modeler to act as a placeholder.  The [modeling video](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/) shows how to do this.
 
 When you have a scene you like, you must export it to a Collada scene file.  Try clicking **File** -> **Export** -> **COLLADA (.dae)**.
