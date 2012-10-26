@@ -1,9 +1,10 @@
-Scene description.
+The SimpleSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene can be rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
 
+The scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/SimpleSphere/
 ```
-
+Here is what the final montage looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the SimpleSphere scene, 3 times, with the sphere material as a variable._
