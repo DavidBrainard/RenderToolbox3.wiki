@@ -23,6 +23,9 @@ The SimpleSphere uses 4 files:
 Read more below, about how each file contributes to the final montage.
 
 #### SimpleSphere.dae
+`SimpleSphere.dae` is the Collada scene file that is the basis for the SimpleSphere renderings and montage.  You can view the scene with a modeling application like Blender.
+
+In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `SimpleSphere.dae`.  You should be able to explore the scene and each scene object.
 
 #### MakeSimpleSphere.m
 ```
