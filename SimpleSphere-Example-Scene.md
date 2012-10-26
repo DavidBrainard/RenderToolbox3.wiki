@@ -101,7 +101,7 @@ It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba 
 
 The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name.
 
-Switching on and off whole blocks of code allows a lot of flexibility.  In this example, the sphere materials specified for the different groups can use unrelated parameters and different numbers of parameters.
+Switching on and off whole blocks of code allows a lot of flexibility.  In this example, the different materials use unrelated parameters, and different numbers of parameters.
 
 **Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
 
