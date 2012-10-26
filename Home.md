@@ -1,6 +1,7 @@
 Welcome to the RenderToolbox3 wiki!
 
-Here's an [[Overview]] of RenderToolbox3 with pictures, not details.
+Here is a birds-eye view of RenderToolbox3 with pictures, not details:
+* [[Overview]]
 
 Here are some tutorial pages:
 * [[Getting Started]]
