@@ -97,7 +97,7 @@ end
 #### SimpleSphereMappings.txt
 `SimpleSphereMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
 
-It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
+It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties in three different blocks of code.
 
 The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name.
 
