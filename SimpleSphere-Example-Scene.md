@@ -99,7 +99,9 @@ end
 
 It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties to use for each of 3 renderings.
 
-The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name. 
+The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name.
+
+Switching on and off whole blocks of code allows a lot of flexibility.  In this example, the sphere materials specified for the different groups can use unrelated parameters and different numbers of parameters.
 
 **Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
 ```
@@ -162,7 +164,6 @@ It lists 2 keword variables, which affect how the scene is rendered:
 For each variable, it lists 3 values.  The scene will be rendered 3 times, each time using variable values from one row.  For example, the 2nd time the scene is rendered, the batch renderer will choose values from the 2nd row of values:
 * It will save multi-spectral renderings in a file named `simpleSphereWard.mat`.
 * The block of code in the mappings file with the name `wardGroup` will be active, and blocks with other names will be inactive.
-
 ```
 imageName		groupName
 simpleSphereMatte	matteGroup
