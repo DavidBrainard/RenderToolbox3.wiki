@@ -144,7 +144,7 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 
 For the ColorChecker Dragon, it is just a list of 24 `.spd` spectrum files.  These are located in the `RenderData/` subfolder of RenderToolbox3.  Each file name replaces the `(dragonColor)` text in the mappings file, above.
 
-Here is the full text, with comments:
+Here is the full text:
 ```
 dragonColor
 mccBabel-1.spd
