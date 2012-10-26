@@ -28,6 +28,9 @@ Read more below, about how each file contributes to the final montage.
 In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `SimpleSphere.dae`.  You should be able to explore the scene and each scene object.
 
 #### MakeSimpleSphere.m
+`MakeSimpleSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
+
+Here is the full text of `MakeSimpleSphere.m`:
 ```
 %% Render the SimpleSphere scene with 3 materials.
 
