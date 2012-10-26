@@ -12,9 +12,9 @@ These pages have details about getting RenderToolbox3:
 * [[Building Renderers]]
 
 These pages have details about files and syntax used in RenderToolbox3:
-* [[Scene DOM Paths]]
-* [[Adjustments Files]]
 * [[Conditions File Format]]
 * [[Mappings File Format]]
 * [[Mappings Syntax]]
+* [[Adjustments Files]]
+* [[Scene DOM Paths]]
 * [[Generic Scene Elements]]
