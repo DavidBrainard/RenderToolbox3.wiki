@@ -38,7 +38,7 @@ The following Scene DOM Path could be used with the XML example above.  It speci
 ```
 Camera:rotate|sid=rotationX
 ```
-This path has two parts:
+This path has 2 parts:
 * `Camera` means, "Start with the element whose 'id' attribute has the value 'Camera'".
 * `:rotate|sid=rotationX` means, "Descend through a child element whose name is 'rotate', and whose 'sid' attribute has the value 'rotationX'".
 
@@ -49,7 +49,7 @@ Read on for more about the Scene DOM Path syntax.
 #### Scene DOM Path Syntax
 Scene DOM Paths are made of parts.  Parts contain the name of an element or attribute.  Some parts also contain operators, which determine how to interpret the element or attribute name.
 
-Parts can be combined into paths in two ways: as concatenated strings, or as elements of a Matlab cell array of strings.  For example, the following Scene DOM Paths are equivalent:
+Parts can be combined into paths in 2 ways: as concatenated strings, or as elements of a Matlab cell array of strings.  For example, the following Scene DOM Paths are equivalent:
 ```
 % string form
 myPath = 'Camera:rotate|sid=rotationX';
@@ -114,3 +114,10 @@ A longer path could point to a child element after disambiguating multiple inter
 ```
 Sphere-mesh:mesh:polylist|material=SphereMaterial:input|semantic=VERTEX.source
 ```
+This path has 5 parts:
+* `Sphere-mesh` means, "Start with the element that has the id 'Sphere-mesh'".
+* `:mesh` means, "Descend into the actual mesh contained in 'Sphere-mesh'".
+* ':polylist|material=SphereMaterial' means, "Descend into the particular polygon list for a material called 'SphereMaterial'".
+* ':input|semantic=VERTEX' means, "Descend into the particular part of the polygon list that contains vertex positions (as opposed to normal vectors)".
+* '.source' means, "Get the value of the 'source' attribute of the vertex positions".
+Following the path would lead to a reference to actual numerical data.
