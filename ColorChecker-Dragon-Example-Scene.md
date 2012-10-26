@@ -101,8 +101,7 @@ end
 
 **Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75.
 
-The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets filled in with 24 different sampled spectra that specify the color of the dragon.
-
+The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets replaced with a different sampled spectrum, for each of 24 different conditions.
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
