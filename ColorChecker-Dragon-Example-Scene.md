@@ -15,7 +15,7 @@ _Above, Mitsuba rendered the Dragon scene, 24 times, with the dragon's color as 
 
 #### Files
 The ColorChecker Dragon uses 4 files:
-* `Dragon.dae` is the Collada scene file with camera, lights, dragon, walls, and default materials.
+* `Dragon.dae` is the Collada scene file with camera, lights, dragon, floor, walls, and default materials.
 * `MakeDragonColorChecker.m` is the Matlab script that generates renderings and the final montage.
 * `DragonColorCheckerMappings.txt` introduces new materials and sampled spectra to the scene.
 * `DragonColorCheckerConditions.txt` lists 24 sampled spectra for the dragon to use.
