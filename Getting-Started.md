@@ -1,11 +1,15 @@
-Once you have RenderToolbox3 [installed](Installing RenderToolbox3), a good way to get started is to look at the example scenes in the `ExampleScenes/` sub-folder.  Or you could start playing with Blender, the RenderToolbox3 modeling application of choice.
+Once you have RenderToolbox3 [installed](Installing RenderToolbox3), a good way to get started is to look at the example scenes in the `ExampleScenes/` sub-folder.
+
+You can also get started with Blender, the modeling application of choice for RenderToolbox3.
 
 #### Example Scenes
 There are four example scenes in there:
 * **CoordinatesTest** is test pattern for verifying spatial transformations and coordinate system agreement.  It contains 6 unique shapes, aligned with the coordinate axes.
 * **CubanSphere** contains a cube and a sphere (the name is a silly pun on the shape names).  The cube and sphere use plastic material.  The camera position and sphere color change with each condition.
 * **Dragon** contains model of a dragon, sitting in the corner of a room (this is the scene on the [[Overview]] page).  There are 3 different scripts for rendering the scene in 3 different ways: a plain old dragon, dragons that vary by material, and dragons that vary by color.
-* ** SimpleSphere** contains a sphere and a point light.  It can be rendered with the three RenderToolbox3 generic materials: matte, ward, and metal.
+* **SimpleSphere** contains a sphere and a point light.  It can be rendered with the three RenderToolbox3 generic materials: matte, ward, and metal.
+
+Two of these example scenes are annotated here on the RenderToolbox3 wiki.  Check out the [[SimpleSphere Example Scene]] and the [[ColorChecker Dragon Example Scene]].
 
 #### Blender
 To create your own scenes, you must model the camera, lights, shapes, and materials in a modeling application like Blender.  Blender has some helpful [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
