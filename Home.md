@@ -19,3 +19,6 @@ These pages have details about files and syntax used in RenderToolbox3:
 * [[Adjustments Files]]
 * [[Scene DOM Paths]]
 * [[Generic Scene Elements]]
+
+Here is some low-level function documentation:
+ * [function reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
