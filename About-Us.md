@@ -3,5 +3,7 @@ RenderToolbox3 is developed by The RenderToolbox3 Team.  The team includes:
 * Benjamin Heasly, programmer
 
 RenderToolbox3 Copyright (c) 2012 The RenderToolbox3 Team.
+
 RenderToolbox3 is released under the MIT License.
+
 See more here: http://opensource.org/licenses/MIT
