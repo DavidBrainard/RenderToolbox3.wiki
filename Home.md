@@ -21,4 +21,4 @@ These pages have details about files and syntax used in RenderToolbox3:
 * [[Generic Scene Elements]]
 
 Here is some low-level function documentation:
- * [Function reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
+ * [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
