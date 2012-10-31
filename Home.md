@@ -22,3 +22,6 @@ These pages have details about files and syntax used in RenderToolbox3:
 
 Here is some low-level function documentation:
  * [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
+
+Here is a little bit about the RenderToolbox3 team:
+ * [[About Us]]
