@@ -73,7 +73,7 @@ setpref('PBRT', 'app', path-to-PBRT)
 setpref('Mitsuba', 'executable', path-to-Mitsuba)
 ```
 
-If you are using a renderer compiled with a custom spectrum sampling, you must also tell RenderToolbox3 about it.  See [[Spectrum Bands]].
+If you are using a renderer compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
 
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
