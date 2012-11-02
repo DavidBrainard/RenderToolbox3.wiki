@@ -7,7 +7,7 @@ The renderers PBRT and Mitsuba must be [built from source](Building Renderers) i
 
 Note that spectrum values specified at renderer build time refer to spectrum band **edges**.  So 395nm is the **low edge** of the first band, and 705nm is the **high edge** the last band.  This gives each band a width of 10nm.
 
-Each renderer outputs images with multiple color channels, one for each spectrum band.  Mitsuba saves a band description along with each color channel, so RenderToolbox3 is able to read band descriptions along with image data.  pbrt-v2-spectral doesn't save band descriptions, so RenderToolbox3 keeps track of PBRT spectrum bands using a different mechanism (see below).
+Each renderer outputs images with multiple color channels, one for each spectrum band.  Mitsuba saves a band description along with each color channel, so RenderToolbox3 is able to read band descriptions along with image data.  pbrt-v2-spectral doesn't save band descriptions, so RenderToolbox3 keeps track of PBRT spectrum bands using a different mechanism (see **Determining "S"**, below).
 
 #### RenderToolbox3 and Psychtoolbox
 Unlike renderers, RenderToolbox3 describes spectrum band in terms of band **centers**.  This allows RenderToolbox3 to use lots of colorimetric tools from [Psychtoolbox](http://docs.psychtoolbox.org/PsychColorimetric).
