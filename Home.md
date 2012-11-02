@@ -8,9 +8,10 @@ Here are some tutorial pages:
 * [[SimpleSphere Example Scene]]
 * [[ColorChecker Dragon Example Scene]]
 
-These pages have details about getting RenderToolbox3:
+These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
 * [[Building Renderers]]
+* [[Spectrum Bands]]
 
 These pages have details about files and syntax used in RenderToolbox3:
 * [[Conditions File Format]]
