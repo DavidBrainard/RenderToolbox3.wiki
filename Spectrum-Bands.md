@@ -1,6 +1,6 @@
 RenderToolbox3 uses sampled spectra instead of RGB colors. This improves rendering accuracy, but requires a little bookkeeping to keep track of spectrum bands.
 
-This page describes the spectrum bands as seen from renderers and RenderToolbox3.
+This page describes spectrum bands as seen from renderers and RenderToolbox3.
 
 #### Renderers
 The renderers PBRT and Mitsuba must be [built from source](Building Renderers) in order to use sampled spectra.  The pre-built renderers on the RenderToolbox3 [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page are configured to sample the spectrum with 31 bands, in the range 395-705nm.
