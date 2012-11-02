@@ -12,7 +12,7 @@ Each renderer outputs images with multiple color channels, one for each spectrum
 #### RenderToolbox3 and Psychtoolbox
 Unlike the renderers, RenderToolbox3 describes spectrum bands using band **centers**.  This allows RenderToolbox3 to use lots of colorimetric tools from [Psychtoolbox](http://docs.psychtoolbox.org/PsychColorimetric).
 
-Specifically, RenderToolbox3 uses the Psychtoolbox ["S"](http://docs.psychtoolbox.org/WlsToS) format, which is a compact descriptions the spectrum bands in an image.  It is matrix with 3 elements:
+Specifically, RenderToolbox3 uses the Psychtoolbox ["S"](http://docs.psychtoolbox.org/WlsToS) format, which is a compact description of the spectrum bands in an image.  It is matrix with 3 elements:
 ```
 S = [start delta n]
 ```
