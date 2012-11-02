@@ -27,7 +27,7 @@ with the `start` value falling half way along the first spectrum band, at 395nm 
 #### Determining "S"
 For Mitsuba, RenderToolbox3 determines the "S" of each multi-sprectral image by reading band descriptions saved in the image file.  The `ReadMultispectralEXR()` function returns an "S" along with multi-spectral image data.
 
-For PBRT, RenderToolbox3 always uses the same "S".  The `InitializeRenderToolbox()` function stores a default "S", which can later by accessed with Matlab's built-in getpref() and setpref() functions.  Try:
+For PBRT, RenderToolbox3 always uses the same "S".  The `InitializeRenderToolbox()` function stores a default "S", which can be accessed later with Matlab's built-in getpref() and setpref() functions.  Try:
 ```
 InitializeRenderToolbox();
 S = getpref('PBRT', 'S')
