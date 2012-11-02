@@ -20,6 +20,8 @@ The pbrt-v2-spectral source code has been modified from the [official](https://g
 * It writes output files in a custom, multi-spectral `.dat` format.
 * It defines an "anisoward" material, which implements the [anisotropic Ward distribution](http://en.wikipedia.org/wiki/Specular_highlight#Ward_anisotropic_distribution).
 
+See [[Spectrum Bands]] for more about spectrum sampling ranges.
+
 #### Build pbrt-v2-spectral
 Once you have the source code, there are a few ways to build pbrt-v2-spectral.  `README_BUILDING.txt` describes a few, including `make`, [SCons](http://www.scons.org/) and [XCode](https://developer.apple.com/xcode/).  It is located with the source code here:
 ```
@@ -67,6 +69,8 @@ Near the top, find `SPECTRUM_MIN_WAVELENGTH` and `SPECTRUM_MAX_WAVELENGTH`, and 
 ```
 
 That should do it.
+
+See [[Spectrum Bands]] for more about spectrum sampling ranges.
 
 #### Output
 Once you've been through the steps in Section 4 of the reference manual, you should be able to build Mitsuba.  In a terminal, you can type
