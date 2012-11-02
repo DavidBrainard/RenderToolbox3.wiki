@@ -18,7 +18,7 @@ S = [start delta n]
 ```
 where `start` is the center of the lowest band, `delta` is the width of each band, and `n` is the total number of bands.   `start` and `delta` are wavelengths in nanometers.
 
-The "S" representation of the RenderToolbox3 pre-built renderers would be:
+The RenderToolbox3 pre-built renderers use an "S" description like this::
 ```
 S = [400 10 31]
 ```
