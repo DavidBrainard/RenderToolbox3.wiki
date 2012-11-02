@@ -16,7 +16,7 @@ Specifically, RenderToolbox3 uses the Psychtoolbox ["S"](http://docs.psychtoolbo
 ```
 S = [start delta n]
 ```
-where `start` is the center of the lowest band, `delta` is the width of each band, and `n` is the total number of spectrum bands.   `start` and `delta` are wavelengths in nanometers.
+where `start` is the center of the lowest band, `delta` is the width of each band, and `n` is the total number of bands.   `start` and `delta` are wavelengths in nanometers.
 
 The "S" representation of the RenderToolbox3 pre-built renderers would be:
 ```
