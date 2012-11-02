@@ -73,6 +73,8 @@ setpref('PBRT', 'app', path-to-PBRT)
 setpref('Mitsuba', 'executable', path-to-Mitsuba)
 ```
 
+If you are using a renderer compiled with a custom spectrum sampling, you must also tell RenderToolbox3 about it.  See [[Spectrum Bands]].
+
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
@@ -88,7 +90,7 @@ path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
 In Matlab, type:
 ```
 cd path-to-RenderToolbox3/Utilities/ReadMultispectralEXR
-MakeReadMultichannelEXR;
+MakeReadMultichannelEXR();
 ```
 This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open a figure and display channel data from a test image, to verify that the function is working.
 
