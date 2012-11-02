@@ -5,7 +5,7 @@ This page describes spectrum bands as seen from renderers and RenderToolbox3.
 #### Renderers
 The renderers PBRT and Mitsuba must be [built from source](Building Renderers) in order to use sampled spectra.  The pre-built renderers on the RenderToolbox3 [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page are configured to sample the spectrum with 31 bands, in the range 395-705nm.
 
-Note that spectrum values specified at renderer build time refer to spectrum band **edges**.  So 395nm is the **low** edge of the first band, and 705nm is the **high** edge the last band.  This gives each band a width of 10nm.
+Note that spectrum values specified at renderer build time refer to spectrum band **edges**.  So 395nm is the **low edge** of the first band, and 705nm is the **high edge** the last band.  This gives each band a width of 10nm.
 
 Each renderer outputs images with multiple color channels, one for each spectrum band.  Mitsuba saves a description of the spectrum band for each color channel, so RenderToolbox3 is able to read band descriptions along with image data.  pbrt-v2-spectral doesn't save band descriptions, so RenderToolbox3 keeps track of PBRT spectrum bands using a different mechanism (see below).
 
