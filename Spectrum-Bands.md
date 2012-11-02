@@ -36,7 +36,7 @@ S = getpref('PBRT', 'S')
 #### Using a Different "S"
 You might want to build the renderers with a different spectrum sampling.  For example, the official Mitsuba distribution samples the spectrum in the range 368-830nm.  If you build PBRT to use this range, you must tell RenderToolbox3 about your new "S".
 
-The range 368-830nm spans 462mn.  If you sampled this using 77 bands, the width of each band would be 6nm, which is a nice, even number).  The first band **center** would occur half way along the first band, at 368nm + 3nm = 371nm.  So the "S" description for this sampling would be:
+The range 368-830nm spans 462mn.  If you sampled this range using 77 bands, the width of each band would be 6nm.  The first band **center** would fall half way along the first band, at 368nm + 3nm = 371nm.  So the "S" description for this sampling would be:
 ```
 S = [371 6 77]
 ```
