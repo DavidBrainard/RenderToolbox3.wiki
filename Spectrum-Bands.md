@@ -10,7 +10,7 @@ Note that spectrum values specified at renderer build time refer to spectrum ban
 Each renderer outputs images with multiple color channels, one for each spectrum band.  Mitsuba saves a band description along with each color channel, so RenderToolbox3 is able to read band descriptions along with image data.  pbrt-v2-spectral doesn't save band descriptions, so RenderToolbox3 keeps track of PBRT spectrum bands using a different mechanism (see **Determining "S"**, below).
 
 #### RenderToolbox3 and Psychtoolbox
-Unlike renderers, RenderToolbox3 describes spectrum band in terms of band **centers**.  This allows RenderToolbox3 to use lots of colorimetric tools from [Psychtoolbox](http://docs.psychtoolbox.org/PsychColorimetric).
+Unlike the renderers, RenderToolbox3 describes spectrum bands using band **centers**.  This allows RenderToolbox3 to use lots of colorimetric tools from [Psychtoolbox](http://docs.psychtoolbox.org/PsychColorimetric).
 
 Specifically, RenderToolbox3 uses the Psychtoolbox ["S"](http://docs.psychtoolbox.org/WlsToS) format, which is a compact descriptions the spectrum bands in an image.  It is matrix with 3 elements:
 ```
