@@ -27,9 +27,9 @@ myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
 myID:roughness.float = 0.0
 ```
 
-The `ward` material specifies Lambertian diffuse scattering and anisotropic Ward specular scattering from a smooth surface.
+The `anisoward` material specifies Lambertian diffuse scattering and anisotropic Ward specular scattering from a smooth surface.
 ```
-myID:material:ward
+myID:material:anisoward
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
 myID:specularReflectance.spectrum = 300:0.5 800:0.5
 myID:alphaU.float = 0.1
