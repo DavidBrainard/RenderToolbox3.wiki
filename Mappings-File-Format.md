@@ -59,7 +59,7 @@ Block names determine how RenderToolbox3 interprets mappings and applies them to
 
 Blocks with any other names will go unused.
 
-`PBRT`, `Mitsuba`, and `Generic` blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  Mappings in these blocks apply to on the [[Adjustments File]] for the current renderer.
+`PBRT`, `Mitsuba`, and `Generic` blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  Mappings in these blocks apply to on the [adjustments file](Adjustments Files) for the current renderer.
 
 #### Block Groups
 Blocks can belong to named groups.  Groups allow some blocks to be activated, and other blocks to be ignored.  The group name must follow the block name:
