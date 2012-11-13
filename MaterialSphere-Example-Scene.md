@@ -1,50 +1,50 @@
-The SimpleSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene can be rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
+The MaterialSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene can be rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
 
 The scene file and example code are located in the RenderToolbox3 repository at:
 ```
-(path-to-RenderToolbox3)/ExampleScenes/SimpleSphere/
+(path-to-RenderToolbox3)/ExampleScenes/MaterialSphere/
 ```
 Here is what the final montage looks like, as rendered with PBRT and Mitsuba:
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphere%20%28PBRT%29.png]]
 
-_Above, PBRT rendered the SimpleSphere scene, 3 times, with the sphere material as a variable._
+_Above, PBRT rendered the MaterialSphere scene, 3 times, with the sphere material as a variable._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphere%20%28Mitsuba%29.png]]
 
-_Above, Mitsuba rendered the SimpleSphere scene, 3 times, with the sphere material as a variable._
+_Above, Mitsuba rendered the MaterialSphere scene, 3 times, with the sphere material as a variable._
 
 #### Files
-The SimpleSphere uses 4 files:
-* `SimpleSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
-* `MakeSimpleSphere.m` is the Matlab script that generates renderings and the final montage.
-* `SimpleSphereMappings.txt` introduces new materials and sampled spectra to the scene.
-* `SimpleSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
+The MaterialSphere uses 4 files:
+* `MaterialSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
+* `MakeMaterialSphere.m` is the Matlab script that generates renderings and the final montage.
+* `MaterialSphereMappings.txt` introduces new materials and sampled spectra to the scene.
+* `MaterialSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
 
 Read more below, about how each file contributes to the final montage.
 
-#### SimpleSphere.dae
-`SimpleSphere.dae` is the Collada scene file that is the basis for the SimpleSphere renderings and montage.  You can view the scene with a modeling application like Blender.
+#### MaterialSphere.dae
+`MaterialSphere.dae` is the Collada scene file that is the basis for the MaterialSphere renderings and montage.  You can view the scene with a modeling application like Blender.
 
-In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `SimpleSphere.dae`.  You should be able to explore the scene and each scene object.
+In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `MaterialSphere.dae`.  You should be able to explore the scene and each scene object.
 
-#### MakeSimpleSphere.m
-`MakeSimpleSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
+#### MakeMaterialSphere.m
+`MakeMaterialSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
 
 Here is the full text, with comments:
 ```
-%% Render the SimpleSphere scene with 3 materials.
+%% Render the MaterialSphere scene with 3 materials.
 
 clear;
 clc;
 
 %% Create new files in the same folder as these example files.
-working = fullfile(RenderToolboxRoot(), 'ExampleScenes', 'SimpleSphere');
+working = fullfile(RenderToolboxRoot(), 'ExampleScenes', 'MaterialSphere');
 cd(working);
 
 %% Choose example files.
-sceneFile = 'SimpleSphere.dae';
-conditionsFile = 'SimpleSphereConditions.txt';
-mappingsFile = 'SimpleSphereMappings.txt';
+sceneFile = 'MaterialSphere.dae';
+conditionsFile = 'MaterialSphereConditions.txt';
+mappingsFile = 'MaterialSphereMappings.txt';
 
 %% Choose batch renderer options.
 
@@ -79,7 +79,7 @@ for renderer = {'Mitsuba', 'PBRT'}
     
     % condense multi-spectral renderings into one sRGB montage,
     %   saved in a .tiff file
-    montageName = sprintf('%s (%s)', 'SimpleSphere', hints.renderer);
+    montageName = sprintf('%s (%s)', 'MaterialSphere', hints.renderer);
     montageFile = [montageName '.tiff'];
     [SRGBMontage, XYZMontage] = ...
         MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma);
@@ -94,8 +94,8 @@ if hints.isDeleteIntermediates
 end
 ```
 
-#### SimpleSphereMappings.txt
-`SimpleSphereMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
+#### MaterialSphereMappings.txt
+`MaterialSphereMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
 
 It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties in three different blocks of code.
 
@@ -156,8 +156,8 @@ See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings an
 
 See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element unique identifiers.
 
-#### SimpleSphereConditions.txt
-`SimpleSphereConditions.txt` is the conditions file, which lists variable names and values for each condition.
+#### MaterialSphereConditions.txt
+`MaterialSphereConditions.txt` is the conditions file, which lists variable names and values for each condition.
 
 It lists 2 keword variables, which affect how the scene is rendered:
 * `imageName` specifies the name of the `.mat` file where the batch renderer should save multi-spectral renderings.  These names don't show up in the final montage, but may have other uses.
