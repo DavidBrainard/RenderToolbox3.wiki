@@ -5,7 +5,7 @@ Here is a birds-eye view of RenderToolbox3 with pictures, not details:
 
 Here are some tutorial pages:
 * [[Getting Started]]
-* [[SimpleSphere Example Scene]]
+* [[MaterialSphere Example Scene]]
 * [[ColorChecker Dragon Example Scene]]
 
 These pages have details about installing RenderToolbox3:
