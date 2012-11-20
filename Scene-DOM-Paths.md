@@ -90,7 +90,7 @@ myCamera:rotate|sid=rotateX
 ```
 In this example, "sid" would be a check-name, and "rotateX" would be a check-value.
 
-The `|` and `=` operators may appear multiple times in a path.
+The `|` and `=` operators may appear multiple times in a path.  They should not be flanked by spaces.
 
 ##### Element or Attribute Name, `$`
 The `$` operator specifies the **name** of an element or attribute, as opposed to its value.  This allows elements and attributes to be renamed.  A path to the name of a camera `translate` element might look like this:
