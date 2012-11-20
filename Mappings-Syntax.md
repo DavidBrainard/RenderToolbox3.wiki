@@ -27,6 +27,8 @@ RenderToolbox3 uses 5 types of `operator`:
 * `*=` multiplies the `right-hand value` with the `left-hand target`.
 * `/=` divides the `left-hand target` by the `right-hand value`.
 
+Operators must be flanked by spaces, to distinguish them from left- and right-hand values that contain similar characters.  For example, [[Scene DOM Paths]] may also contain the equals sign `=`.
+
 #### Left-Hand targets
 RenderToolbox3 uses 2 types of `left-hand target`.  The interpretation of the target depends on the [mappings file](Mappings File Format) block that contains the mapping.
 * `<Adjustments path>` A target enclosed in `<>` angle braces should contain a Scene DOM path.  The `right-hand value` will be applied to this part of the adjustments file for the current renderer.  This type of target is only valid inside `PBRT` and `Mitsuba` blocks.
