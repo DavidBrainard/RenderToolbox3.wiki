@@ -29,6 +29,7 @@ Psychtoolbox is a large project which includes several intricate mex-functions. 
 * `PsychCal/`
 * `PsychColorimetric/`
 * `PsychColorimetricData/`
+* `PsychOneliners`
 
 Remember where you put Psychtoolbox.  This will be your `path-to-Psychtoolbox`.
 
