@@ -13,7 +13,7 @@ git@github.com:DavidBrainard/RenderToolbox3.git
 Either way, remember where you put the code.  This is your `path-to-RenderToolbox3`.
 
 #### Required Applications and Libraries
-#####Renderers
+##### Renderers
 RenderToolbox3 uses the physically-based renderers PBRT and Mitsuba.  These are separate open-source projects, that do not run in Matlab.
 
 If you're using OS X 10.6 or later, you can download pre-built versions of the renderers from the RenderToolbox3 [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page.
@@ -40,6 +40,9 @@ You can checkout the Brainard Lab toolbox with the version control tool [Subvers
 svn checkout https://platypus.psych.upenn.edu/repos/toolboxes/BrainardLabToolbox/trunk BrainardLabToolbox
 ```
 This should create a new folder called "BrainardLabToolbox".  Remember where this is.  It will be your `path-to-BrainardLabToolbox`.
+
+##### SphereRendererToolbox (optional)
+RenderTooblox3 contains an example scene called SimpleSphere, which uses the [SphereRendererToolbox](https://github.com/DavidBrainard/SphereRendererToolbox) to validate the output of other renderers.  You can find installation instructions at the [SphereRendererToolbox wiki](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).
 
 #### Configuring Matlab
 Once you have the RenderToolbox3 Matlab code and all the required applications and libraries, you must configure Matlab to use them.
