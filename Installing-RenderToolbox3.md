@@ -73,8 +73,8 @@ The `true` argument causes preferences entries to be created from scratch.
 
 Then modify the preferences based on where you installed the renderers:
 ```
-setpref('PBRT', 'app', path-to-PBRT)
-setpref('Mitsuba', 'executable', path-to-Mitsuba)
+setpref('PBRT', 'executable', path-to-PBRT)
+setpref('Mitsuba', 'app', path-to-Mitsuba)
 ```
 
 If you are using a renderer compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
