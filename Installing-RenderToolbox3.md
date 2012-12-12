@@ -83,10 +83,9 @@ If you are using a renderer compiled with a custom spectrum sampling, you must a
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
 
-If you're using OS X 10.6 or later, you should be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.
+If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.  However, this requires that you have a compatible version of the OpenEXR library installed.
 
-Otherwise, you must build the mex-function from source.  The RenderToolbox3 Matlab code includes the script 
-`MakeReadMultichannelEXR` to make this easier.  It's located at:
+RenderToolbox3 includes a Matlab script called `MakeReadMultichannelEXR`, to help with building the mex-function from source.  It's located at:
 ```
 path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
 ```
@@ -98,4 +97,8 @@ MakeReadMultichannelEXR();
 ```
 This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open a figure and display channel data from a test image, to verify that the function is working.
 
-**Note**: in order to build this mex-function, you must have the OpenEXR library installed.  On OS X, [MacPorts](http://www.macports.org/index.php) is a good tool for installing things like OpenEXR.  On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
+**Note**: in order to build this mex-function, you must have a compatible version of the OpenEXR library installed.  On OS X, [MacPorts](http://www.macports.org/index.php) is a good tool for installing things like OpenEXR.
+
+You might need to make sure that MacPorts is configured to build for the same architecture as your Matlab version.  For example, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
+
+On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
