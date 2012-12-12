@@ -99,6 +99,6 @@ This should result in a new `ReadMultichannelEXR()` mex-function.  It should als
 
 **Note**: in order to build this mex-function, you must have a compatible version of the OpenEXR library installed.  On OS X, [MacPorts](http://www.macports.org/index.php) is a good tool for installing things like OpenEXR.
 
-You might need to make sure that MacPorts is configured to build for the same architecture as your Matlab version.  For example, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
+Your version of OpenEXR must be compatible with your version of Matlab.  If you are using 64-bit Matlab, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
 
 On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
