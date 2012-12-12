@@ -14,7 +14,9 @@ You can also use the version control tool [Git](http://git-scm.com/) to clone th
 ```
 git://github.com/ydnality/pbrt-v2-spectral.git
 ```
-The pbrt-v2-spectral source code has been modified from the [official](https://github.com/mmp/pbrt-v2) PBRT source code in a few ways:
+The pbrt-v2-spectral source code has been modified from the [official](https://github.com/mmp/pbrt-v2) PBRT source code in several ways.  Some of the modifications depend on the GSL framework.  You can find an OS X installer for GSL at the [Kyng Chaos Wiki](http://www.kyngchaos.com/software/frameworks).  You can also install GSL using [MacPorts](http://www.macports.org/index.php).
+
+The following modifications in pbrt-v2-spectral directly affect RenderToolbox3:
 * It samples the spectrum in the range 395-705nm.
 * It uses 31 spectrum samples instead of RGB colors.
 * It writes output files in a custom, multi-spectral `.dat` format.
