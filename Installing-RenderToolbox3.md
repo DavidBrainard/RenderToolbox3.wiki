@@ -83,7 +83,7 @@ If you are using a renderer compiled with a custom spectrum sampling, you must a
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
 
-If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.  However, this requires that you have a compatible version of the OpenEXR library installed.
+If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with the RenderToolbox3 Matlab code.  However, this requires that you have a compatible version of the OpenEXR library installed.  See **note** below for details.
 
 RenderToolbox3 includes a Matlab script called `MakeReadMultichannelEXR`, to help with building the mex-function from source.  It's located at:
 ```
