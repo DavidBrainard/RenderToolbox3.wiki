@@ -30,7 +30,7 @@ It's helpful to get an "outliner" view of scene objects.  You can change any Ble
 
 **Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
 
-##### Tweak the camera (Blender)
+##### Tweak the Camera (Blender)
 We need to tweak the camera before exporting the scene to Collada and RenderToolbox3.
 
 From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Then in the object "properties", choose the "Object Constraints" tab, which has an icon that looks like chain links.  There should be a panel called "AutoTrack".  Click the `X` on the right side of the panel to delete the AutoTrack.  This frees up the camera to look where we point it.  Save the Blender file.
@@ -51,12 +51,12 @@ Rotation:
 
 Save the Blender file.
 
-##### Delete Redundant Materials (Blender)
+##### Remove Redundant Materials (Blender)
 Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the outliner, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
 
 Cube.024 and Cube.038 are the wall hangings, which have multiple materials.
 
-##### Move Ambient Lights (Blender)
+##### Move Lights (Blender)
 The room contains a few spot lights, but even when rendered with interreflections, they are not enough to light up the room.  The scene also contains some "ambient" lights, which are not realistic, and which RenderToolbox3 ignores.
 
 In order to light up the room, we can change some ambient lights to point lights, and move them to the inside of the room.
@@ -73,7 +73,7 @@ You don't actually have to change the ambient lights into point lights, because 
 ##### Export a Collada File (Blender)
 Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
-##### Remove Non-Standard ASCII Characters (Matlab)
+##### Remove Non-Standard Characters (Matlab)
 Blender and Collada files can contain characters from beyond the 7-bit ASCII basic set.  But the RenderToolbox3 Scene DOM functions can only handle the basics.  `RemoveNonASCIICharacters()` can help, by stripping out all the non-basic characters.  This might be easier than finding and changing characters by hand.
 ```
 % write a new sceneFile with only basic ASCII characters, and use it instead
@@ -99,3 +99,5 @@ The new `mappingsFile` will show the id of each material in the given `sceneFile
 Following the tweaks in Blender and Collada processing in Matlab, the scene should be ready to render with RenderToolbox3.
 
 The script `(path-to-RenderToolbox3)/ExampleScenes/Interior/MakeInterior.m` looks for a Collada file, processes it for compatibility with RenderToolbox3, generates a default mappings file, then renders the scene.
+
+You may notice noisy specks in the renderings, from both Mitsuba and PBRT.  These are the result or rendering the scene with a path-tracing integrator, which allows for realistic interreflections but also allows noise artifacts.  Rendering with more samples per pixel should reduce the noise, but it takes a long time.
