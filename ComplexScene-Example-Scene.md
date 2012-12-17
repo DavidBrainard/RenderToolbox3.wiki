@@ -4,7 +4,7 @@ The scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Manuscript/ComplexScene/
 ```
-Here is what the final montage looks like, as rendered with PBRT and Mitsuba:
+Here is what the final rendering looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Manuscript/ComplexScene/ComplexScene%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the ComplexScene interior scene._
