@@ -7,6 +7,7 @@ Here are some tutorial pages:
 * [[Getting Started]]
 * [[MaterialSphere Example Scene]]
 * [[ColorChecker Dragon Example Scene]]
+* [[ComplexScene Example Scene]] (includes Blender tips)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
