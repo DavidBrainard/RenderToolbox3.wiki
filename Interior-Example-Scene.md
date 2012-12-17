@@ -47,7 +47,15 @@ Some of the scene objects have multiple colors assigned to them.  This causes PB
 
 Cube.024 and Cube.038 are the wall hangings, which have multiple materials.
 
-It may or may not be necessary to move point lights to the inside of the room.
+The room contains a few spot lights, but even when rendered with interreflections, they are not enough to light up the room.  The scene also contains some "ambient" lights, which are not realistic, and which RenderToolbox3 ignores.
+
+In order to light up the room, we can change some ambient lights to point lights, and move them to the inside of the room.
+
+The ambient lights are named lamp.002 through lamp.008.  Select each one in the outliner, select the "Object" properties panel, and change the location of each light.  For example, the location of the room farthest from the camera is:
+Location:
+  * X: 15
+  * Y: 20
+  * Z: 10
 
 Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
