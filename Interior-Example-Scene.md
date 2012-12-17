@@ -25,6 +25,8 @@ If you open `interio.blend` in Blender, you can see what the scene looks like.  
 
 We need to tweak the camera before exporting the scene to Collada and RenderToolbox3.  It's helpful to get an "outliner" view of scene objects.  You can change any Blender view panel to outliner by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
+**Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
+
 From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Then in the object "properties", choose the "Object Constraints" tab, which has an icon that looks like chain links.  There should be a panel called "AutoTrack".  Click the `X` on the right side of the panel to delete the AutoTrack.  This frees up the camera to look where we point it.  Save the Blender file.
 
 From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Right click on the item called "Animation" and select "Unlink Action".  This ensures that the camera position we use will be correctly exported to Collada.  Save the Blender file.
@@ -52,6 +54,7 @@ The room contains a few spot lights, but even when rendered with interreflection
 In order to light up the room, we can change some ambient lights to point lights, and move them to the inside of the room.
 
 The ambient lights are named lamp.002 through lamp.008.  Select each one in the outliner, select the "Object" properties panel, and change the location of each light.  For example, the location of the room farthest from the camera is:
+
 Location:
   * X: 15
   * Y: 20
@@ -59,10 +62,24 @@ Location:
 
 Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
-**Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
-
 ##### Stuff in Matlab
- - filter the Collada file text to include only ASCII 7-bit characters
- - filter the Collada file to contain only camera, simple lights, and geometry.
- - generate a default mappings file
- - render
+There are a couple more steps to rendering the Interior scene, to be done in Matlab.
+
+Blender and Collada files can contain characters from beyond the 7-bit ASCII basic set.  But the RenderToolbox3 Scene DOM functions can only handle the basics.  `RemoveNonASCIICharacters()` can help, by stripping out all the non-basic characters.  This might be easier than finding and changing characters by hand.
+```
+% write a new sceneFile with only basic ASCII characters, and use it instead
+sceneFile = RemoveNonASCIICharacters(sceneFile);
+```
+
+Blender and Collada can contain lots of scene elements that are not physically-based, or just not supported by RenderToolbox3.  'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
+```
+% write a new sceneFile that uses only supported scene elements, and use it instead
+sceneFile = CreateReducedColladaScene(sceneFile);
+```
+
+The Interior scene contains many shapes and lights with uninformative names like "Cube.057" and "Lamp.009".  It would be tedious and error-prone to write a mappings file by hand to specify reflectance and emission spectra for all of these objects.  `WriteDefaultMappingsFile()` can help, by producing a mappings file that specifies a default material for each object, and a default spectrum for each light.
+```
+mappingsFile = WriteDefaultMappingsFile(sceneFile);
+```
+The new `mappingsFile` will show the id of each material in the given `sceneFile`.  Each material will be defined as matte, and will use one of the ColorChecker spectra found in RederData/Macbeth-ColorChecker.  Likewise, the `mappingsFile` will show the id of each light, and specify daylight spectrum found in RenderData/D65.spd.
+
