@@ -16,9 +16,15 @@ _Above, Mitsuba rendered the Interior interior scene._
 #### Workflow
 
 ##### Download from Nextwave
- - download the Blender file
+The Interior example scene starts with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
+
+From the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html), you can download the Blender model called "3D Architectural and Interior view".  This should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.
 
 ##### Stuff in Blender
+If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
+
+
+
  - open the Blender file in Blender
  - turn off things like "autotrack" for the Blender camera
  - de-animate the camera so that Blender would remember where I put it
