@@ -1,3 +1,5 @@
+**Note**: this page is under construction and parts of it are in rough draft form.
+
 The Interior example uses a Blender scene created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more shapes and lights than other example scenes, and required some extra steps before it could be rendered with RenderToolbox3.  These extra steps might apply to other complex scenes and scenes that come from the web.
 
 The scene file and example code are located in the RenderToolbox3 repository at:
