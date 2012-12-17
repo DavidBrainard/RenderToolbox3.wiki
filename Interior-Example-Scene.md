@@ -7,11 +7,11 @@ The scene file and example code are located in the RenderToolbox3 repository at:
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28PBRT%29.png]]
 
-_Above, PBRT rendered the Interior interior scene._
+_Above, PBRT rendered the Interior scene._
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28Mitsuba%29.png]]
 
-_Above, Mitsuba rendered the Interior interior scene._
+_Above, Mitsuba rendered the Interior scene._
 
 #### Workflow
 
