@@ -20,18 +20,31 @@ The Interior example scene starts with a free Blender model from Nextwave Multim
 
 From the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html), you can download the Blender model called "3D Architectural and Interior view".  This should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.
 
-##### Stuff in Blender
+##### Tweaks in Blender
 If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
+We need to tweak the camera before exporting the scene to Collada and RenderToolbox3.  It's helpful to get an "outliner" view of scene objects.  You can change any Blender view panel to outliner by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
+From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Then in the object "properties", choose the "Object Constraints" tab, which has an icon that looks like chain links.  There should be a panel called "AutoTrack".  Click the `X` on the right side of the panel to delete the AutoTrack.  This frees up the camera to look where we point it.  Save the Blender file.
 
- - open the Blender file in Blender
- - turn off things like "autotrack" for the Blender camera
- - de-animate the camera so that Blender would remember where I put it
- - move the camera for a better view
+From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Right click on the item called "Animation" and select "Unlink Action".  This ensures that the camera position we use will be correctly exported to Collada.  Save the Blender file.
+
+Now the camera will be looking off into space.  In the object "properties", choose the "Object" tab and type in transform values that position the camera nicely.  These values look pretty good:
+Location:
+  * X: -30
+  * Y: -30
+  * Z: 10
+Rotation:
+  * X: 85
+  * Y: 0
+  * Z: -30
+Save the Blender file.
+
  - make sure each object has only one material associated with it
  - move all the lights to the interior of the room
  - export a Collada file
+
+**Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
 
 ##### Stuff in Matlab
  - filter the Collada file text to include only ASCII 7-bit characters
