@@ -48,7 +48,7 @@ Cube.024 and Cube.038 are the wall hangings, which have multiple materials.
 
 It may or may not be necessary to move point lights to the inside of the room.
 
-Now the scene should be ready for RenderToolbox3.  Export a Collada file with File -> Export -> COLLADA (.dae).
+Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
 **Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
 
