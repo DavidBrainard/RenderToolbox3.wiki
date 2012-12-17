@@ -40,6 +40,7 @@ Rotation:
   * X: 85
   * Y: 0
   * Z: -30
+
 Save the Blender file.
 
 Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the outliner, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
