@@ -83,3 +83,6 @@ mappingsFile = WriteDefaultMappingsFile(sceneFile);
 ```
 The new `mappingsFile` will show the id of each material in the given `sceneFile`.  Each material will be defined as matte, and will use one of the ColorChecker spectra found in RederData/Macbeth-ColorChecker.  Likewise, the `mappingsFile` will show the id of each light, and specify daylight spectrum found in RenderData/D65.spd.
 
+Following the tweaks in Blender and Collada processing in Matlab, the scene should be ready to render with RenderToolbox3.
+
+The script `(path-to-RenderToolbox3)/ExampleScenes/Interior/MakeInterior.m` looks for a Collada file, processes it for compatibility with RenderToolbox3, generates a default mappings file, then renders the scene.
