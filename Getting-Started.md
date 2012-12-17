@@ -3,7 +3,7 @@ Once you have RenderToolbox3 [installed](Installing RenderToolbox3), a good way 
 You can also get started with Blender, the modeling application of choice for RenderToolbox3.
 
 #### Example Scenes
-There are 4 example scenes in the `ExampleScenes/` subfolder:
+There are some example scenes in the `ExampleScenes/` folder, including:
 * `CoordinatesTest/` is test pattern for verifying spatial transformations and coordinate system agreement.  It contains 6 unique shapes, aligned with the coordinate axes.  It renders as a plain Collada scene, without any conditions of mappings.
 * `CubanSphere/` contains a cube and a sphere (the name is a silly pun on the shape names).  The cube and sphere use plastic material.  The camera position and sphere color change with each condition.
 * `Dragon/` contains model of a dragon, sitting in the corner of a room (this is the scene on the [[Overview]] page).  There are 3 different scripts for rendering the scene in 3 different ways: a plain old dragon, dragons that vary by material, and dragons that vary by color.
