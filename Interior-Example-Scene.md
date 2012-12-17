@@ -30,17 +30,22 @@ From the object "outliner", select the Camera object and expand it by clicking o
 From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Right click on the item called "Animation" and select "Unlink Action".  This ensures that the camera position we use will be correctly exported to Collada.  Save the Blender file.
 
 Now the camera will be looking off into space.  In the object "properties", choose the "Object" tab and type in transform values that position the camera nicely.  These values look pretty good:
+
 Location:
   * X: -30
   * Y: -30
   * Z: 10
+
 Rotation:
   * X: 85
   * Y: 0
   * Z: -30
 Save the Blender file.
 
- - make sure each object has only one material associated with it
+Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the outliner, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
+
+Cube.024 and Cube.038 are the wall hangings, which have multiple materials.
+
  - move all the lights to the interior of the room
  - export a Collada file
 
