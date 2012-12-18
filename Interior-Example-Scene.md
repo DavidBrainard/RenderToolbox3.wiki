@@ -7,13 +7,13 @@ The Interior scene file and example code are located in the RenderToolbox3 repos
 (path-to-RenderToolbox3)/ExampleScenes/Interior/
 ```
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28PBRT%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-pbrt.png]]
 
-_Above, PBRT rendered the Interior scene.  There are lots of sampling artifacts_
+_Above, PBRT rendered the Interior scene with a direct-lighting integrator._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-mitsuba.png]]
 
-_Above, Mitsuba rendered the Interior scene. There are some sampling artifacts and the love seat has some missing patches._
+_Above, Mitsuba rendered the Interior scene with a direct-lighting integrator._
 
 #### Overview
 This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came from Nextwave Multimedia instead of being created by the RenderToolbox3 team.
@@ -27,10 +27,14 @@ The Interior example scene started with a free Blender model from Nextwave Multi
 
 As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/wavefront-3D-Architectural-and-Interior-View.jpg]]
+
 ##### View the Model (Blender)
 If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
 For the steps below, it was helpful to use Blender's scene object **outliner**.  This is a list of all the objects in the scene.  You can make any Blender view panel show the **outliner** by clicking the lower-leftmost icon in the panel and choosing "Outliner".
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/outliner.png]]
 
 **Note**: for more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
@@ -44,11 +48,15 @@ First, you would need to turn off the "AutoTrack" feature, which constrains what
   * Save the Blender file.
 Now the camera will look wherever you point it.
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/AutoTrack.png]]
+
 Next, you would need to turn off camera animation, which can cause the camera to move each time you open the Blender file.
   * In the  **outliner**, expand the `Camera` object by clicking on the nearby `+` sign.
   * Right click on the item called `Animation` and select "Unlink Action".  
   * Save the Blender file.
 Now the camera will stay where you put it, each time you open Blender.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/animation.png]]
 
 Finally, you would need to position the camera for a good view.
   * In the  **outliner**, select the `Camera` object by clicking it.
@@ -64,6 +72,8 @@ Finally, you would need to position the camera for a good view.
       * Z: -30
   * Save the Blender file.
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/camera-location.png]]
+
 Now the camera should be ready to export to Collada and RenderToolbox3.
 
 ##### Remove Redundant Materials (Blender)
@@ -77,8 +87,13 @@ To remove extra materials:
 
 Now the shapes should render consistently with PBRT and Mitsuba.  There might be other shapes besides `Cube.024` and `Cube.038` that have multiple materials.  These two are obvious because they represent wall hangings in the interior scene.
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/materials.png]]
+
 ##### Move Lights (Blender)
 The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with a path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-spots-only-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-spots-only-mitsuba.png]]
 
 Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.  Instead, RenderToolbox3 converts ambient lights into point lights.
 
@@ -92,10 +107,14 @@ In order to get the benefit of these converted ambient lights, you would have to
       * Z: 10
   * Save the Blender file.
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/lights.png]]
+
 You could also change the type of each light from "ambient" to "point".  This is optional because RenderToolbox3 can make the change automatically.  See **Extract Supported Scene Elements (Matlab)**, below.
 
 ##### Export a Collada File (Blender)
 Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/export.png]]
 
 ##### Remove Non-Standard Characters (Matlab)
 Blender files and Collada files can contain characters from beyond the basic set of 7-bit ASCII characters.  But some RenderToolbox3 functions will fail when they encounter non-basic characters.  This seems to be inherent in the Java XML DOM functions that come with Matlab.
@@ -129,8 +148,16 @@ mappingsFile = WriteDefaultMappingsFile(colladaFile);
 The new `mappingsFile` would contain the id of each material and each light in the scene.  You would be able to customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML text.
 
 ##### Render (Matlab)
-The script `MakeInterior.m` produced the renderings above.  It looks for an `interio.dae` Collada file and applies some special RenderToolbox3 functions, as described above.  Then it renders the Interior scene with PBRT and Mitsuba.
+The script `MakeInterior.m` produced the large renderings at the top of this page.  The script looks for an `interio.dae` Collada file as described above.  It applies some special RenderToolbox3 functions, also described above.  Then it renders the scene with PBRT and Mitsuba.
 
-You probably notice noisy specks in these renderings.  These come from the path-tracing integrator, which allows realistic reflections but also allows noisy artifacts.  Rendering with more light samples per pixel should reduce the noise, but it takes a longer.
+These large renderings used a direct-lighting integrator, which produces clean images but does not allow realistic reflections among objects.  For comparison, here is the same scene with the direct-lighting integrator, and with a path-tracing integrator that allows reflections.
 
-For reference, these renderings used 512 samples per pixel.  Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-pbrt.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-pbrt.png]]
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-mitsuba.png]]
+
+The path-tracing renderings have noisy specs in them.  This is because path tracing increases rendering complexity, which demands more light samples to get a good estimate of what the scene should look like.  These small renderings all used 512 samples per pixel.  Rendering with more light samples per pixel should reduce the noise, but it would take a lot longer.
+
+For large renderings (640x480 pixels) using the path-tracing integrator, with 512 samples per pixel, Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
