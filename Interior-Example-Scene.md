@@ -16,11 +16,9 @@ _Above, PBRT rendered the Interior scene with the direct-lighting integrator._
 _Above, Mitsuba rendered the Interior scene with the direct-lighting integrator._
 
 #### Overview
-This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came from Nextwave Multimedia instead of being created by the RenderToolbox3 team.
+The Interior scene required some extra steps before rendering with RenderToolbox3.  Some steps addressed the unusually large number of objects in the scene.  Some steps addressed the fact that the scene was not originally intended for use with RenderToolbox3.
 
-The rendering process included a Web browser, Blender, and Matlab, with some special RenderToolbox3 functions.
-
-If you are trying to render a complex scene or one that came from a third party, you might want to look over these steps and see if something looks useful.
+The extra steps involved web browsing, Blender, and Matlab.
 
 ##### Download from Nextwave (web browser)
 The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
