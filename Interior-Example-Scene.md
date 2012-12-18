@@ -97,22 +97,27 @@ In order to get the benefit of these converted ambient lights, you would have to
 You could also change the type of each light from "ambient" to "point".  This is optional because RenderToolbox3 can make the change automatically.  See **Extract Supported Scene Elements (Matlab)**, below.
 
 ##### Export a Collada File (Blender)
-Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
+Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
 ##### Remove Non-Standard Characters (Matlab)
-Blender and Collada files can contain characters from beyond the 7-bit ASCII basic set.  But the RenderToolbox3 Scene DOM functions can only handle the basics.  `RemoveNonASCIICharacters()` can help, by stripping out all the non-basic characters.  This might be easier than finding and changing characters by hand.
+Blender files and Collada files can contain characters from beyond the basic set of 7-bit ASCII characters.  But some RenderToolbox3 functions will fail when they encounter non-basic characters.  This seems to be inherent in the Java XML DOM functions that come with Matlab.
+
+`RemoveNonASCIICharacters()` can help, by stripping out all the non-basic characters from a file:
 ```
-% write a new sceneFile with only basic ASCII characters, and use it instead
-sceneFile = RemoveNonASCIICharacters(sceneFile);
+% write a new file called basicFile to use instead of the original wildFile
+basicFile = RemoveNonASCIICharacters(wildFile);
 ```
 
 ##### Extract Supported Scene Elements (Matlab)
-Blender and Collada can contain lots of scene elements that are not physically-based, or just not supported by RenderToolbox3.  'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
+Blender and Collada define lots of scene elements that RenderToolbox3 doesn't support.  Some of these are unrealistic elements like ambient lights.  Others, we might figure out how to support in the future.  Unsupported elements can cause RenderToolbox3 to fail, or cause PBRT and Mitsuba to behave inconsistently.
+
+'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
 ```
-% write a new sceneFile that uses only supported scene elements, and use it instead
-sceneFile = CreateReducedColladaScene(sceneFile);
+% write a new file called supportedFile to use instead of the original wildFile
+supportedFile = CreateReducedColladaScene(wildFile);
 ```
-The new `sceneFile` will ignore fancy scene elements like "controllers" and "animations".  It will also contain point lights in place of any ambient lights.
+
+The new `supportedFile` will ignore fancy scene elements like "controllers" and "animations".  It will also contain point lights in place of any ambient lights.
 
 ##### Generate a Default Mappings File (Matlab)
 The Interior scene contains many shapes and lights with uninformative names like "Cube.057" and "Lamp.009".  It would be tedious and error-prone to write a mappings file by hand to specify reflectance and emission spectra for all of these objects.  `WriteDefaultMappingsFile()` can help, by producing a mappings file that specifies a default material for each object, and a default spectrum for each light.
