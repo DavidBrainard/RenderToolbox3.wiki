@@ -9,11 +9,11 @@ The Interior scene file and example code are located in the RenderToolbox3 repos
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-pbrt.png]]
 
-_Above, PBRT rendered the Interior scene with a direct-lighting integrator._
+_Above, PBRT rendered the Interior scene with the direct-lighting integrator._
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-mitsuba.png]]
 
-_Above, Mitsuba rendered the Interior scene with a direct-lighting integrator._
+_Above, Mitsuba rendered the Interior scene with the direct-lighting integrator._
 
 #### Overview
 This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came from Nextwave Multimedia instead of being created by the RenderToolbox3 team.
@@ -90,7 +90,7 @@ Now the shapes should render consistently with PBRT and Mitsuba.  There might be
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/materials.png]]
 
 ##### Move Lights (Blender)
-The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with a path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
+The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-spots-only-mitsuba.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-spots-only-mitsuba.png]]
@@ -152,7 +152,7 @@ The new `mappingsFile` would contain the id of each material and each light in t
 ##### Render (Matlab)
 The script `MakeInterior.m` produced the large renderings at the top of this page.  The script looks for an `interio.dae` Collada file as described above.  It applies some special RenderToolbox3 functions, also described above.  Then it renders the scene with PBRT and Mitsuba.
 
-These large renderings used a direct-lighting integrator, which produces clean images but does not allow realistic reflections among objects.  For comparison, here is the same scene with the direct-lighting integrator, and with a path-tracing integrator that allows reflections.
+These large renderings used the direct-lighting integrator, which produces clean images but does not allow realistic reflections among objects.  For comparison, here is the same scene with the direct-lighting integrator, and with the path-tracing integrator that allows reflections.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-pbrt.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-pbrt.png]]
