@@ -9,11 +9,11 @@ The Interior scene file and example code are located in the RenderToolbox3 repos
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28PBRT%29.png]]
 
-_Above, PBRT rendered the Interior scene._
+_Above, PBRT rendered the Interior scene.  There are lots of sampling artifacts_
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20%28Mitsuba%29.png]]
 
-_Above, Mitsuba rendered the Interior scene._
+_Above, Mitsuba rendered the Interior scene. There are some sampling artifacts and the love seat has some missing patches._
 
 #### Overview
 This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came from Nextwave Multimedia instead of being created by the RenderToolbox3 team.
