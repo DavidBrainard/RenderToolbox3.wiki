@@ -32,7 +32,7 @@ The free Blender models are at the [Nextwave website](http://www.nextwavemultime
 ##### View the Model (Blender)
 If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
-For the steps below, it was helpful to use Blender's scene object "outliner".  This is a list view of all the objects in the scene.  You can change any Blender view panel to outliner by clicking the lower-leftmost icon in the panel and choosing "Outliner".
+For the steps below, it was helpful to use Blender's scene object **outliner**.  This is a list view of all the objects in the scene.  You can change any Blender view panel to  **outliner** by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
 **Note**: for more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
@@ -40,20 +40,20 @@ For the steps below, it was helpful to use Blender's scene object "outliner".  T
 The camera in this scene uses some Blender features that interfere with RenderToolbox3.  You would need to tweak it before exporting to Collada.
 
 First, you would need to turn off the "AutoTrack" feature, which constrains what the camera can look at.
-  * In the outliner, select the `Camera` object by clicking it.
+  * In the  **outliner**, select the `Camera` object by clicking it.
   * In the object properties panel, choose the "Object Constraints" tab.  The icon for this tab looks like 2 links of chain.
   * There should be a constraint named "AutoTrack".  Click the `X` to the right of the name to delete the constraint.
   * Save the Blender file.
 Now the camera will look wherever you point it.
 
 Next, you would need to turn off camera animation, which can cause the camera to move each time you open the Blender file.
-  * In the outliner, expand the `Camera` object by clicking on the nearby `+` sign.
+  * In the  **outliner**, expand the `Camera` object by clicking on the nearby `+` sign.
   * Right click on the item called `Animation` and select "Unlink Action".  
   * Save the Blender file.
 Now the camera will stay where you put it, each time you open Blender.
 
 Finally, you would need to position the camera for a good view.
-  * In the outliner, select the `Camera` object by clicking it.
+  * In the  **outliner**, select the `Camera` object by clicking it.
   * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a cube.
   * Type in transformation values that put the camera where you want it.  These values look pretty good:
     * Location:
@@ -69,7 +69,7 @@ Finally, you would need to position the camera for a good view.
 Now the camera should be ready to export to Collada and RenderToolbox3.
 
 ##### Remove Redundant Materials (Blender)
-Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the outliner, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
+Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the  **outliner**, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
 
 Cube.024 and Cube.038 are the wall hangings, which have multiple materials.
 
@@ -78,7 +78,7 @@ The room contains a few spot lights, but even when rendered with interreflection
 
 In order to light up the room, we can change some ambient lights to point lights, and move them to the inside of the room.
 
-The ambient lights are named lamp.002 through lamp.008.  Select each one in the outliner, select the "Object" properties panel, and change the location of each light.  For example, the location of the room farthest from the camera is:
+The ambient lights are named lamp.002 through lamp.008.  Select each one in the  **outliner**, select the "Object" properties panel, and change the location of each light.  For example, the location of the room farthest from the camera is:
 
 Location:
   * X: 15
