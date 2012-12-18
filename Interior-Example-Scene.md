@@ -166,4 +166,6 @@ _Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting wit
 
 The path-tracing renderings have noisy specs in them.  This is because path tracing increases rendering complexity, which demands more light samples to get a good estimate of what the scene should look like.  These small renderings all used 512 samples per pixel.  Rendering with more light samples per pixel should reduce the noise, but it would take a lot longer.
 
-For large renderings (640x480 pixels) using the path-tracing integrator, with 512 samples per pixel, Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+Here are some rendering times for large renderings (640x480 pixels) of the Interior scene.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+  * With the direct-lighting integrator and 512 samples per pixel, Mitsuba took about 3 minutes to render, and PBRT took about 56 minutes.
+  * With the path-tracing integrator and 512 samples per pixel, Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes.
