@@ -88,7 +88,7 @@ In order to get the benefit of these converted ambient lights, you would have to
   * In the  **outliner**, select an ambient light by clicking on it.  The ambient lights are numbered `lamp.002` through `lamp.008`.
   * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a cube.
   * Type in transformation values that put the light somewhere inside the room.  For example, this would place a light in one corner of the room:
-    *Location:
+    * Location:
       * X: 15
       * Y: 20
       * Z: 10
