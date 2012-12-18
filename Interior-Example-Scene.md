@@ -30,6 +30,8 @@ As of December 2012, the free Blender models are posted at the [Nextwave website
 ##### View the Model (Blender)
 If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/closeup-preview.png]]
+
 For the steps below, it was helpful to use Blender's scene object **outliner**.  This is a list of all the objects in the scene.  You can make any Blender view panel show the **outliner** by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/outliner.png]]
