@@ -27,12 +27,12 @@ If you are trying to render a complex scene or one that came from a third party,
 ##### Download from Nextwave (web browser)
 The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
 
-The free Blender models are at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called "3D Architectural and Interior view".  The download link should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
+As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
 
 ##### View the Model (Blender)
 If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
-For the steps below, it was helpful to use Blender's scene object **outliner**.  This is a list view of all the objects in the scene.  You can change any Blender view panel to  **outliner** by clicking the lower-leftmost icon in the panel and choosing "Outliner".
+For the steps below, it was helpful to use Blender's scene object **outliner**.  This is a list of all the objects in the scene.  You can make any Blender view panel show the **outliner** by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
 **Note**: for more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
@@ -80,18 +80,21 @@ To remove extra materials:
 Now the shapes should render consistently with PBRT and Mitsuba.  There might be other shapes besides `Cube.024` and `Cube.038` that have multiple materials.  These two are obvious because they represent wall hangings in the interior scene.
 
 ##### Move Lights (Blender)
-The room contains a few spot lights, but even when rendered with interreflections, they are not enough to light up the room.  The scene also contains some "ambient" lights, which are not realistic, and which RenderToolbox3 ignores.
+The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with a "path" integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
-In order to light up the room, we can change some ambient lights to point lights, and move them to the inside of the room.
+Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.  Instead, RenderToolbox3 converts ambient lights into point lights.
 
-The ambient lights are named lamp.002 through lamp.008.  Select each one in the  **outliner**, select the "Object" properties panel, and change the location of each light.  For example, the location of the room farthest from the camera is:
+In order to get the benefit of these converted ambient lights, you would have to make sure they are placed inside the room.
+  * In the  **outliner**, select an ambient light by clicking on it.  The ambient lights are numbered `lamp.002` through `lamp.008`.
+  * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a cube.
+  * Type in transformation values that put the light somewhere inside the room.  For example, this would place a light in one corner of the room:
+    *Location:
+      * X: 15
+      * Y: 20
+      * Z: 10
+  * Save the Blender file.
 
-Location:
-  * X: 15
-  * Y: 20
-  * Z: 10
-
-You don't actually have to change the ambient lights into point lights, because RenderToolbox3 can do that automatically.  See **Extract Supported Scene Elements (Matlab)**, below.
+You could also change the type of each light from "ambient" to "point".  This is optional because RenderToolbox3 can make the change automatically.  See **Extract Supported Scene Elements (Matlab)**, below.
 
 ##### Export a Collada File (Blender)
 Now the scene should be ready for RenderToolbox3.  Export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
