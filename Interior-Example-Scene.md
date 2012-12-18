@@ -102,4 +102,6 @@ Following the tweaks in Blender and Collada processing in Matlab, the scene shou
 
 The script `(path-to-RenderToolbox3)/ExampleScenes/Interior/MakeInterior.m` looks for a Collada file, processes it for compatibility with RenderToolbox3, generates a default mappings file, then renders the scene.
 
-You may notice noisy specks in the renderings, from both Mitsuba and PBRT.  These are the result or rendering the scene with a path-tracing integrator, which allows for realistic interreflections but also allows noise artifacts.  Rendering with more samples per pixel should reduce the noise, but it takes a long time.
+You might notice noisy specks in the renderings, from both Mitsuba and PBRT.  These are the result of rendering the scene with a path-tracing integrator, which allows for realistic interreflections but also allows noise artifacts.  Rendering with more samples per pixel should reduce the noise, but takes a longer.
+
+For reference, these renderings used 512 samples per pixel.  Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes, on an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
