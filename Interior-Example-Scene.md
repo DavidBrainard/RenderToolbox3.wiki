@@ -109,7 +109,7 @@ basicFile = RemoveNonASCIICharacters(wildFile);
 ```
 
 ##### Extract Supported Scene Elements (Matlab)
-Blender and Collada define lots of scene elements that RenderToolbox3 doesn't support.  Some of these are unrealistic elements like ambient lights.  Others, we might figure out how to support in the future.  Unsupported elements can cause RenderToolbox3 to fail, or cause PBRT and Mitsuba to behave inconsistently.
+Blender and Collada define lots of scene elements that RenderToolbox3 doesn't support.  Some of these are unrealistic elements like ambient lights.  Others, we expect to support in the future, like textures.  Unsupported elements can cause RenderToolbox3 to fail, or cause PBRT and Mitsuba to behave inconsistently.
 
 'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
 ```
@@ -117,7 +117,7 @@ Blender and Collada define lots of scene elements that RenderToolbox3 doesn't su
 supportedFile = CreateReducedColladaScene(wildFile);
 ```
 
-The new `supportedFile` will ignore fancy scene elements like "controllers" and "animations".  It will also contain point lights in place of any ambient lights.
+The new `supportedFile` will contain point lights in place of any ambient lights.  It will not contain fancy scene elements like "controllers" and "animations".
 
 ##### Generate a Default Mappings File (Matlab)
 The Interior scene contains many shapes and lights with uninformative names like "Cube.057" and "Lamp.009".  It would be tedious and error-prone to write a mappings file by hand to specify reflectance and emission spectra for all of these objects.  `WriteDefaultMappingsFile()` can help, by producing a mappings file that specifies a default material for each object, and a default spectrum for each light.
