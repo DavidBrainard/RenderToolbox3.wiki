@@ -1,5 +1,3 @@
-**Note**: this page is under construction and parts of it are in rough draft form.
-
 The Interior example uses a Blender scene created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more objects than other example scenes, and it required some extra steps before it could be rendered with RenderToolbox3.
 
 This page describes the extra steps in the hope that they will be useful for rendering this and other complex, third-party scenes.
@@ -80,7 +78,7 @@ To remove extra materials:
 Now the shapes should render consistently with PBRT and Mitsuba.  There might be other shapes besides `Cube.024` and `Cube.038` that have multiple materials.  These two are obvious because they represent wall hangings in the interior scene.
 
 ##### Move Lights (Blender)
-The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with a "path" integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
+The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with a path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
 Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.  Instead, RenderToolbox3 converts ambient lights into point lights.
 
@@ -131,10 +129,8 @@ mappingsFile = WriteDefaultMappingsFile(colladaFile);
 The new `mappingsFile` would contain the id of each material and each light in the scene.  You would be able to customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML text.
 
 ##### Render (Matlab)
-Following the tweaks in Blender and Collada processing in Matlab, the scene should be ready to render with RenderToolbox3.
+The script `MakeInterior.m` produced the renderings above.  It looks for an `interio.dae` Collada file and applies some special RenderToolbox3 functions, as described above.  Then it renders the Interior scene with PBRT and Mitsuba.
 
-The script `(path-to-RenderToolbox3)/ExampleScenes/Interior/MakeInterior.m` looks for a Collada file, processes it for compatibility with RenderToolbox3, generates a default mappings file, then renders the scene.
+You probably notice noisy specks in these renderings.  These come from the path-tracing integrator, which allows realistic reflections but also allows noisy artifacts.  Rendering with more light samples per pixel should reduce the noise, but it takes a longer.
 
-You might notice noisy specks in the renderings, from both Mitsuba and PBRT.  These are the result of rendering the scene with a path-tracing integrator, which allows for realistic interreflections but also allows noise artifacts.  Rendering with more samples per pixel should reduce the noise, but takes a longer.
-
-For reference, these renderings used 512 samples per pixel.  Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes, on an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+For reference, these renderings used 512 samples per pixel.  Mitsuba took about 10 minutes to render, and PBRT took about 80 minutes.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
