@@ -94,6 +94,7 @@ The Interior scene has a few spot lights placed inside the room.  They do not fu
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-spots-only-mitsuba.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-spots-only-mitsuba.png]]
+_Above, Mitsuba rendered the Interior scene with only spot lights inside the room.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
 Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.  Instead, RenderToolbox3 converts ambient lights into point lights.
 
@@ -154,9 +155,11 @@ These large renderings used a direct-lighting integrator, which produces clean i
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-pbrt.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-pbrt.png]]
+_Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-mitsuba.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-mitsuba.png]]
+_Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
 The path-tracing renderings have noisy specs in them.  This is because path tracing increases rendering complexity, which demands more light samples to get a good estimate of what the scene should look like.  These small renderings all used 512 samples per pixel.  Rendering with more light samples per pixel should reduce the noise, but it would take a lot longer.
 
