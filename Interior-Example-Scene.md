@@ -1,8 +1,10 @@
 **Note**: this page is under construction and parts of it are in rough draft form.
 
-The Interior example uses a Blender scene created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more shapes and lights than other example scenes, and required some extra steps before it could be rendered with RenderToolbox3.  These extra steps might apply to other complex scenes and scenes that come from the web.
+The Interior example uses a Blender scene created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more objects than other example scenes, and it required some extra steps before it could be rendered with RenderToolbox3.
 
-The scene file and example code are located in the RenderToolbox3 repository at:
+This page describes the extra steps in the hope that they will be useful for rendering this and other complex, third-party scenes.
+
+The Interior scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Interior/
 ```
@@ -15,43 +17,56 @@ _Above, PBRT rendered the Interior scene._
 
 _Above, Mitsuba rendered the Interior scene._
 
-#### Workflow
-This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came Nextwave Multimedia instead of being created by the RenderToolbox3 team.
+#### Overview
+This Interior scene required some extra steps before rendering because it is more complex than other example scenes, and because it came from Nextwave Multimedia instead of being created by the RenderToolbox3 team.
 
-The rendering workflow started in a Web brower, went through Blender and ended with Matlab and RenderToolbox3.
+The rendering process included a Web browser, Blender, and Matlab, with some special RenderToolbox3 functions.
+
+If you are trying to render a complex scene or one that came from a third party, you might want to look over these steps and see if something looks useful.
 
 ##### Download from Nextwave (web browser)
-The Interior example scene starts with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
+The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
 
-From the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html), you can download the Blender model called "3D Architectural and Interior view".  This should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.
+The free Blender models are at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called "3D Architectural and Interior view".  The download link should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
 
 ##### View the Model (Blender)
-If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
+If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
-It's helpful to get an "outliner" view of scene objects.  You can change any Blender view panel to outliner by clicking the lower-leftmost icon in the panel and choosing "Outliner".
+For the steps below, it was helpful to use Blender's scene object "outliner".  This is a list view of all the objects in the scene.  You can change any Blender view panel to outliner by clicking the lower-leftmost icon in the panel and choosing "Outliner".
 
-**Note**: the RenderToolbox3 [[Getting Started]] page has some tips about using Blender, and links to Blender tutorial videos.
+**Note**: for more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
 ##### Tweak the Camera (Blender)
-We need to tweak the camera before exporting the scene to Collada and RenderToolbox3.
+The camera in this scene uses some Blender features that interfere with RenderToolbox3.  You would need to tweak it before exporting to Collada.
 
-From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Then in the object "properties", choose the "Object Constraints" tab, which has an icon that looks like chain links.  There should be a panel called "AutoTrack".  Click the `X` on the right side of the panel to delete the AutoTrack.  This frees up the camera to look where we point it.  Save the Blender file.
+First, you would need to turn off the "AutoTrack" feature, which constrains what the camera can look at.
+  * In the outliner, select the `Camera` object by clicking it.
+  * In the object properties panel, choose the "Object Constraints" tab.  The icon for this tab looks like 2 links of chain.
+  * There should be a constraint named "AutoTrack".  Click the `X` to the right of the name to delete the constraint.
+  * Save the Blender file.
+Now the camera will look wherever you point it.
 
-From the object "outliner", select the Camera object and expand it by clicking on the `+` sign.  Right click on the item called "Animation" and select "Unlink Action".  This ensures that the camera position we use will be correctly exported to Collada.  Save the Blender file.
+Next, you would need to turn off camera animation, which can cause the camera to move each time you open the Blender file.
+  * In the outliner, expand the `Camera` object by clicking on the nearby `+` sign.
+  * Right click on the item called `Animation` and select "Unlink Action".  
+  * Save the Blender file.
+Now the camera will stay where you put it, each time you open Blender.
 
-Now the camera will be looking off into space.  In the object "properties", choose the "Object" tab and type in transform values that position the camera nicely.  These values look pretty good:
+Finally, you would need to position the camera for a good view.
+  * In the outliner, select the `Camera` object by clicking it.
+  * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a cube.
+  * Type in transformation values that put the camera where you want it.  These values look pretty good:
+    * Location:
+      * X: -30
+      * Y: -30
+      * Z: 10
+    * Rotation:
+      * X: 85
+      * Y: 0
+      * Z: -30
+  * Save the Blender file.
 
-Location:
-  * X: -30
-  * Y: -30
-  * Z: 10
-
-Rotation:
-  * X: 85
-  * Y: 0
-  * Z: -30
-
-Save the Blender file.
+Now the camera should be ready to export to Collada and RenderToolbox3.
 
 ##### Remove Redundant Materials (Blender)
 Some of the scene objects have multiple colors assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.  To remove extra materials, select an object in the outliner, then choose the "Material" which has a checkered circle tab in the properties panel.  This will show a list of materials for the chosen object.  Click the `-` sign on the right side to delete all but one material.
