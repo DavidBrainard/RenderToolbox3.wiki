@@ -41,7 +41,7 @@ The camera in this scene uses some Blender features that interfere with RenderTo
 
 First, you would need to turn off the "AutoTrack" feature, which constrains what the camera can look at.
   * In the  **outliner**, select the `Camera` object by clicking it.
-  * In the object properties panel, choose the "Object Constraints" tab.  The icon for this tab looks like 2 links of chain.
+  * In the object properties panel, choose the "Object Constraints" tab.  The icon for this tab looks like two links of chain.
   * There should be a constraint named "AutoTrack".  Click the `X` to the right of the name to delete the constraint.
   * Save the Blender file.
 Now the camera will look wherever you point it.
@@ -72,9 +72,9 @@ Now the camera should be ready to export to Collada and RenderToolbox3.
 Some of the scene objects have multiple materials assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.
 
 To remove extra materials:
-  * In the **outliner**, select a shape by clicking it.  `Cube.024` and `Cube.038` are 2 shapes that have multiple materials.
+  * In the **outliner**, select a shape by clicking it.  `Cube.024` and `Cube.038` are two shapes that have multiple materials.
   * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a checkered circle.
-  * There should be a list of materials assigned to the selected shape.  Click the `-` sign on the right side of the list, to delete all of the materials but 1.
+  * There should be a list of materials assigned to the selected shape.  Click the `-` sign on the right side of the list, to delete all of the materials but one.
   * Save the Blender file.
 
 Now the shapes should render consistently with PBRT and Mitsuba.  There might be other shapes besides `Cube.024` and `Cube.038` that have multiple materials.  These two are obvious because they represent wall hangings in the interior scene.
