@@ -113,18 +113,22 @@ Blender and Collada define lots of scene elements that RenderToolbox3 doesn't su
 
 'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
 ```
-% write a new file called supportedFile to use instead of the original wildFile
-supportedFile = CreateReducedColladaScene(wildFile);
+% write a new file called supportedFile to use instead of the original colladaFile
+supportedFile = CreateReducedColladaScene(colladaFile);
 ```
 
-The new `supportedFile` will contain point lights in place of any ambient lights.  It will not contain fancy scene elements like "controllers" and "animations".
+The new `supportedFile` would contain point lights in place of ambient lights (if any).  It would not contain unsupported scene elements like "animations", "controllers", and "physics models".
 
 ##### Generate a Default Mappings File (Matlab)
-The Interior scene contains many shapes and lights with uninformative names like "Cube.057" and "Lamp.009".  It would be tedious and error-prone to write a mappings file by hand to specify reflectance and emission spectra for all of these objects.  `WriteDefaultMappingsFile()` can help, by producing a mappings file that specifies a default material for each object, and a default spectrum for each light.
+The Interior scene contains many shapes and lights with uninformative names like `Cube.057` and `Lamp.009`.   It would be tedious and error-prone to write a mappings file by hand that specifies reflectance and emission spectra for all of these objects.
+
+`WriteDefaultMappingsFile()` can help, by writing a mappings file that specifies a default definition for each material, and a default spectrum for each light.
 ```
-mappingsFile = WriteDefaultMappingsFile(sceneFile);
+% write a new mappings file that works with the given Collada file
+mappingsFile = WriteDefaultMappingsFile(colladaFile);
 ```
-The new `mappingsFile` will show the id of each material in the given `sceneFile`.  Each material will be defined as matte, and will use one of the ColorChecker spectra found in RederData/Macbeth-ColorChecker.  Likewise, the `mappingsFile` will show the id of each light, and specify daylight spectrum found in RenderData/D65.spd.
+
+The new `mappingsFile` would contain the id of each material and each light in the scene.  You would be able to customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML text.
 
 ##### Render (Matlab)
 Following the tweaks in Blender and Collada processing in Matlab, the scene should be ready to render with RenderToolbox3.
