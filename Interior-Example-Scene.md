@@ -23,7 +23,7 @@ The extra steps involved web browsing, Blender, and Matlab.
 ##### Download from Nextwave (web browser)
 The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
 
-As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
+As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link at that site should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend`.  ("interio" might be a typo).
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/wavefront-3D-Architectural-and-Interior-View.jpg]]
 
