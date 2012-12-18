@@ -109,7 +109,7 @@ basicFile = RemoveNonASCIICharacters(wildFile);
 ##### Extract Supported Scene Elements (Matlab)
 Blender and Collada define lots of scene elements that RenderToolbox3 doesn't support.  Some of these are unrealistic elements like ambient lights.  Others, we expect to support in the future, like textures.  Unsupported elements can cause RenderToolbox3 to fail, or cause PBRT and Mitsuba to behave inconsistently.
 
-'CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
+`CreateReducedColladaScene()` can help by extracting elements from a Collada file that RenderToolbox3 does support, and leaving out the rest.
 ```
 % write a new file called supportedFile to use instead of the original colladaFile
 supportedFile = CreateReducedColladaScene(colladaFile);
