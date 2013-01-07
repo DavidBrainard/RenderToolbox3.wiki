@@ -35,19 +35,24 @@ A mappings file excerpt:
 ```
 % specify Mitsuba-style bitmap texture for the dice
 Mitsuba {
+    % define a texture that usues an .exr image
     diceTexture:texture:bitmap
     diceTexture:filename.string = DiceUVLayoutTest.exr
 
+    % use the texture for the dice reflectance
+    %   this requires a special Mitsuba Scene Dom path
     Textured-material:bsdf:diffuse
     <Textured-material:ref|name=reflectance.id> = diceTexture
 }
 
 % specify PBRT-style bitmap texture for the dice
 PBRT {
+    % define a texture that usues an .exr image
     diceTexture:Texture:spectrum
     diceTexture:class.string = imagemap
     diceTexture:filename.string = DiceUVLayoutTest.exr
 
+    % use the texture for the dice reflectance
     Textured-material:Material:matte
     Textured-material:Kd.texture = diceTexture
 }
