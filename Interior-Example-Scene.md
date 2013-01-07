@@ -36,7 +36,7 @@ For the steps below, it was helpful to use Blender's scene object **outliner**. 
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/outliner.png]]
 
-**Note**: for more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
+**Note**: We used Blender version 2.63.  For more tips about using Blender, you can try [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
 ##### Tweak the Camera (Blender)
 The camera in this scene uses some Blender features that interfere with RenderToolbox3.  You would need to tweak it before exporting to Collada.
