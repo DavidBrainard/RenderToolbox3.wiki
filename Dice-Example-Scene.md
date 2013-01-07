@@ -32,7 +32,7 @@ The flow is a bit strange:
  - render
 
 A mappings file excerpt:
-{{{
+```
 % specify Mitsuba-style bitmap texture for the dice
 Mitsuba {
     diceTexture:texture:bitmap
@@ -51,4 +51,4 @@ PBRT {
     Textured-material:Material:matte
     Textured-material:Kd.texture = diceTexture
 }
-}}}
+```
