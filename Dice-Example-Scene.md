@@ -2,7 +2,14 @@ The Dice example scene shows 4 6-sided dice in mid-roll.  It uses a 6-sided die 
 
 This page outlines how the scene was created, and includes links to relevant Blender tutorials.  It should be applicable to other RenderToolbox3 scenes that use textures.  In particular, it shows how to export correct UV texture coordinates from Blender.
 
-Images.
+Here is what the scene looks like, as rendered with PBRT and Mitsuba:
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Dice%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the Dice scene with the direct-lighting integrator._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Dice%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 
 I believe Blender will export UV coordinates to Collada.  But I need to set it up in Blender.  I'm about half way through this video:
 http://www.youtube.com/watch?v=NpkG6ygVals
