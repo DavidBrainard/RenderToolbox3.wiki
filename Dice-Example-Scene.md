@@ -1,4 +1,4 @@
-The Dice example scene shows 4 6-sided dice in mid-roll.  It uses a 6-sided die model made in blender, and wraps the model in a texture defined in an OpenEXR image file.
+The Dice example scene shows 4 6-sided dice in mid-roll.  It uses a 6-sided die model made in Blender (version 2.63), and wraps the model in a texture defined in an OpenEXR image file.
 
 This page outlines how the scene was created, and includes links to relevant Blender tutorials.  It should be applicable to other RenderToolbox3 scenes that use textures.  In particular, it shows how to export correct UV texture coordinates from Blender.
 
