@@ -1,12 +1,12 @@
 Welcome to the RenderToolbox3 wiki!
 
-Here is a birds-eye view of RenderToolbox3 with pictures, not details:
-* [[Overview]]
-
-Here are some tutorial pages:
+Here are some introductory pages:
+* [[Overview]] (with pictures, not details)
 * [[Getting Started]]
-* [[MaterialSphere Example Scene]]
-* [[ColorChecker Dragon Example Scene]]
+
+Here are some pages about example scenes:
+* [[MaterialSphere Example Scene]] (RenderToolbox3 files and syntax)
+* [[ColorChecker Dragon Example Scene]] (RenderToolbox3 files and syntax)
 * [[Interior Example Scene]] (includes Blender tips)
 * [[Dice Example Scene]] (includes Blender tips and textures)
 
