@@ -11,6 +11,8 @@ _Above, PBRT rendered the Dice scene with the direct-lighting integrator._
 
 _Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 
+####
+
 I believe Blender will export UV coordinates to Collada.  But I need to set it up in Blender.  I'm about half way through this video:
 http://www.youtube.com/watch?v=NpkG6ygVals
 
