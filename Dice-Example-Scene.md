@@ -11,21 +11,21 @@ _Above, PBRT rendered the Dice scene with the direct-lighting integrator._
 
 _Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 
-#### Modeling the Die
+#### Modeling the Die (Blender)
 This was a helpful video about making 1D6:
 http://youtu.be/ssz9gcP0Ggg
 
 This was also helpful in figuring out how to export subdivided geometry:
 http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d
 
-#### Adding a Texture
+#### Adding a Texture (Blender)
 I believe Blender will export UV coordinates to Collada.  But I need to set it up in Blender.  I'm about half way through this video:
 http://www.youtube.com/watch?v=NpkG6ygVals
 
 Sometimes Blender's interface is confusing:
 http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view
 
-#### Rendering with a Texture
+#### Rendering with a Texture (RenderToolbox3)
 The flow is a bit strange:
  - strip out the texture so that Mitsuba doesn't try anything on its own
  - re-add the texture in the mappings file
