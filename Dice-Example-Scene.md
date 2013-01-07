@@ -24,3 +24,31 @@ http://www.youtube.com/watch?v=NpkG6ygVals
 
 Sometimes Blender's interface is confusing:
 http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view
+
+#### Rendering with a Texture
+The flow is a bit strange:
+ - strip out the texture so that Mitsuba doesn't try anything on its own
+ - re-add the texture in the mappings file
+ - render
+
+A mappings file excerpt:
+{{{
+% specify Mitsuba-style bitmap texture for the dice
+Mitsuba {
+    diceTexture:texture:bitmap
+    diceTexture:filename.string = DiceUVLayoutTest.exr
+
+    Textured-material:bsdf:diffuse
+    <Textured-material:ref|name=reflectance.id> = diceTexture
+}
+
+% specify PBRT-style bitmap texture for the dice
+PBRT {
+    diceTexture:Texture:spectrum
+    diceTexture:class.string = imagemap
+    diceTexture:filename.string = DiceUVLayoutTest.exr
+
+    Textured-material:Material:matte
+    Textured-material:Kd.texture = diceTexture
+}
+}}}
