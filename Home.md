@@ -8,6 +8,7 @@ Here are some tutorial pages:
 * [[MaterialSphere Example Scene]]
 * [[ColorChecker Dragon Example Scene]]
 * [[Interior Example Scene]] (includes Blender tips)
+* [[Dice Example Scene]] (includes Blender tips and textures)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
