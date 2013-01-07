@@ -3,7 +3,7 @@ RenderToolbox3 uses sampled spectra instead of RGB colors. This improves renderi
 This page describes spectrum bands as seen from renderers and RenderToolbox3.
 
 #### Renderers
-The renderers PBRT and Mitsuba must be [built from source](Building Renderers) in order to use sampled spectra.  The pre-built renderers on the RenderToolbox3 [downloads](https://github.com/DavidBrainard/RenderToolbox3/downloads) page are configured to sample the spectrum with 31 bands, in the range 395-705nm.
+The renderers PBRT and Mitsuba must be [built from source](Building Renderers) in order to use sampled spectra.  We have pre-built versions of [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and [Mitsuba](https://github.com/downloads/DavidBrainard/RenderToolbox3/Mitsuba.app.zip) using OS X 10.6, which sample the spectrum with 31 bands, in the range 395-705nm.
 
 Note that spectrum values specified at renderer build time refer to spectrum band **edges**.  So 395nm is the **low edge** of the first band, and 705nm is the **high edge** the last band.  This gives each band a width of 10nm.
 
