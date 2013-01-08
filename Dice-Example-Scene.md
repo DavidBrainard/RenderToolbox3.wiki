@@ -18,7 +18,7 @@ The tutorial shows how to create a die with rounded edges that look good in Blen
 
 At this point the modeled die will have the correct shape, but it will have boring coloring.
 
-Image of naked die.
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Naked%20Die.png]]
 
 #### Adding a Texture (Blender)
 You can add fancy coloring by wrapping a texture around the die model.  Texture wrapping requires you to define "UV" texture coordinates for each point on the surface of the die.  These coordinates eventually refer to pixels in an image file.
