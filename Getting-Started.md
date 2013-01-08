@@ -17,10 +17,10 @@ To create your own scenes, you must model the camera, lights, shapes, and materi
 The videos that are most relevant to RenderToolbox3 are:
 * [Download and Install](http://cgcookie.com/blender/2010/08/31/into-to-blender-downloading-and-installing/)
 * [Interface and Navigation](http://cgcookie.com/blender/2010/08/31/blender-interface-and-navigation/)
-* [Modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/)
-* [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/)
-* [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/)
+* [Modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/) is how you create 3D objects.
+* [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/) give 3D objects their reflectance properties.  Basic materials start in Blender, then RenderToolbox3 can modify them.
+* [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/) illuminate the scene.  RenderToolbox3 can modify light spectra.
 
-**Note**: you must define materials in Blender, even if you plan to replace them with new materials later.  The [materials video](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/) shows how to do this.
+When you have a scene you like, you must export it to a Collada scene file.  In Blender:
 
-When you have a scene you like, you must export it to a Collada scene file.  Try clicking **File** -> **Export** -> **COLLADA (.dae)**.
+**File** -> **Export** -> **COLLADA (.dae)**.
