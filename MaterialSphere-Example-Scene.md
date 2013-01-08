@@ -1,5 +1,7 @@
 The MaterialSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene can be rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
 
+This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
+
 The scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/MaterialSphere/
