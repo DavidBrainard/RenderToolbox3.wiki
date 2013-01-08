@@ -12,7 +12,7 @@ _Above, PBRT rendered the Dice scene with the direct-lighting integrator._
 _Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 
 #### Modeling the Die (Blender)
-The Dice scene began with a model of a 6-sided die.  This video tutorial, ["How to Create a Dice Cube using Blender"](http://youtu.be/ssz9gcP0Ggg), was pretty easy to follow.  The video refers to Blender version 2.5, but it agrees well with version 2.6.3.
+The Dice scene began with a model of a 6-sided die.  This video tutorial, ["How to Create a Dice Cube using Blender"](http://youtu.be/ssz9gcP0Ggg), was pretty easy to follow.  The video refers to Blender version 2.5, but it agrees well with version 2.63.
 
 The tutorial shows how to create a die with rounded edges that look good in Blender.  These rely on a Blender feature called "Subsurf modifier".  In order to export the rounded edges, you must _apply_ the modifier to the die's mesh data.  You can do this by clicking on the "Apply" button in the Subsurf dialog, as discussed in this [Blender forum](http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d).
 
