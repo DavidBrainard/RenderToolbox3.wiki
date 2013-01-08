@@ -16,6 +16,8 @@ The Dice scene began with a model of a 6-sided die.  This video tutorial, ["How 
 
 The tutorial shows how to create a die with rounded edges that look good in Blender.  These rely on a Blender feature called "Subsurf modifier".  In order to export the rounded edges, you must _apply_ the modifier to the die's mesh data.  You can do this by clicking on the "Apply" button in the Subsurf dialog, as discussed in this [Blender forum](http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d).
 
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Subsurf%20dialog.png]]
+
 At this point the modeled die will have the correct shape, but it will have boring coloring.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Naked%20Die.png]]
@@ -30,6 +32,8 @@ The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obsc
 The tutorial will result in a "UV layout" image that you can edit.  It might look different from the image in the UV mapping tutorial, but it should contain recognizable landmarks that you can refer to while editing.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Die%20UV%20layout.png]]
+
+The renderings above used a similar UV mapping image, with red circles and blue squares drawn in.
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
