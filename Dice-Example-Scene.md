@@ -25,7 +25,7 @@ This video tutorial, ["Image UV Mapping Texture Tutorial For Beginners"](http://
 
 The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which makes the view appear to be useless!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
 
-The tutorial will result in a "UV Layout" image that you can edit.  It should contain recognizable landmarks from the die that you can refer to during editing.
+The tutorial will result in a "UV layout" image that you can edit.  It should contain recognizable landmarks from the die that you can refer to during editing.
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
@@ -33,7 +33,10 @@ The modeling tutorial above produces a die with rounded edges.  However, the sub
  - Skip to the UV mapping tutorial.
  - Pick up the modeling tutorial at the 10 minute mark, to add rounded edges to the die.
 
-The texture layout image you obtained from the UV Mapping tutorial should still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog.  It should be checked by default.
+The UV layout image you obtained from the UV Mapping tutorial should still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog.  It should be checked by default.
+
+#### Collada Export (Blender)
+You can copy and modify the die to produce a fun scene.  This scene also contains a floor, a sun light, and a point light.  When you have a scene you like, you can export a Collada file for use with RenderToolbox3.
 
 #### Rendering with a Texture (RenderToolbox3)
 The flow is a bit strange:
