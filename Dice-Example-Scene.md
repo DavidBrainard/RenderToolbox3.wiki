@@ -41,12 +41,15 @@ You can copy and modify the die to produce a fun scene.  This scene also contain
 **File** -> **Export** -> **COLLADA (.dae)**
 
 #### Rendering with a Texture (RenderToolbox3)
-The flow is a bit strange:
- - strip out the texture so that Mitsuba doesn't try anything on its own
- - re-add the texture in the mappings file
- - render
+As of January 2013, rendering with textures in RenderToolbox3 is slightly awkward, but it works fine.
 
-A mappings file excerpt:
+The first step is to strip image file references out of the Collada file.  This allows the Mitsuba and PBRT converters to convert the Collada scene without having to know where the image files are located.  This excerpt from MakeDice.m does the stripping:
+```
+% remove image file references from the Collada file
+sceneFile = CreateReducedColladaScene(sceneFile);
+```
+
+The next step is to define textures and refer to image files in the mappings file.  Referring to image files in the Mappings file allows RenderToolbox3 to search the Maltab path for required files.  The following excerpt from DiceMappings.txt defines the textures and refers to the UV layout image from above:
 ```
 % specify Mitsuba-style bitmap texture for the dice
 Mitsuba {
@@ -72,3 +75,6 @@ PBRT {
     Textured-material:Kd.texture = diceTexture
 }
 ```
+Note that the texture syntax is different for PBRT and Mitsuba.
+
+The last step is to render the image!  The script MakeDice.m produces the renderings at the top of this page.
