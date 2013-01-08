@@ -23,19 +23,19 @@ At this point the modeled die will have the correct shape, but it will have bori
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Naked%20Die.png]]
 
 #### Adding a Texture (Blender)
-You can add fancy coloring by wrapping a texture around the die model.  Texture wrapping requires you to define "UV" texture coordinates for each point on the surface of the die.  These coordinates eventually refer to pixels in an image file.
+You can add fancy coloring by wrapping a texture around the die model.  Texture wrapping requires you to define "UV" texture coordinates for each point on the surface of the die.  These coordinates range from 0 to 1, and indicate to horizontal and vertical locations in an image file.
 
 This video tutorial, ["Image UV Mapping Texture Tutorial For Beginners"](http://www.youtube.com/watch?v=NpkG6ygVals), shows how to wrap a texture around a cube.
 
-The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which makes the view appear to be useless!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
+The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which is confusing!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
 
-The tutorial will result in a "UV layout" image that you can edit.  It might look different from the image in the UV mapping tutorial.  The idea is that the image will contain familiar landmarks from your 3D model that you can refer to when editing the texture image.
+The tutorial will result in a "UV layout" image that you can edit.  It might look different from the UV layout in the UV mapping tutorial.  The idea is that the image will contain familiar landmarks from your 3D model that you can refer to when editing the texture image.
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
  - Follow the modeling tutorial for 10 minutes to produce a die with sharp edges.
- - Skip to the UV mapping tutorial.
- - Pick up the modeling tutorial at the 10 minute mark, to add rounded edges to the die.
+ - Skip to the UV mapping tutorial to produce a UV layout image.
+ - Rejoin the modeling tutorial at the 10 minute mark, to round off the edges of the die.
 
 This would result in a UV layout image like this one:
 
@@ -53,13 +53,13 @@ You can copy and modify the die to produce a fun scene.  This scene also contain
 #### Rendering with a Texture (RenderToolbox3)
 As of January 2013, rendering with textures in RenderToolbox3 is slightly awkward, but it works fine.
 
-The first step is to strip image file references out of the Collada file.  This allows the Mitsuba and PBRT converters to convert the Collada scene without having to know where the image files are located.  This excerpt from MakeDice.m does the stripping:
+The first step is to strip texture image file references out of the Collada file.  This allows the Mitsuba and PBRT converters to convert the Collada scene without having to know where the image files are located.  This excerpt from `MakeDice.m` does the stripping:
 ```
 % remove image file references from the Collada file
 sceneFile = CreateReducedColladaScene(sceneFile);
 ```
 
-The next step is to define textures and refer to image files in the mappings file.  Referring to image files in the Mappings file allows RenderToolbox3 to search the Maltab path for required files.  The following excerpt from DiceMappings.txt defines the textures and refers to the UV layout image from above:
+The next step is to define textures in the Mappings file and to re-add texture image file references.  With the image file references in the Mappings file instead of in the Collada file, RenderToolbox3 is able to search the Matlab path to locate the image files.  The following excerpt from `DiceMappings.txt` defines the textures and refers an image file:
 ```
 % specify Mitsuba-style bitmap texture for the dice
 Mitsuba {
@@ -87,4 +87,4 @@ PBRT {
 ```
 Note that the texture syntax is different for PBRT and Mitsuba.
 
-The last step is to render the image!  The script MakeDice.m produces the renderings at the top of this page.
+The last step is to render the image!  The script `MakeDice.m` produces the renderings at the top of this page.
