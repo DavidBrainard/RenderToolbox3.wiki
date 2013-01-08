@@ -29,7 +29,7 @@ The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obsc
 
 The tutorial will result in a "UV layout" image that you can edit.  It might look different from the image in the UV mapping tutorial, but it should contain recognizable landmarks that you can refer to while editing.
 
-UV layout image
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Die%20UV%20layout.png]]
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
