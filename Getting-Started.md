@@ -18,8 +18,8 @@ The videos that are most relevant to RenderToolbox3 are:
 * [Download and Install](http://cgcookie.com/blender/2010/08/31/into-to-blender-downloading-and-installing/)
 * [Interface and Navigation](http://cgcookie.com/blender/2010/08/31/blender-interface-and-navigation/)
 * [Modeling](http://cgcookie.com/blender/2010/08/31/blender-intro-to-modeling/) is how you create 3D objects.
-* [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/) give 3D objects their reflectance properties.  Basic materials start in Blender, then RenderToolbox3 can modify them.
-* [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/) illuminate the scene.  RenderToolbox3 can modify light spectra.
+* [Materials](http://cgcookie.com/blender/2010/08/31/blender-intro-to-materials/) give 3D objects their reflectance properties.  You must define materials in Blender, then RenderToolbox3 can modify them.
+* [Lighting](http://cgcookie.com/blender/2010/08/31/blender-intro-to-lighting/) illuminate the scene.  You must define lights in Blender, then RenderToolbox3 can modify them.
 
 When you have a scene you like, you must export it to a Collada scene file.  In Blender:
 
