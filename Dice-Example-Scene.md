@@ -25,7 +25,7 @@ This video tutorial, ["Image UV Mapping Texture Tutorial For Beginners"](http://
 
 The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which makes the view appear to be useless!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
 
-
+The tutorial will result in a "UV Layout" image that you can edit.  It should contain recognizable landmarks from the die that you can refer to during editing.
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
