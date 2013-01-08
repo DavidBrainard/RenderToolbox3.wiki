@@ -2,6 +2,8 @@ The Interior example scene uses a Blender model created by [Nextwave Multimedia]
 
 This page describes the extra steps.  These steps may be useful for rendering other scenes as well.
 
+This page assumes you are already somewhat familiar with Blender and RenderToolbox3.  See [[Getting Started]] for some Blender basics.  See [[MaterialSphere Example Scene]] and [[ColorChecker Dragon Example Scene]] for more about RenderToolbox3.
+
 The Interior scene file and example code are located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Interior/
