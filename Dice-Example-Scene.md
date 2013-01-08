@@ -36,7 +36,9 @@ The modeling tutorial above produces a die with rounded edges.  However, the sub
 The UV layout image you obtained from the UV Mapping tutorial should still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog.  It should be checked by default.
 
 #### Collada Export (Blender)
-You can copy and modify the die to produce a fun scene.  This scene also contains a floor, a sun light, and a point light.  When you have a scene you like, you can export a Collada file for use with RenderToolbox3.
+You can copy and modify the die to produce a fun scene.  This scene also contains a floor, a sun light, and a point light.  When you have a scene you like, you can export a Collada file for use with RenderToolbox3:
+
+**File** -> **Export** -> **COLLADA (.dae)**
 
 #### Rendering with a Texture (RenderToolbox3)
 The flow is a bit strange:
