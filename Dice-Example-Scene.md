@@ -29,11 +29,7 @@ This video tutorial, ["Image UV Mapping Texture Tutorial For Beginners"](http://
 
 The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which makes the view appear to be useless!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
 
-The tutorial will result in a "UV layout" image that you can edit.  It might look different from the image in the UV mapping tutorial, but it should contain recognizable landmarks that you can refer to while editing.
-
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Die%20UV%20layout.png]]
-
-The renderings above used a similar UV mapping image, with red circles and blue squares drawn in.
+The tutorial will result in a "UV layout" image that you can edit.  It might look different from the image in the UV mapping tutorial.  The idea is that the image will contain familiar landmarks from your 3D model that you can refer to when editing the texture image.
 
 #### Nonlinear Workflow (Blender)
 The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
@@ -41,7 +37,13 @@ The modeling tutorial above produces a die with rounded edges.  However, the sub
  - Skip to the UV mapping tutorial.
  - Pick up the modeling tutorial at the 10 minute mark, to add rounded edges to the die.
 
-The UV layout image you obtained from the UV Mapping tutorial should still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog.  It should be checked by default.
+This would result in a UV layout image like this one:
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Die%20UV%20layout.png]]
+
+Although it came from the rough-edged die, it will still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog (It should be checked by default).
+
+The renderings above used a similar UV layout image, with red circles and blue squares drawn in.
 
 #### Collada Export (Blender)
 You can copy and modify the die to produce a fun scene.  This scene also contains a floor, a sun light, and a point light.  When you have a scene you like, you can export a Collada file for use with RenderToolbox3:
