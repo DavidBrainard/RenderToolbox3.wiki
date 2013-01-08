@@ -12,20 +12,28 @@ _Above, PBRT rendered the Dice scene with the direct-lighting integrator._
 _Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 
 #### Modeling the Die (Blender)
-The Dice scene began with a model of a 6-sided die, created by follo
+The Dice scene began with a model of a 6-sided die.  This video tutorial, ["How to Create a Dice Cube using Blender"](http://youtu.be/ssz9gcP0Ggg), was pretty easy to follow.  The video refers to Blender version 2.5, but it agrees well with version 2.6.3.
 
-This was a helpful video about making 1D6:
-http://youtu.be/ssz9gcP0Ggg
+The tutorial shows how to create a die with rounded edges that look good in Blender.  These rely on a Blender feature called "Subsurf modifier".  In order to export the rounded edges, you must _apply_ the modifier to the die's mesh data.  You can do this by clicking on the "Apply" button in the Subsurf dialog, as discussed in this [Blender forum](http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d).
 
-This was also helpful in figuring out how to export subdivided geometry:
-http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d
+At this point the modeled die will have the correct shape, but it will have boring coloring.
 
 #### Adding a Texture (Blender)
-I believe Blender will export UV coordinates to Collada.  But I need to set it up in Blender.  I'm about half way through this video:
-http://www.youtube.com/watch?v=NpkG6ygVals
+You can add fancy coloring by wrapping a texture around the die model.  Texture wrapping requires you to define "UV" texture coordinates for each point on the surface of the die.  These coordinates eventually refer to pixels in an image file.
 
-Sometimes Blender's interface is confusing:
-http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view
+This video tutorial, ["Image UV Mapping Texture Tutorial For Beginners"](http://www.youtube.com/watch?v=NpkG6ygVals), shows how to wrap a texture around a cube.
+
+The tutorial uses Blender's "UV/Image Editor" view.  Sometimes this view is obscured by a rendering preview, which makes the view appear to be useless!  As discussed on this [Blender Artists forum](http://blenderartists.org/forum/showthread.php?220415-Attempting-to-UV-unwrap-but-nothing-shows-in-UV-view), you can close the offending preview by clicking on an "X" next to the phrase "Render Result" at the bottom of the UV/Image Editor view.
+
+
+
+#### Nonlinear Workflow (Blender)
+The modeling tutorial above produces a die with rounded edges.  However, the subsequent UV mapping tutorial expects a cube with sharp edges.  You might find it easier to mix the tutorials together as follows:
+ - Follow the modeling tutorial for 10 minutes to produce a die with sharp edges.
+ - Skip to the UV mapping tutorial.
+ - Pick up the modeling tutorial at the 10 minute mark, to add rounded edges to the die.
+
+The texture layout image you obtained from the UV Mapping tutorial should still work with the rounded die.  Just make sure that "Subdivied UVs" is checked in the Subsurf dialog.  It should be checked by default.
 
 #### Rendering with a Texture (RenderToolbox3)
 The flow is a bit strange:
