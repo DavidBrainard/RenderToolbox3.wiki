@@ -53,7 +53,7 @@ Declarations should not use an `operator` or `value`.
 
 A scene element **configuration** must take the following form:
 ```
-id:property:type
+id:property.type
 ```
 Where `id` is the unique identifier of an existing scene element, ``property`` is the name of a property that the element exposes, such as "roughness" or "irradiance", and ``type`` is a value-type that is allowed for the named property, such as "float" or "spectrum".
 
