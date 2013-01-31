@@ -116,6 +116,12 @@ Collada {
 
 % specify generic scene elements that apply to PBRT and Mitsuba
 Generic {
+    % transform some mesh shapes into daylight area lights
+    LightX-mesh:light:area
+    LightX-mesh:intensity.spectrum = D65.spd
+    LightY-mesh:light:area
+    LightY-mesh:intensity.spectrum = D65.spd
+
     % make gray walls and floor
     WallMaterial-material:material:matte
     WallMaterial-material:diffuseReflectance.spectrum = 300:0.75 800:0.75
@@ -125,17 +131,9 @@ Generic {
     % make a color-changing, matte dragon!
     DragonMaterial-material:material:matte
     DragonMaterial-material:diffuseReflectance.spectrum = (dragonColor)
-
-    % use a daylight spectrum for all 3 lights
-    SunX-light:light:directional
-    SunX-light:intensity.spectrum = D65.spd
-    SunY-light:light:directional
-    SunY-light:intensity.spectrum = D65.spd
-    SunZ-light:light:directional
-    SunZ-light:intensity.spectrum = D65.spd
 }
 ```
-**Note**: the names `Camera`, `WallMaterial-material`, `FloorMaterial-material`, `DragonMaterial-material`, `SunX-light`, `SunY-light`, and `SunZ-light` are the unique identifiers for elements of the scene.  These identifiers are used in the Collada scene file and the mappings file, and are the points of contact between the two files.
+**Note**: the names `Camera`, `WallMaterial-material`, `FloorMaterial-material`, `DragonMaterial-material`, `LightX-mesh`, and `LightY-mesh` are the unique identifiers for elements of the scene.  These identifiers are used in the Collada scene file and the mappings file, and are the points of contact between the two files.
 
 See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings and introducing new elements to the scene.
 
