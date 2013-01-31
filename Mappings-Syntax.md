@@ -15,7 +15,7 @@ There are a few variations on this form, using different types of `target`, `ope
 
 #### Values
 RenderToolbox3 uses 3 types of `value`:
-* Basic strings are treated as constants.  For example `1.0` or `D65.spd'.
+* Basic strings are treated as constants.  For example `1.0` or `D65.spd`.
 * A string enclosed in `[]` square braces must contain a Scene DOM path to be looked up in the Collada scene file.  For example, `[Camera-camera:optics:technique_common:orthographic:xmag]`.
 * A string enclosed in `<>` angle braces must contain a Scene DOM path to be looked up in the adjustments file for the current renderer.  For example, `<integrator:integer|name=shadingSamples>`.
 
