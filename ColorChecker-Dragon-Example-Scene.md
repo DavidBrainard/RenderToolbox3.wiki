@@ -101,9 +101,9 @@ end
 #### DragonColorCheckerMappings.txt
 `DragonColorCheckerMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
 
-It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing the default material from the Collada scene.  It specifies a sampled spectrum to use for each material's reflectance.  It also specifies a daylight sampled spectrum to use for each of the scene's 3 lights.
+It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing any default materials from Collada.  It converts 2 mesh objects in the Collada scene into area lights that shine with a daylight spectrum
 
-**Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75.
+**Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75 (other intensities will be interpolated).
 
 The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets replaced with a different sampled spectrum, for each of 24 different conditions.
 
