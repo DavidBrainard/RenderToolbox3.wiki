@@ -9,7 +9,7 @@ A mapping is a line of text with the general form:
 
 `target` `operator` `value`
 
-The `value` specifies a value, to apply to part of the 3D scene.  The `operator` controls how the value will be applied to the scene.  The `target` specifies the part of the 3D scene to modify.
+The `value` is a string value, to apply to part of the 3D scene.  The `operator` controls how the value will be applied to the scene.  The `target` specifies the part of the 3D scene to modify.
 
 There are a few variations on this form, using different types of `target`, `operator`, or `value`.
 
