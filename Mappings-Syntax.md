@@ -32,7 +32,7 @@ RenderToolbox3 uses 5 types of `operator`:
 The `operator` must be flanked by spaces, to distinguish it from the `target` and `value`, which might contain similar characters.
 
 #### Targets
-RenderToolbox3 uses 2 types of `target`: Scene DOM paths, and Scene Targets.  [[Scene DOM Paths]] are very flexible, but ugly.  Scene Targets provide a convenient syntax for many common tasks.  See **Scene Targets** below for more about Scene Targets.
+RenderToolbox3 uses 2 types of `target`: [[Scene DOM Paths]], and **Scene Targets**.  Scene DOM Paths are very flexible, but ugly.  Scene Targets provide a convenient syntax for many common tasks.  See **Scene Targets** below for more.
 
 Each type of mappings block accepts targets of one type:
 * `Collada` blocks use Scene DOM Paths.
