@@ -1,9 +1,9 @@
-The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the [conditions file](Conditions File Format), and the renderer [adjustments file](Adjustments Files).  It allows these files to exchange values, and allows the user to introduce new values.
+The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the [conditions file](Conditions File Format), and the renderer [adjustments file](Adjustments Files) and allows these files to exchange values.  It also allows the user to introduce new values, including values that are renderer-specific.
 
-The mappings file contains multiple [mappings](Mappings Syntax).
+The mappings file contains multiple "mappings", which are lines of text, described on the [mappings](Mappings Syntax) page.
 
 ## Layout
-The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A mapping is a single line of text that modifies part of the scene.  A block incorporates one or more related mappings.
+The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A mapping is a single line of text that modifies part of the scene.  A block gathers up one or more related mappings.
 
 A simple mappings file might look like this:
 ```
@@ -48,21 +48,23 @@ The conditions file specifies 3 values for `dragonColor`, so the scene would be 
 See [[Conditions File Format]] for more about conditions files.
 
 ## Blocks
-Blocks incorporate related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Blocks can also have **groups**, which allow users to activate and deactivate specific blocks.
+Blocks gather up related mappings.  Blocks have **names**, which help RenderToolbox3 to interpret mappings correctly.  Blocks can also have **groups**, which allow users to activate and deactivate specific blocks.
 
 #### Block Names
-Block names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 4 valid block names:
+Block names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 6 valid block names:
 * `Collada` mappings modify the Collada scene file.
-* `PBRT` mappings modify the the PBRT scene adjustments file.
-* `Mitsuba` mappings modify the the Mitsuba scene adjustments file.
-* `Generic` mappings modify the scene adjustments file for either renderer.  A few [[Generic Scene Elements]] are defined in RenderToolbox3.
+* `PBRT` and `PBRT-path` mappings modify the the PBRT scene adjustments file.
+* `Mitsuba` and `Mitsuba-path` mappings modify the the Mitsuba scene adjustments file.
+* `Generic` mappings modify the scene adjustments file for either renderer.  See [[Generic Scene Elements]].
 
 Blocks with any other names will go unused.
 
-`PBRT`, `Mitsuba`, and `Generic` blocks can introduce scene elements that Collada doesn't know about, but renderers do know about.  This includes sampled spectra.  Mappings in these blocks apply to on the [adjustments file](Adjustments Files) for the current renderer.
+`PBRT`, `PBRT-path`, `Mitsuba`, `Mitsuba-path`, and `Generic` blocks can introduce scene elements that Collada doesn't know about.  This includes sampled spectra and area lights.  Mappings in these blocks apply to the [adjustments file](Adjustments Files) for the current renderer.
+
+See the [mappings](Mappings Syntax) page for more about what to put in each kind of block.
 
 #### Block Groups
-Blocks can belong to named groups.  Groups allow some blocks to be activated, and other blocks to be ignored.  The group name must follow the block name:
+Blocks can belong to arbitrary groups.  Groups allow some blocks to be activated, and other blocks to be ignored.  The group name must follow the block name:
 ```
 PBRT plasticGroup {
     % specify PBRT-style plastic material stuff
