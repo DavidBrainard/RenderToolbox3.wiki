@@ -29,7 +29,7 @@ RenderToolbox3 uses 5 types of `operator`:
 * ` *= ` multiplies the `value` with the `target`.
 * ` /= ` divides the `target` by the `value`.
 
-Operators must be flanked by spaces, to distinguish them from targets and values that might contain similar characters.
+The `operator` must be flanked by spaces, to distinguish it from the `target` and `value`, which might contain similar characters.
 
 #### Targets
 RenderToolbox3 uses 2 types of `target`: Scene DOM paths, and Scene Targets.  [[Scene DOM Paths]] are very flexible, but ugly.  Scene Targets provide a convenient syntax for many common tasks.  See **Scene Targets** below for more about Scene Targets.
