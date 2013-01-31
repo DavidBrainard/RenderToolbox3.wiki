@@ -35,10 +35,10 @@ The `operator` must be flanked by spaces, to distinguish it from the `target` an
 RenderToolbox3 uses 2 types of `target`: [[Scene DOM Paths]], and **Scene Targets**.  Scene DOM Paths are very flexible, but ugly.  Scene Targets provide a convenient syntax for many common tasks.  See **Scene Targets** below for more.
 
 Each type of mappings block accepts targets of one type:
-* `Collada` blocks use Scene DOM Paths.
-* `PBRT` and 'Mitsuba' blocks use Scene Targets, with renderer-native names and values.
-* `Generic' blocks use Scene Targets, with [generic ](Generic Scene Elements) names and values.
-* `PBRT-path` and 'Mitsuba-path' blocks use Scene DOM Paths.
+* `Collada` blocks accept Scene DOM Paths.
+* `PBRT` and 'Mitsuba' blocks accept Scene Targets, using renderer-native names and values.
+* `Generic` blocks accept Scene Targets, using [generic](Generic Scene Elements) names and values.
+* `PBRT-path` and `Mitsuba-path` blocks accept Scene DOM Paths.
 
 ## Scene Targets
 RenderToolbox3 defines a Scene Target syntax which is easier to use than Scene DOM paths.
