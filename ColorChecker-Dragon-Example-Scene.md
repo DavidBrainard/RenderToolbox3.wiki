@@ -53,7 +53,7 @@ mappingsFile = 'DragonColorCheckerMappings.txt';
 %% Choose batch renderer options.
 
 % which colors to use, [] means all 24
-hints.whichConditions = 1:4;
+hints.whichConditions = [];
 
 % pixel size of each rendering
 hints.imageWidth = 150;
