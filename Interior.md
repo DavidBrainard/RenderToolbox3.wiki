@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene with the path tracing integrator._
 _Above, Mitsuba rendered the scene with the path tracing integrator._
 
 #### Description
-The scene contains many objects in a closed space, so it looks better and brighter and when rendered with a path tracing integrator, as opposed to a direct lighting integrator.
+The scene contains many objects in a closed space, so it looks brighter and more realistic and when rendered with a path tracing integrator, as opposed to a direct lighting integrator.  Unfortunately, path tracing integrators can take a long time to finish, and can introduce noise artifacts in the renderings.  The renderings above required many minutes for Mitsuba, and over an hour for PBRT. 
 
 It would be laborious and error-prone to assign materials and reflectance spectra to all of the objects in this scene, by hand, in a mappings file.  Instead this scene uses an automatically-generated mappings file that assigns a matte material and a Color Checker reflectance spectrum to each object. 
 
@@ -18,3 +18,12 @@ The script `MakeInterior.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Interior/MakeInterior.m
 ```
+
+#### Dragon Variant
+InteriorDragon is a variant of the Interior scene.  It includes the dragon model from the [[Dragon]] scene, placed on the furniture. 
+
+The script `MakeInteriorDragon.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior Dragon-path (Mitsuba).png]]
+
+_Above, Mitsuba rendered the scene with the path tracing integrator._
