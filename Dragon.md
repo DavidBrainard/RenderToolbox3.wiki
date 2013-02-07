@@ -1,0 +1,18 @@
+The Dragon scene contains a complex mesh model of a dragon, which was produced at [Stanford University](http://graphics.stanford.edu/data/3Dscanrep/) and made available at [MrBlueSummers.com](http://www.mrbluesummers.com/3572/downloads/stanford-dragon-model).
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
+
+#### Description
+The scene contains the dragon model, placed in a cube-shaped box with a floor, a ceiling, and 2 walls.  Two area lights illuminate the dragon from the left and right. 
+
+#### Rendering
+The script `MakeDragon.m` produced the images above.  It is located at here:
+```
+(path-to-RenderToolbox3)/ExampleScenes/Dragon/MakeDragon.m
+```
