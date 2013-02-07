@@ -48,6 +48,6 @@ DragonGraded is a variant of the Dragon scene.  It renders a graded series of 6 
 
 The script `MakeDragonGraded.m` produces the variant images below.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-1%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-1%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered a graded series._
