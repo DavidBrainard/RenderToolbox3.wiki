@@ -16,3 +16,16 @@ The script `MakeDragon.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Dragon/MakeDragon.m
 ```
+
+#### Color Checker Variant
+DragonColorChecker is a variant of the Dragon scene.  It renders the scene 24 times, once with each of the  [Color Checker](http://en.wikipedia.org/wiki/ColorChecker) colors as the dragon's diffuse reflectance.
+
+The script `MakeDragonColorChecker.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
