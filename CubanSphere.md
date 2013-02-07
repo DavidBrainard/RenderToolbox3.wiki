@@ -1,0 +1,33 @@
+The CubanSphere scene moves the camera in orbit around a cube and a sphere.  The name "Cuban Sphere" is a silly pun on the words "cube and sphere".
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphere%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphere%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
+
+#### Description
+The scene contains a cube and a sphere illuminated by several lights of different colors.  Both shapes use a shiny plastic material.  Note that PBRT and Mitsuba use different microfacet models, so their "plastics" don't exactly match.  The mismatch is most evident in specular highlights.
+
+Over many conditions, the camera orbits the two shapes in a broad circle.  The effective illumination changes between conditions because, as the camera moves, lights of different colors come into play.
+
+#### Rendering
+The script `MakeCubanSphere.m` produced the images above.  It is located at here:
+```
+(path-to-RenderToolbox3)/ExampleScenes/CubanSphere/MakeCubanSphere.m
+```
+
+#### Textured Variant
+CubanSphereTextured is a variant of the CubanSphere scene that puts an image texture on the sphere.  Instead of plastic, the sphere uses a matter material with diffuse reflectance taken from an image of the earth.
+
+The script `MakeCubanSphereTextured.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphereTextured%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphereTextured%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
