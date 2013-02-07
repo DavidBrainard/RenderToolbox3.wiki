@@ -1,4 +1,4 @@
-The Dragon scene contains a complex mesh model of a dragon, which was produced at [Stanford University](http://graphics.stanford.edu/data/3Dscanrep/) and made available at [MrBlueSummers.com](http://www.mrbluesummers.com/3572/downloads/stanford-dragon-model).
+The Dragon scene contains a detailed mesh model of a dragon, which was produced at [Stanford University](http://graphics.stanford.edu/data/3Dscanrep/) and made available at [MrBlueSummers.com](http://www.mrbluesummers.com/3572/downloads/stanford-dragon-model).
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon%20%28PBRT%29.png]]
 
