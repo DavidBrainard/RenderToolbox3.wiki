@@ -31,7 +31,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Materials Variant
-DragonMaterials is a variant of the Dragon scene.  It renders the scene 4 times, once with a different material for the dragon.  Note that PBRT and Mitsuba materials with the same name are not all equivalent.  For example, "plastic" materials can have different specular highlights, and "glass" materials behave differently during renderer "integration".
+DragonMaterials is a variant of the Dragon scene.  It renders the scene 4 times, once with a different material for the dragon.  The materials are beige matte, blue plastic, silver metal, and clear glass.  Note that PBRT and Mitsuba materials are not all equivalent.  For example, "plastic" materials can have different specular highlights, and "glass" materials behave differently during renderer "integration".
 
 The script `MakeDragonMaterials.m` produces the variant images below.
 
