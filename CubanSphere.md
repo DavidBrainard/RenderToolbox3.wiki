@@ -20,7 +20,7 @@ The script `MakeCubanSphere.m` produced the images above.  It is located at here
 ```
 
 #### Textured Variant
-CubanSphereTextured is a variant of the CubanSphere scene that puts an image texture on the sphere.  Instead of plastic, the sphere uses a matter material with diffuse reflectance taken from an image of the earth.
+CubanSphereTextured is a variant of the CubanSphere scene that puts an image texture on the sphere.  Instead of plastic, the sphere uses a matte material with diffuse reflectance taken from an image of the earth.
 
 The script `MakeCubanSphereTextured.m` produces the variant images below.
 
