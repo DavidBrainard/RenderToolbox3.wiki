@@ -14,7 +14,7 @@ The scene contains pairs of shapes that mark the 3D coordinate axes: red shapes 
 The camera looks approximately down the positive z-axis.  But it is translated and rotated slightly from the orthogonal.  This is useful for checking that different renderers apply scene file transformations correctly and in the same order.  Otherwise, renderers would produce dissimilar renderings.
 
 #### Rendering
-The script `MakeCoordinatesTest.m` produced the images above.  It is located at'
+The script `MakeCoordinatesTest.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/CoordinatesTest/MakeCoordinatesTest.m
 ```
