@@ -24,10 +24,10 @@ CubanSphereTextured is a variant of the CubanSphere scene that puts an image tex
 
 The script `MakeCubanSphereTextured.m` produces the variant images below.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphereTextured%20%28PBRT%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphere-Textured%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the scene._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphereTextured%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CubanSphere/CubanSphere-Textured%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
