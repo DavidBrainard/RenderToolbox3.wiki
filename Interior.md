@@ -24,6 +24,6 @@ InteriorDragon is a variant of the Interior scene.  It includes the dragon model
 
 The script `MakeInteriorDragon.m` produces the variant images below.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior Dragon-path (Mitsuba).png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/Interior%20Dragon-path%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene with the path tracing integrator._
