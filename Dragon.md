@@ -44,10 +44,16 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Graded Variant
-DragonGraded is a variant of the Dragon scene.  It renders a graded series of 6 dragons, each with a slightly different reflectance spectrum.  In this case, the grading goes between light blue and dark blue Color Checker spectra.
+DragonGraded is a variant of the Dragon scene.  It renders a graded series of dragons, each with a slightly different reflectance spectrum.  In this case, the grading takes 6 steps between light blue and dark blue Color Checker spectra.
 
 The script `MakeDragonGraded.m` produces the variant images below.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-1%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-
+1%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-2%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-3%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-4%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-5%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-6%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered a graded series._
