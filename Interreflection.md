@@ -24,11 +24,11 @@ The script `MakeInterreflectionFigure.m` produces a summary of results from the 
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interreflection/InterreflectionFigure.png]]
 
-Renderings and data from each condition are shown in separate rows.  The bottom row shows details from each rendering, as the location of the orange and blue squares.  These emphasize visually the "blueness" of the white panel in the "reference" condition.
+Renderings and data from each condition are shown in separate rows.  The bottom row shows details from each rendering, at the location of the orange and blue squares.  These emphasize visually the "blueness" of the white panel in the "reference" condition.
 
-The column on the left shows renderings from from PBRT.  The middle column shows renderings from Mitsuba.  The column on the right shows spectral power at 2 wavelengths, across the width of each rendering, at the location of the dashed orange and blue lines.
+The column on the left shows renderings from from PBRT.  The middle column shows renderings from Mitsuba.  The column on the right shows spectral power at long and short wavelengths, across the width of each rendering, at the location of the dashed orange and blue lines.
 
-For the "reference" condition, long wavelengths are unreflected by the blue panel on the left, but reflected towards the camera by the white panel on the right.  Short wavelengths are reflected by both panels, between panels and towards the camera, so that spectral power at short wavelengths is vertically symmetric and generally greater than the power at long wavelengths.
+For the "reference" condition, long wavelengths are unreflected by the blue panel on the left, but reflected towards the camera by the white panel on the right.  Short wavelengths are reflected by both panels, from one to the other and towards the camera, so that spectral power at short wavelengths is vertically symmetric and generally greater than the power at long wavelengths.
 
 For the "short path" condition, long wavelengths remain unreflected by the blue panel and reflected towards the camera by the white panel.  Spectral power at short wavelengths remains vertically symmetric, but since the renderers do not permit reflection between the panels, the power at short wavelengths has the same magnitude as the power at long wavelengths.
 
