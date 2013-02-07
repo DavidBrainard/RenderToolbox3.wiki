@@ -29,3 +29,16 @@ _Above, PBRT rendered the scene._
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
+
+#### Materials Variant
+DragonMaterials is a variant of the Dragon scene.  It renders the scene 4 times, once with a different material for the dragon.  Note that PBRT and Mitsuba materials with the same name are not all equivalent.  For example, "plastic" materials may have very different hightlights, and "glass" is treated differently during "integration".
+
+The script `MakeDragonMaterials.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
