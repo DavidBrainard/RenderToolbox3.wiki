@@ -1,4 +1,4 @@
-The CoordinatesTest scene makes a test pattern for visual inspection of 3D transformations and coordinate handedness.
+The CoordinatesTest scene makes a test pattern for visual inspection of 3D coordinate handedness and transformations.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/CoordinatesTest/CoordinatesTest%20%28PBRT%29.png]]
 
