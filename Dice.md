@@ -13,7 +13,7 @@ The scene contains 3 dice in mid-roll, tumbling over a flat plane.  Two lights i
 
 The dice use a matte material with diffuse reflectance taken from a custom image, based on a UV "Layout" template that Blender created.  The template contains grid lines that correspond to UV coordinates.  The template was modified for this scene with colored-in grid squares and red "pips".
 
-Here is the modified texture image:
+Here is the colored-in texture image:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/DiceUVColored.png]]
 
 #### Rendering
