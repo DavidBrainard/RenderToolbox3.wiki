@@ -33,4 +33,4 @@ The script `MakeRadianceTestFigure.m` produces a summary of results from the  Ra
 
 Renderings and data from each condition are shown in separate rows.  The column on the left shows renderings from PBRT.  The middle column shows renderings from Mitsuba.  The renderers produce similar renderings.
 
-The column on the right shows spectral power at one wavelength, across the width of each rendering, at the location of the dashed orange or blue line.  The spectral power has a central plateau in all conditions.  The width and height of the plateau are consistent with the physical expectations for each condition: remaining constant or shrinking by a factor of 2 or 4 compared to the "reference condition", as described above.
+The column on the right shows spectral power at one wavelength, across the width of each rendering, at the location of the dashed orange or blue line.  The spectral power has a central plateau in all conditions.  The width and height of the plateau are consistent with the physical expectations for each condition: remaining constant or shrinking by a factor of 2 or 4 compared to the "reference" condition, as described above.
