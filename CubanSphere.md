@@ -13,6 +13,8 @@ The scene contains a cube and a sphere illuminated by several lights of differen
 
 Over many conditions, the camera orbits the two shapes in a broad circle.  The effective illumination changes between conditions because, as the camera moves, lights of different colors come into play.
 
+The lighting also changes in a contrived way: for the first half of the camera's orbit (images on the left side of the montage) a bright light shines from above.  For the second half (images on the right side of the montage) this light is dimmed.
+
 #### Rendering
 The script `MakeCubanSphere.m` produced the images above.  It is located at here:
 ```
