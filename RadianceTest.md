@@ -1,4 +1,4 @@
-The RadianceTest scene 
+The RadianceTest scene tests renderer outputs for consistency with physical radiance units.  It varies things like light intensity, distance between light and target, and distance between target and camera, and checks for expected changes in output magnitude.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RadianceTest/RadianceTest%20%28PBRT%29.png]]
 
@@ -9,9 +9,14 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains 
+The scene contains a point light with unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "below" and at an angle, so that the camera is not collinear with the light and the reflector.
 
-The scene has  conditions 
+The scene has 5 conditions that affect how much light should reach the reflector and the camera.
+ * The "reference" condition establishes a baseline for comparison.  The point light and camera are at "usual" distances from the reflector, and a "usual" amount of light reaches the camera.
+ * The "2xFarLight" condition doubles the distance from the point light to the reflector.  As a consequence, 1/4 of the usual light reaches the reflector, and the reflector appears 1/4 as bright to the camera.
+ * The "2xFarCamera" condition restores the point light to its usual distance, but moves the camera to twice its normal distance from the reflector.  The result is that the reflector appears with its usual brightness, but at 1/4 its usual size.
+ * The "unitAreaLight" condition restores all objects to their usual locations, but replaces the point light with a diffuse area light.  The area light is a flat circle with unit area, aligned with and directly facing the square reflector.  The area light uses unit radiance at all wavelengths, so that the total light emitted towards the reflector is approximately the same as in the "reference" condition.  The reflector appears at its usual brightness and size.
+ * The "halfAreaLight" condition reduces the surface area of the area light by half.  The reflector appears at half its usual brightness.
 
 #### Rendering
 The script `MakeRadianceTest.m` produced the images above.  It is located at here:
