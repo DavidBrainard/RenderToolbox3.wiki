@@ -18,6 +18,8 @@ The scene has 5 conditions that affect how much light should reach the reflector
  * The "unitAreaLight" condition restores all objects to their usual locations, but replaces the point light with a diffuse area light.  The area light is a flat circle with unit area, aligned with and directly facing the square reflector.  The area light uses unit radiance at all wavelengths, so that the total light emitted towards the reflector is approximately the same as in the "reference" condition.  The reflector appears at its usual brightness and size.
  * The "halfAreaLight" condition reduces the surface area of the area light by half.  The reflector appears at half its usual brightness.
 
+For PBRT and Mitsuba, the results of all conditions are consistent with physical expectations.
+
 #### Rendering
 The script `MakeRadianceTest.m` produced the images above.  It is located at here:
 ```
@@ -29,4 +31,6 @@ The script `MakeRadianceTestFigure.m` produces a summary of results from the  Ra
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RadianceTest/RadianceTestFigure.png]]
 
-Renderings and data from each condition are shown in separate rows.
+Renderings and data from each condition are shown in separate rows.  The column on the left shows renderings from PBRT.  The middle column shows renderings from Mitsuba.  The renderers produce similar renderings.
+
+The column on the right shows spectral power at one wavelength, across the width of each rendering, at the location of the dashed orange or blue line.  The spectral power has a central plateau in all conditions.  The width and height of the plateau are consistent with the physical expectations for each condition, remaining constant, or reducing by a factor of 2 or 4 compared to the "reference condition", as described above.
