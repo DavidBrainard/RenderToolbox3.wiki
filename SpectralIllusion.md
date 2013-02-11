@@ -1,9 +1,5 @@
 The SpectralIllusion scene 
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusion%20%28PBRT%29.png]]
-
-_Above, PBRT rendered the scene._
-
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusion%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
