@@ -31,7 +31,7 @@ Renderings and data from each condition are shown in separate rows.  The bottom 
 
 The column on the left shows renderings from from PBRT.  The middle column shows renderings from Mitsuba.  
 
-The column on the right shows spectral power at long and short wavelengths, across the width of each rendering, at the location of the dashed orange or blue line:
+The column on the right shows spectral power at long wavelengths (red markers) and short wavelengths (blue markers), across the width of each rendering, at the location of the dashed orange or blue line:
  * For the "reference" condition, long wavelengths are unreflected by the blue panel on the left, but reflected towards the camera by the white panel on the right.  Short wavelengths are reflected by both panels, from one to the other and towards the camera, so that spectral power at short wavelengths is vertically symmetric and generally greater than the power at long wavelengths.
  * For the "short path" condition, long wavelengths remain unreflected by the blue panel and reflected towards the camera by the white panel.  Spectral power at short wavelengths remains vertically symmetric, but since the renderers do not permit reflection between the panels, the power at short wavelengths has the same magnitude as the power at long wavelengths.
  * For the "convex" condition, long wavelengths are still unreflected by the blue panel and reflected towards the camera by the white panel.  Spectral power at short wavelengths is still vertically symmetric, but the arrangement of the panels is not conducive to reflection between the panels, so the power at short wavelengths has the same magnitude as the power at long wavelengths.
