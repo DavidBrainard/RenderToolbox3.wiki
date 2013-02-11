@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a point light with unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "below" and at an angle, so that the camera is not collinear with the light and the reflector.
+The scene contains a point light with unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle, so that the camera is not collinear with the light and the reflector.
 
 The scene has 5 conditions that affect how much light should reach the reflector and the camera.
  * The "reference" condition establishes a baseline for comparison.  The point light and camera are at "usual" distances from the reflector, and a "usual" amount of light reaches the camera.
