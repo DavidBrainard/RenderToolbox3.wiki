@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains 3 dice in mid-roll, tumbling over a flat plane.  Two lights illuminate the dice, one from above and one from near the camera.  The camera sits near the plane.
+The scene contains 4 dice in mid-roll, tumbling over a flat plane.  Two lights illuminate the dice, one from above and one from near the camera.  The camera sits near the plane.
 
 The dice use a matte material with diffuse reflectance taken from a custom image, based on a UV "Layout" template that Blender created.  The template contains grid lines that correspond to UV coordinates.  The template was modified for this scene with colored-in grid squares and red "pips".
 
