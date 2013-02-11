@@ -5,6 +5,7 @@ Here are some introductory pages:
 * [[Getting Started]]
 
 Here are some pages about example scenes:
+* [[Example Scene Descriptions]] (overview of all example scenes)
 * [[MaterialSphere Example Scene]] (includes annotated RenderToolbox3 code)
 * [[ColorChecker Dragon Example Scene]] (includes annotated RenderToolbox3 code)
 * [[Interior Example Scene]] (includes Blender tips)
