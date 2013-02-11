@@ -9,13 +9,13 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a point light with unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle, so that the camera is not collinear with the light and the reflector.
+The scene contains a point light which emits unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle, so that the camera is not collinear with the light and the reflector.
 
 The scene has 5 conditions that affect how much light should reach the reflector and the camera.
  * The "reference" condition establishes a baseline for comparison.  The point light and camera are at "usual" distances from the reflector, and the target appears to the camera at its "usual" brightness and size.
  * The "2xFarLight" condition doubles the distance from the point light to the reflector.  As a consequence, 1/4 of the usual light reaches the reflector, and the reflector appears 1/4 as bright to the camera.
  * The "2xFarCamera" condition restores the point light to its usual distance, but moves the camera to twice its normal distance from the reflector.  The result is that the reflector appears with its usual brightness, but at 1/4 its usual size.
- * The "unitAreaLight" condition restores all objects to their usual locations, but replaces the point light with a diffuse area light.  The area light is a flat circle with unit area, aligned with and directly facing the square reflector.  The area light uses unit radiance at all wavelengths, so that the total light emitted towards the reflector is approximately the same as in the "reference" condition.  The reflector appears at its usual brightness and size.
+ * The "unitAreaLight" condition restores all objects to their usual locations, but replaces the point light with a diffuse area light.  The area light is a flat circle with unit area, aligned with and directly facing the square reflector.  The area light emits unit radiance at all wavelengths, so that the total light emitted towards the reflector is approximately the same as in the "reference" condition.  The reflector appears at its usual brightness and size.
  * The "halfAreaLight" condition reduces the surface area of the area light by half.  The reflector appears at half its usual brightness.
 
 For PBRT and Mitsuba, the results of all conditions are consistent with physical expectations.
