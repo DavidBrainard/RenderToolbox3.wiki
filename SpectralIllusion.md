@@ -5,9 +5,13 @@ The SpectralIllusion scene produces a color illusion similar to an illusion seen
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains 
+The scene contains a cube, modeled with rounded edges and 3 raised circular "pips": 1 pip on the top face and 2 pips on the front right face.  Each face of the cube has 25 facets made of matte material, with reflectances chosen so that no neighboring facets share a color.  The cube sits on a matte floor with beige reflectance.  
 
-The scene has  conditions 
+Two lights illuminate the scene.  A yellow "sun" point light is located above, behind, and to the left of the cube and emits with a CIE "daylight" spectrum correlated to 4000K.  A blue "sky" area light occupies a large circular plane above the entire scene and emits with a CIE "daylight" spectrum correlated to 10,000K.  The emission spectra are scaled so that neither light dominates the scene.
+
+The camera views the cube at an oblique angle, so as to view 3 faces of the cube, including one face that is shaded from the "sun" light.
+
+Note pixels match, other parts of pips might not quit
 
 #### Rendering
 The script `MakeSpectralIllusion.m` produced the images above.  It is located at here:
