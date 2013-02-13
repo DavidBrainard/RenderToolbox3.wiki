@@ -2,7 +2,7 @@ The SimpleSphere scene compares outputs from three different renderers: PBRT, Mi
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
-_Above, the Matlab Sphere Renderer rendered the scene._
+_Above, the Sphere Renderer Toolbox rendered the scene._
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
