@@ -1,4 +1,4 @@
-The SimpleSquare scene 
+The SimpleSquare scene tests a simple rendering principle: that the apparent color of an object should result from the product of the object's reflectance spectrum and spectrum of illumination impinging on the object.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSquare/SimpleSquare%20%28PBRT%29.png]]
 
@@ -9,9 +9,11 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains 
+The scene contains a square planar matte reflector, directly facing the camera.  A point light CIE D65 emission spectrum sits behind the camera.  Although the light, camera, and reflector are collinear, the light is able to illuminate the reflector, and the camera casts no shadow. 
 
-The scene has  conditions 
+The scene has 24 conditions that vary the reflectance of the the reflector.  Each condition uses a different reflectance spectrum from the Macbeth Color Checker chart.
+
+By visual inspection, the PBRT and Mistuba renderings are similar.
 
 #### Rendering
 The script `MakeSimpleSquare.m` produced the images above.  It is located at here:
