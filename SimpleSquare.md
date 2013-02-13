@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a square planar matte reflector, directly facing the camera.  A point light CIE D65 emission spectrum sits behind the camera.  Although the light, camera, and reflector are collinear, the light is able to illuminate the reflector, and the camera casts no shadow. 
+The scene contains a square planar matte reflector, directly facing the camera.  A point light using the CIE D65 emission spectrum sits behind the camera.  Although the light, camera, and reflector are collinear, the light is able to illuminate the reflector, and the camera casts no shadow. 
 
 The scene has 24 conditions that vary the reflectance of the the reflector.  Each condition uses a different reflectance spectrum from the Macbeth Color Checker chart.
 
