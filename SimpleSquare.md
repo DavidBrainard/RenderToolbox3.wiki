@@ -26,4 +26,5 @@ The script `MakeSimpleSquareFigure.m` produces a summary of results from the  Si
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSquare/SimpleSquareFigure.png]]
 
-Renderings and data from each condition are shown in separate rows.
+The montage at the top of the figure is an sRGB representation of PBRT, Mitsuba, and "reference" output spectra, all interleaved for side-by-side comparison.  The PBRT and Mitsuba portions were obtained directly from the renderers and converted to sRGB.  The "reference" patches in the center of each colored square were obtained by multiplying the D65 illuminant spectrum with the reflectance of each square, and filling the patch with an sRGB representation of the product.
+
