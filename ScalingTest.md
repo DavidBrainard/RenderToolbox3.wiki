@@ -11,7 +11,7 @@ _Above, Mitsuba rendered the scene._
 #### Description
 The scene contains a sphere with matte green reflectance, illuminated by a point light with uniform intensity across the spectrum.  The camera views the sphere from "below" the point light, so that the light, camera and sphere are not collinear.
 
-The scene has 6 conditions that might affect the absolute values of pixel spectrum components that the renderers write into output image files:
+The scene has 6 conditions that might affect the absolute values of the pixel spectrum components that the renderers write into their output image files:
  * The "reference" condition establishes a baseline for comparison. The camera uses its "usual" lens radius and exposure duration, output images are of "usual" dimensions, and images are reconstructed with Gaussian filters of "usual" width.
  * The "2xExposure" condition doubles the camera "exposure" time that the renderers should model during rendering.  This might be expected to increase the absolute magnitudes of output image pixels, but in fact it had no effect on pixel magnitudes.  **Note:** it was unclear how to correctly set the exposure time in PBRT, and some plausible combinations of parameters caused PBRT errors.
  * The "2xLens" condition restores camera exposure time to its usual value, and doubles the radius of the camera lens that renderers should model.  This might be expected to increase the camera's light gathering power and increase the absolute magnitudes of output image pixels, but in fact it had no effect on pixel magnitudes.
