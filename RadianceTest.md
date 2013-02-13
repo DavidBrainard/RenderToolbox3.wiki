@@ -11,7 +11,7 @@ _Above, Mitsuba rendered the scene._
 #### Description
 The scene contains a point light which emits unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle, so that the camera is not collinear with the light and the reflector.
 
-The scene has 5 conditions that affect how much light should reach the reflector and the camera.
+The scene has 5 conditions that affect how much light should reach the reflector and the camera:
  * The "reference" condition establishes a baseline for comparison.  The point light and camera are at "usual" distances from the reflector, and the target appears to the camera at its "usual" brightness and size.
  * The "2xFarLight" condition doubles the distance from the point light to the reflector.  As a consequence, 1/4 of the usual light reaches the reflector, and the reflector appears 1/4 as bright to the camera.
  * The "2xFarCamera" condition restores the point light to its usual distance, but moves the camera to twice its normal distance from the reflector.  The result is that the reflector appears with its usual brightness, but at 1/4 its usual size.
