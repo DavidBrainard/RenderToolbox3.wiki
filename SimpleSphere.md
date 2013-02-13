@@ -1,5 +1,4 @@
-The SimpleSphere scene 
-https://github.com/DavidBrainard/SphereRendererToolbox/wiki
+The SimpleSphere scene compares outputs from three different renderers: PBRT, Mitsuba, and the [Sphere Renderer Toolbox](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).  The Sphere Renderer Toolbox tests rendering principles with a simple implementation, so it is able to validate the outputs from relatively complex renderers.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
