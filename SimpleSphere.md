@@ -15,7 +15,7 @@ _Above, Mitsuba rendered the scene._
 #### Description
 The scene contains a sphere made of the Ward material, with orange diffuse reflectance and uniform white specular reflectance.  A point light with uniform white intensity illuminates the sphere.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
 
-Each renderer rendered the scene once.  By visual inspection the renderings are all similar.
+Each renderer rendered the scene once.  By visual inspection, the renderings are all similar.
 
 #### Rendering
 The scripts MakeMatlabSimpleSphere.m and `MakeSimpleSphere.m` produced the images above.  They are located at here:
