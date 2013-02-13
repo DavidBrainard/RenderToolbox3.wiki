@@ -24,8 +24,14 @@ The scripts MakeMatlabSimpleSphere.m and `MakeSimpleSphere.m` produced the image
 ```
 
 #### Figure
-The script `MakeSimpleSphereFigure.m` produces a summary of results from the  SimpleSphere conditions.
+The script `MakeSimpleSphereFigure.m` produces a summary of results from the SimpleSphere renderings.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphereFigure.png]]
 
-Renderings and data from each condition are shown in separate rows.
+6 images at the top of the figure show 3 sRGB representations of renderer outputs, and 3 sRGB representations of renderer output *differences*.  The differences were computed before sRGB conversion.  The 6 images are arranged so that each difference image neighbors both of its source images.
+
+The difference images show the greatest difference at the location of the sphere's specular highlight.  Difference images that involve the Sphere Renderer Toolbox "reference" also show a "halo" around the edge of the sphere.  This may be the result of image reconstruction filtering performed by PBRT and Mitsuba.  The Sphere Renderer Toolbox does not perform the same kind of filtering.
+
+The plot at the bottom of the figure shows spectral power at one wavelength, across the height of each rendering, at the location of the dashed orange blue, or gray line. The spectral power follows the curvature of the sphere and illumination provided by the point light, with a sharp peak at the location of the sphere's specular highlight.
+
+The spectral power for PBRT, Mitsuba, and the Sphere Renderer Toolbox "reference" generally agree.  The most obvious difference occurs at the left of the plot: the reference power rises sharply from zero to approximately half of its maximum value, but PBRT and Mitsuba each show an intermediate value at approximately one quarter of maximum.  This corresponds with the "halo" seen in difference images above, and may be the result of image reconstruction filtering.
