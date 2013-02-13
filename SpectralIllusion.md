@@ -14,7 +14,13 @@ The camera views the cube at an oblique angle, so as to view 3 faces of the cube
 Note pixels match, other parts of pips might not quit
 
 #### Rendering
-The script `MakeSpectralIllusion.m` produced the images above.  It is located at here:
+The script `MakeSpectralIllusion.m` produced the image above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/SpectralIllusion/MakeSpectralIllusion.m
 ```
+#### Figure
+`MakeSpectralIllusion.m` also produces a figure that examines the rendering in detail.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusionFigure.png]]
+
+The
