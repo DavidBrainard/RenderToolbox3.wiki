@@ -17,7 +17,7 @@ The target and destination pips receive different illumination, since the destin
 
 A third "reference" pip has the same reflectance as the target pip and sits on the upper left part of the front face.  The target and reflectance pips appear similar in color, even though the reference pip is shaded from the "sun" and thus reflects quite a different spectrum (and has different RGB values).
 
-**Note**: this illusion was produced with respect to target and destination _pixels_, as opposed to whole pips.  The quality of the illusion varies with the illumination over the pip surfaces.
+**Note**: this illusion was produced with respect to a chosen target _pixel_ and destination _pixel_, as opposed to whole pips.  The quality of the RGB match between target and destination varies over the pip surfaces because there are illumination gradients.
 
 #### Rendering
 The script `MakeSpectralIllusion.m` produced the image above.  It is located at here:
