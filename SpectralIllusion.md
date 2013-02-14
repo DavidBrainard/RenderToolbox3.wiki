@@ -11,10 +11,13 @@ Two lights illuminate the scene.  A yellow "sun" point light is located above, b
 
 The camera views the cube at an oblique angle, so as to view 3 faces of the cube, including one face that is shaded from the "sun" light.
 
-TODO:
- - what is the illusion?  "target" and "destination"
- - how did we make it?
- - note that pixels match, but other parts of the pips might differ slightly
+The visual illusion involves the perceived colors of the "target" pip on the top face of the cube, and the "destination" pip on the lower right part of the front right face.  Although although the destination pip appears to be much brighter than the target pip, the two pips have the same actual color.
+
+The target and destination pips receive different illumination, since the destination pip sits on a shaded face of the cube that receives little light from the "sun".  The reflectance of the destination pip was calculated to compensate for differences in illumination, so that the final colors of the two pips would nevertheless match.  The calculation used a principle tested in the [[SimpleSquare]] scene, that final color follows from the product of reflectance and illuminant spectra.
+
+A third "reference" pip has the same reflectance as the target pip and sits on the upper left part of the front face.  The target and reflectance pips appear similar in color, even though the reference pip is shaded from the "sun" and thus has a darker actual color.
+
+**Note**: this illusion was produced with respect to target and destination _pixels_, as opposed to whole pips.  The quality of the illusion varies with the illumination over the pip surfaces.
 
 #### Rendering
 The script `MakeSpectralIllusion.m` produced the image above.  It is located at here:
