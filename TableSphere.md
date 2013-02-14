@@ -41,7 +41,7 @@ Renderings and data from each condition are shown in separate columns.
 
 The top row shows renderings from PBRT.  The middle row shows renderings from Mitsuba.
 
-The bottom row shows plots of illuminant and output pixel spectral power distributions.  The illuminant distributions were known and specified before rendering.  The output pixel distributions were read from renderer outputs, at the location of the orange square or blue cross.  All distributions are normalized by maximum value, so illuminant and pixel distributions appear comparable.
+The bottom row shows plots of spectral power distributions for the illuminant and for an output pixel of interest.  The illuminant distributions were known and specified before rendering.  The output pixel distributions were read from renderer outputs, at the location of the orange square or blue cross.  All distributions are normalized by maximum value, so illuminant and pixel distributions appear comparable.
 
 For all 3 conditions, the illuminant spectrum exerts a strong influence of the output pixel spectrum, so that the pixel appears more red in the "reddish" condition, and more blue in the "blueish" condition.
 
