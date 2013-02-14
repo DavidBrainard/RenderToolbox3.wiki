@@ -1,4 +1,4 @@
-The TableSphere scene 
+The TableSphere scene compares renderings from each renderer for a scene of modest complexity and realism.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/TableSphere/TableSphere%20%28PBRT%29.png]]
 
@@ -9,9 +9,22 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains 
+The scene contains a Ward material sphere with beige diffuse reflectance and uniform gray specular reflectance.  The sphere sits on a rectangular table of matte material and gray reflectance.  The table stands on a floor of matter material with green reflectance.  Floor is part of a room with 3 walls and a ceiling of matter material and gray reflectance.
 
-The scene has  conditions 
+A single point light illuminates the scene, from above and in front of the sphere, so that the sphere casts a shadow on the table.
+
+The camera views the sphere and table together, including the sphere's shadow.
+
+The scene was rendered with path tracing integrators so that light could reflect realistically among the scene objects.  In particular, light was able to reflect between the table and the sphere in the region of the sphere's shadow.
+
+The scene has 3 conditions that vary the spectrum emitted by the point light:
+ * In the "reddish" condition, the point light emits high intensity at long wavelengths and ramps down to low intensity at short wavelengths.  The ratio of high to low intensity is approximately 10:1.
+ * In the "daylight" condition, the point light emits with the CIE D65 "daylight" spectrum.
+ * In the "blueish" condition, the point light emits low intensity at long wavelengths and ramps up to high intensity at short wavelengths.  The ratio of low to high intensity is approximately 1:10.
+
+In all conditions, the sphere has a prominent specular highlight.  The sphere casts a shadow on the table, and a curved reflection of the table is visible in the sphere. 
+
+By visual inspection the renderings from PBRT and Mitsuba are similar.
 
 #### Rendering
 The script `MakeTableSphere.m` produced the images above.  It is located at here:
