@@ -29,12 +29,12 @@ The script `MakeSpectralIllusion.m` produced the image above.  It is located at 
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusionFigure.png]]
 
-The top of the figure shows 2 renderings of the scene.  The top left rendering is an sRGB representation of an initial rendering, from which a "clever" spectrum was calculated to make the illusion.  The top right rendering is an sRGB representation of the final, "clever" illusion.  It is the same as the larger image at the top of this page.
+The top of the figure shows sRGB representations of 2 scene renderings.  The image on the left is from an initial rendering, used to estimate the illumination impinging on the destination pip.  The image on the right is from the final "clever" rendering that contains the visual illusion.  The image on the right is the same as the large image at the top of this page.
 
 The bottom of the figure shows the spectral distributions for the target and destination pixels.  The location of the "target" pixel is marked with a blue square in the top left sRGB image.  The location of the "destination" pixel is marked with a green circle.
 
 The topmost plot shows the reflectance spectra specified for the target and destination pixels in the initial rendering, and for the "clever destination" pixel in the final rendering.  The reflectances are all different.
 
-The middle plot shows the spectra of apparent illumination impinging on the cube, at the locations visible to each pixel.  Apparent illumination was calculated for each pixel by dividing the pixel's rendered output spectrum by the reflectance spectrum of the corresponding cube facet.  The apparent illumination at the destination pixel in the initial rendering is approximately the same as the apparent illumination at the "clever destination" pixel in the final rendering.
+The middle plot shows the spectra of apparent illumination impinging on the cube, at the locations visible to each image pixel.  Apparent illumination was calculated for each pixel by dividing the pixel's rendered output spectrum by the specified reflectance spectrum of the corresponding cube facet.  The apparent illumination at the destination pixel in the initial rendering is approximately the same as the apparent illumination at the "clever destination" pixel in the final rendering.
 
 The bottom plot shows the rendered output spectrum for each pixel, obtained directly from Mitsuba.  The output spectrum of the "clever destination" pixel in the final rendering is the same as the output spectrum of the target pixel in the initial rendering, even though the corresponding cube locations have different reflectances and impinging illuminations.
