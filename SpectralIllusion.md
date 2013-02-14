@@ -29,7 +29,7 @@ The script `MakeSpectralIllusion.m` produced the image above.  It is located at 
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusionFigure.png]]
 
-The top of the figure shows renderings of the scene.  The top left rendering is an sRGB representation of an initial rendering, from which a "clever" spectrum was calculated to make the illusion.  The top right rendering is an sRGB representation of the final, "clever" illusion.  It is the same as the larger image at the top of this page.
+The top of the figure shows 2 renderings of the scene.  The top left rendering is an sRGB representation of an initial rendering, from which a "clever" spectrum was calculated to make the illusion.  The top right rendering is an sRGB representation of the final, "clever" illusion.  It is the same as the larger image at the top of this page.
 
 The bottom of the figure shows the spectral distributions for the target and destination pixels.  The location of the "target" pixel is marked with a blue square in the top left sRGB image.  The location of the "destination" pixel is marked with a green circle.
 
