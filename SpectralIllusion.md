@@ -1,4 +1,4 @@
-The SpectralIllusion scene produces a color illusion similar to an illusion seen [here](http://www.curiouser.co.uk/illusions/lotto/colour.htm), by Lotto and Purves.  The illusion relies on a rendering principle tested in the [[SimpleSquare]] scene, that apparent object color follows from the product of reflectance and illuminant spectra.
+The SpectralIllusion scene produces a color illusion similar to an illusion seen [here](http://www.curiouser.co.uk/illusions/lotto/colour.htm), by Lotto and Purves.  The creation of the illusion relies on a rendering principle tested in the [[SimpleSquare]] scene, that reflected spectrum is obtained as the product of reflectance and illuminant spectra.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SpectralIllusion/SpectralIllusionClever%20%28Mitsuba%29.png]]
 
