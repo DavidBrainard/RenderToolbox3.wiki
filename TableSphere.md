@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a Ward material sphere with beige diffuse reflectance and uniform gray specular reflectance.  The sphere sits on a rectangular table of matte material and gray reflectance.  The table stands on a floor of matter material with green reflectance.  Floor is part of a room with 3 walls and a ceiling of matter material and gray reflectance.
+The scene contains a Ward material sphere with beige diffuse reflectance and uniform gray specular reflectance.  The sphere sits on a rectangular table of matte material and gray reflectance.  The table stands on a floor of matte material and green reflectance.  The floor is part of a room with 3 walls and a ceiling of matte material and gray reflectance.
 
 A single point light illuminates the scene, from above and in front of the sphere, so that the sphere casts a shadow on the table.
 
