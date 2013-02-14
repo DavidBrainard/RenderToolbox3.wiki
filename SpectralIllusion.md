@@ -11,7 +11,7 @@ Two lights illuminate the scene.  A yellow "sun" point light is located above, b
 
 The camera views the cube at an oblique angle, so as to view 3 faces of the cube, including one face that is shaded from the "sun" light.
 
-The visual illusion involves the perceived colors of the "target" pip on the top face of the cube, and the "destination" pip on the lower right part of the front right face.  Although although the destination pip appears to be much brighter than the target pip, the two pips have the same actual color.
+The visual illusion involves the perceived colors of the "target" pip on the top face of the cube, and the "destination" pip on the lower right part of the front right face.  Although although the destination pip appears to be much brighter than the target pip, the two pips have very close the same RGB values.
 
 The target and destination pips receive different illumination, since the destination pip sits on a shaded face of the cube that receives little light from the "sun".  The reflectance of the destination pip was calculated to compensate for illumination differences, so that the final colors of the two pips would nevertheless match.  The calculation used a principle tested in the [[SimpleSquare]] scene, that final color follows from the product of reflectance and illuminant spectra.
 
