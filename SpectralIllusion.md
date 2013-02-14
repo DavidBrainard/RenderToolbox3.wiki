@@ -13,9 +13,9 @@ The camera views the cube at an oblique angle, so as to view 3 faces of the cube
 
 The visual illusion involves the perceived colors of the "target" pip on the top face of the cube, and the "destination" pip on the lower right part of the front right face.  Although although the destination pip appears to be much brighter than the target pip, the two pips have very close the same RGB values.
 
-The target and destination pips receive different illumination, since the destination pip sits on a shaded face of the cube that receives little light from the "sun".  The reflectance of the destination pip was calculated to compensate for illumination differences, so that the final RGB values (and indeed, reflected spectra) of the two pips would nevertheless match.  The calculation used a principle tested in the [[SimpleSquare]] scene, that final color follows from the product of reflectance and illuminant spectra.
+The target and destination pips receive different illumination, since the destination pip sits on a shaded face of the cube that receives little light from the "sun".  The reflectance of the destination pip was calculated to compensate for illumination differences, so that the final RGB values (and indeed, reflected spectra) of the two pips would nevertheless match.  The calculation used a principle tested in the [[SimpleSquare]] scene, that final reflected spectrum follows from the product of reflectance and illuminant spectra.
 
-A third "reference" pip has the same reflectance as the target pip and sits on the upper left part of the front face.  The target and reflectance pips appear similar in color, even though the reference pip is shaded from the "sun" and thus has a darker actual color.
+A third "reference" pip has the same reflectance as the target pip and sits on the upper left part of the front face.  The target and reflectance pips appear similar in color, even though the reference pip is shaded from the "sun" and thus reflects quite a different spectrum (and has different RGB values).
 
 **Note**: this illusion was produced with respect to target and destination _pixels_, as opposed to whole pips.  The quality of the illusion varies with the illumination over the pip surfaces.
 
