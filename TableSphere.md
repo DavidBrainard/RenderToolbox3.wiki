@@ -43,6 +43,6 @@ The top row shows renderings from PBRT.  The middle row shows renderings from Mi
 
 The bottom row shows plots of spectral power distributions for the illuminant and for an output pixel of interest.  The illuminant distributions were known and specified before rendering.  The output pixel distributions were read from renderer outputs, at the location of the orange square or blue cross in the renderings above.  Spectral power distributions are normalized by maximum value, so that illuminants and pixels appear comparable.
 
-For all 3 conditions, the illuminant spectrum exerts a strong influence of the output pixel spectrum, so that the pixel appears more red in the "reddish" condition, and more blue in the "blueish" condition.
+For all 3 conditions, the illuminant spectrum exerts a strong influence of the output pixel spectrum.  The pixel spectrum is biased towards long wavelengths "reddish" condition, and towards short wavelengths in the "blueish" condition.
 
 The pixel of interest was chosen in a region where light might reflect many times between the table and sphere before reaching the camera.  The complexity of interreflection might have allowed the renderers to diverge in their renderings.  But in fact, the PBRT and Mitsuba spectra for the pixels of interest generally coincide.
