@@ -1,6 +1,6 @@
 The RenderToolbox3 `ExampleScenes/` folder contains RenderToolbox3 usage examples.  Each example makes a "point" or demonstrates how to use a particular feature.
 
-Here is a description of each scene:
+Here are descriptions for all the scenes that work so far:
  * [[CoordinatesTest]]
  * [[CubanSphere]]
  * [[Dice]]
