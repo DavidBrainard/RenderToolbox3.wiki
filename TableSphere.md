@@ -15,7 +15,7 @@ A single point light illuminates the scene, from above and in front of the spher
 
 The camera views the sphere and table together, including the sphere's shadow and the region of interreflection between the sphere and table.
 
-The scene was rendered with a path tracing integrator so that light could reflect realistically among the scene objects.  In particular, light was able to reflect between the table and the sphere in the region of the sphere's shadow.
+The scene was rendered with a path tracing integrator so that light could reflect realistically among the scene objects, especially between the table and the sphere in the region of the sphere's shadow.
 
 The scene has 3 conditions that vary the spectrum emitted by the point light:
  * In the "reddish" condition, the point light emits high intensity at long wavelengths and ramps down to low intensity at short wavelengths.  The ratio of high to low intensity is approximately 10:1.
