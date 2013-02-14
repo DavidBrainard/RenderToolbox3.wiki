@@ -17,7 +17,7 @@ The camera views the sphere and table together, including the sphere's shadow an
 
 The scene was rendered with a path tracing integrator so that light could reflect realistically among the scene objects, especially between the table and the sphere in the region of the sphere's shadow.
 
-The scene has 3 conditions that vary the spectrum emitted by the point light:
+The scene has 3 conditions that vary the emission spectrum of the point light:
  * In the "reddish" condition, the point light emits high intensity at long wavelengths and ramps down to low intensity at short wavelengths.  The ratio of high to low intensity is approximately 10:1.
  * In the "daylight" condition, the point light emits with the CIE D65 "daylight" spectrum.
  * In the "blueish" condition, the point light emits low intensity at long wavelengths and ramps up to high intensity at short wavelengths.  The ratio of low to high intensity is approximately 1:10.
