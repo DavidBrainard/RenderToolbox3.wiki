@@ -45,4 +45,4 @@ The bottom row shows plots of spectral power distributions for the illuminant an
 
 For all 3 conditions, the illuminant spectrum exerts a strong influence of the output pixel spectrum.  The pixel spectrum is biased towards long wavelengths "reddish" condition, and towards short wavelengths in the "blueish" condition.
 
-The pixel of interest was chosen in a region where light might reflect many times between the table and sphere before reaching the camera.  The complexity of interreflection might have allowed the renderers to diverge in their renderings.  But in fact, the PBRT and Mitsuba spectra for the pixels of interest generally coincide.
+The pixel of interest was chosen in a region where light might reflect many times between the table and sphere before reaching the camera.  The complexity of interreflection might have caused the renderers to diverge in their renderings.  But in fact, the PBRT and Mitsuba spectra for the pixel of interest generally coincide.
