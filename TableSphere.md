@@ -13,7 +13,7 @@ The scene contains a Ward material sphere with beige diffuse reflectance and uni
 
 A single point light illuminates the scene, from above and in front of the sphere, so that the sphere casts a shadow on the table.
 
-The camera views the sphere and table together, including the sphere's shadow.
+The camera views the sphere and table together, including the sphere's shadow and the region of interreflection between the sphere and table.
 
 The scene was rendered with path tracing integrators so that light could reflect realistically among the scene objects.  In particular, light was able to reflect between the table and the sphere in the region of the sphere's shadow.
 
