@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains the dragon model with a beige-looking reflectance, placed in a cube-shaped box with a floor, a ceiling, and 2 walls, each of which uses uniform reflectance.  Two "daylight" area lights illuminate the dragon from the left and right. 
+The scene contains the dragon model with a beige-looking reflectance, placed in a cube-shaped box with a floor, ceiling, and 2 walls, and gray-looking reflectance.  Two "daylight" area lights illuminate the dragon from the left and right. 
 
 #### Rendering
 The script `MakeDragon.m` produced the images above.  It is located at here:
