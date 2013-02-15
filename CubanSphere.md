@@ -9,11 +9,11 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a cube and a sphere illuminated by several lights of different colors.  Both shapes use a shiny plastic material.  Note that PBRT and Mitsuba use different microfacet models, so their "plastics" don't exactly match.  The mismatch is most evident in specular highlights.
+The scene contains a cube and a sphere illuminated by several lights of different emission spectra.  Both shapes use a shiny plastic material.  Note that PBRT and Mitsuba use different microfacet models, so their "plastics" don't exactly match.  The mismatch is most evident in specular highlights.
 
-Over many conditions, the camera orbits the two shapes in a broad circle.  The effective illumination changes between conditions because, as the camera moves, lights of different colors come into play.
+Over many conditions, the camera orbits the two shapes in a broad circle.  The effective illumination changes between conditions because, as the camera moves, different lights come into play.
 
-The lighting also changes in a contrived way: for the first half of the camera's orbit (images on the left side of the montage) a bright light shines from above.  For the second half (images on the right side of the montage) this light is dimmed.
+The lighting also changes in a contrived way: for the first half of the camera's orbit (images on the left side of the montage) a bright white light shines from above.  For the second half (images on the right side of the montage) this light is dimmed.
 
 #### Rendering
 The script `MakeCubanSphere.m` produced the images above.  It is located at here:
