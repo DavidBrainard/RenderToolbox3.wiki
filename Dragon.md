@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains the dragon model, placed in a cube-shaped box with a floor, a ceiling, and 2 walls.  Two area lights illuminate the dragon from the left and right. 
+The scene contains the dragon model with a beige-looking reflectance, placed in a cube-shaped box with a floor, a ceiling, and 2 walls, each of which uses uniform reflectance.  Two "daylight" area lights illuminate the dragon from the left and right. 
 
 #### Rendering
 The script `MakeDragon.m` produced the images above.  It is located at here:
@@ -44,7 +44,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Graded Variant
-DragonGraded is a variant of the Dragon scene.  It renders a graded series of dragons, each with a slightly different reflectance spectrum.  In this case, the grading takes 6 steps between light blue and dark blue Color Checker spectra.
+DragonGraded is a variant of the Dragon scene.  It renders a graded series of dragons, each with a slightly different reflectance spectrum.  In this case, the grading takes 6 steps between two blue-looking Color Checker spectra.
 
 The script `MakeDragonGraded.m` produces the variant images below.
 
