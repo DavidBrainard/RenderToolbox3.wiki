@@ -1,4 +1,4 @@
-The Interreflection scene demonstrates how light reflecting between scene objects affects apparent object colors, and how renderers can control reflections.
+The Interreflection scene demonstrates how renderers can control the reflection of light among scene objects, and how these reflections affect the spectrum of light that reaches the camera and perceived object color.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interreflection/Interreflection%20%28PBRT%29.png]]
 
@@ -31,7 +31,7 @@ Renderings and data from each condition are shown in separate rows.  The bottom 
 
 The column on the left shows renderings from from PBRT.  The middle column shows renderings from Mitsuba.  
 
-The column on the right shows spectral power at long wavelengths (red markers) and short wavelengths (blue markers), across the width of each rendering, at the location of the dashed orange or blue line:
- * For the "reference" condition, long wavelengths are unreflected by the blue panel on the left, but reflected towards the camera by the white panel on the right.  Short wavelengths are reflected by both panels, from one to the other and towards the camera, so that spectral power at short wavelengths is vertically symmetric and generally greater than the power at long wavelengths.
- * For the "short path" condition, long wavelengths remain unreflected by the blue panel and reflected towards the camera by the white panel.  Spectral power at short wavelengths remains vertically symmetric, but since the renderers do not permit reflection between the panels, the power at short wavelengths has the same magnitude as the power at long wavelengths.
- * For the "convex" condition, long wavelengths are still unreflected by the blue panel and reflected towards the camera by the white panel.  Spectral power at short wavelengths is still vertically symmetric, but the arrangement of the panels is not conducive to reflection between the panels, so the power at short wavelengths has the same magnitude as the power at long wavelengths.
+The column on the right shows reflected spectral power at long wavelengths (red markers) and short wavelengths (blue markers), across the width of each rendering at the location of the dashed orange or blue line:
+ * For the "reference" condition, long wavelengths are unreflected by the blue panel on the left, but reflected towards the camera by the white panel on the right.  Short wavelengths are reflected by both panels, between the panels and towards the camera, so short wavelengths are reflected towards the camera in a vertically symmetric way, at greater power than long wavelengths.
+ * For the "short path" condition, long wavelengths remain unreflected by the blue panel and reflected towards the camera by the white panel.  Short wavelengths reach the camera in a vertically symmetric way, but since the renderers do not permit reflection between the panels, the power at short wavelengths has the same magnitude as the power at long wavelengths.
+ * For the "convex" condition, long wavelengths are still unreflected by the blue panel and reflected towards the camera by the white panel.  Short wavelengths still reach the camera in a vertically symmetric way, but the arrangement of the panels is not conducive to reflection between the panels, so the power at short wavelengths has the same magnitude as the power at long wavelengths.
