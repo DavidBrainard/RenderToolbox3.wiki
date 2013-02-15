@@ -1,4 +1,4 @@
-The SimpleSphere scene compares outputs from three different renderers: PBRT, Mitsuba, and the [Sphere Renderer Toolbox](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).  The Sphere Renderer Toolbox tests rendering principles with a simple implementation, so it is able to validate the outputs from relatively complex renderers.
+The SimpleSphere scene compares outputs from 3 different renderers: PBRT, Mitsuba, and the [Sphere Renderer Toolbox](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).  The Sphere Renderer Toolbox tests some rendering principles with a simple implementation, so it is able to validate the outputs from relatively complex renderers.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
@@ -13,7 +13,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a sphere made of the Ward material, with orange diffuse reflectance and uniform white specular reflectance.  A point light with uniform white intensity illuminates the sphere.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
+The scene contains a sphere made of the Ward material, with orange-looking diffuse reflectance and uniform specular reflectance.  A point light illuminates the sphere, with uniform intensity across the spectrum.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
 
 Each renderer rendered the scene once.  By visual inspection, the renderings are all similar.
 
@@ -28,10 +28,10 @@ The script `MakeSimpleSphereFigure.m` produces a summary of results from the Sim
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphereFigure.png]]
 
-6 images at the top of the figure show 3 sRGB representations of renderer outputs, and 3 sRGB representations of renderer output *differences*.  The differences were computed before sRGB conversion.  The 6 images are arranged so that each difference image neighbors both of its source images.
+6 images at the top of the figure show sRGB representations of renderer outputs: one image for each renderer, and one difference image for each pair of renderers.  The differences were computed before sRGB conversion.  The 6 images are arranged so that each difference image neighbors both of its source images.
 
-The difference images show the most obvious difference at the location of the sphere's specular highlight.  Difference images that involve the Sphere Renderer Toolbox "reference" also show a "halo" around the top edge of the sphere.  This may be the result of image reconstruction filtering performed by PBRT and Mitsuba.  The Sphere Renderer Toolbox does not perform the same filtering.
+By visual inspection, the difference images show the most obvious difference at the location of the sphere's specular highlight.  The 2 difference images that involve the Sphere Renderer Toolbox "reference" also show a "halo" around the top edge of the sphere.  This may be the result of image reconstruction filtering performed by PBRT and Mitsuba.  The Sphere Renderer Toolbox does not perform the same filtering.
 
-The plot at the bottom of the figure shows spectral power at one wavelength, across the height of each rendering, at the location of the dashed orange blue, or gray line. The spectral power follows the curvature of the sphere and illumination provided by the point light, with a sharp peak at the location of the sphere's specular highlight.
+The plot at the bottom of the figure shows power reflected towards the camera at one wavelength, across the height of each rendering, at the location of the dashed orange blue, or gray line. The spectral power follows the curvature of the sphere and illumination provided by the point light, with a sharp peak at the location of the sphere's specular highlight.
 
-The spectral power for PBRT, Mitsuba, and the Sphere Renderer Toolbox "reference" generally agree.  The most obvious difference occurs at the left of the plot: the reference power rises sharply from zero to approximately half of its maximum value, but PBRT and Mitsuba each show an intermediate value at approximately one quarter of maximum.  This corresponds with the "halo" seen in the difference images above, and may be the result of image reconstruction filtering.
+The reflected power for PBRT, Mitsuba, and the Sphere Renderer Toolbox "reference" generally agree.  The most obvious difference occurs near the left end of the plot: the reference power rises sharply from zero to approximately half of its maximum value, but PBRT and Mitsuba each show an intermediate value at approximately one quarter of maximum.  This corresponds with the "halo" seen in the difference images above, and may be the result of image reconstruction filtering.
