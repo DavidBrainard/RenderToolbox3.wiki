@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a square planar "board" made of matte material.  The board uses a "checkerboard" texture that varies the reflectance of the board between two spectra, in a 2-dimensional tessellation of alternating squares.  The camera is aligned with the board and views it so that the viewing axis is perpendicular to the board and passes through its center.  A "sun" light is also aligned with the board so that its parallel rays are perpendicular to the board's surface.  The "sun" light uses the CIE D65 "daylight" spectrum.  Although the "sun", camera, and board are collinear, the camera does not cast any shadow.
+The scene contains a square planar "board" made of matte material.  The board uses a "checkerboard" texture that varies the reflectance of the board between two spectra, in a 2-dimensional tessellation of alternating squares.  The camera is aligned with the board and views it so that the viewing axis is perpendicular to the board and passes through its center.  A "sun" light is also aligned with the board so that its parallel rays are perpendicular to the board's surface.  The sun light uses the CIE D65 "daylight" spectrum.  Although the sun, camera, and board are collinear, the camera does not cast any shadow.
 
 Several parameters of the scene are "broken out" for easy modification.  These are:
  * `viewingDistance` the distance from the camera to the board, in arbitrary units
