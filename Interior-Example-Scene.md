@@ -80,19 +80,6 @@ Finally, you would need to position the camera for a good view.
 
 Now the camera should be ready to export to Collada and RenderToolbox3.
 
-##### Remove Redundant Materials (Blender)
-Some of the scene objects have multiple materials assigned to them.  This causes PBRT and Mitusba to disagree about how to render the objects.
-
-To remove extra materials:
-  * In the **outliner**, select a shape by clicking it.  `Cube.024` and `Cube.038` are two shapes that have multiple materials.
-  * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a checkered circle.
-  * There should be a list of materials assigned to the selected shape.  Click the `-` sign on the right side of the list, to delete all of the materials but one.
-  * Save the Blender file.
-
-Now the shapes should render consistently with PBRT and Mitsuba.  There might be other shapes besides `Cube.024` and `Cube.038` that have multiple materials.  These two are obvious because they represent wall hangings in the interior scene.
-
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/materials.png]]
-
 ##### Move Lights (Blender)
 The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
