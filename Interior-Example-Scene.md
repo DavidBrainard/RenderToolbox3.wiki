@@ -94,18 +94,12 @@ Add meshes to become large area lights
 
 [[screenshot for large area light meshes]]
 
-Add mappings to "bless" the meshes as lights
-
-{{
-Excerpt from mappings file
-}}
-
 ##### Export a Collada File (Blender)
 Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/export.png]]
 
-##### Generate a Default Mappings File (Matlab)
+##### Generate a Mappings File (Matlab)
 The Interior scene contains many shapes and lights with uninformative names like `Cube.057` and `Lamp.009`.   It would be tedious and error-prone to write a mappings file by hand that specifies reflectance and emission spectra for all of these objects.
 
 `WriteDefaultMappingsFile()` can help, by writing a mappings file that specifies a default definition for each material, and a default spectrum for each light.
@@ -115,6 +109,12 @@ mappingsFile = WriteDefaultMappingsFile(colladaFile);
 ```
 
 The new `mappingsFile` would contain the id of each material and each light in the scene.  You would be able to customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML text.
+
+Add mappings to "bless" the meshes as lights
+
+{{
+Excerpt from mappings file
+}}
 
 ##### Render (Matlab)
 The script `MakeInterior.m` produced the large renderings at the top of this page.  The script looks for an `interio.dae` Collada file as described above.  It applies some special RenderToolbox3 functions, also described above.  Then it renders the scene with PBRT and Mitsuba.
