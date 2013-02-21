@@ -27,12 +27,12 @@ The extra steps involved web browsing, Blender, and Matlab.
 ##### Download from Nextwave (web browser)
 The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
 
-As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link at that site should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend` ("interio" sic).
+As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link at that site should give you a file called `interior.zip`.  Unzipping the file should give you some folders, including `interior/source/interio.blend` ("interio" might be a typo for "interior".  It is also Basque for "inside".).
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/wavefront-3D-Architectural-and-Interior-View.jpg]]
 
 ##### View the Model (Blender)
-If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
+If you open `interio.blend` in Blender, you can see what the scene looks like.  It has some chairs, lights, and wall hangings inside a closed room.  The Blender preview view might start out as an extreme closeup of a spherical hanging lamp.  Use the mouse to move around, or hit `0` on the numpad to see what the camera would see.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/closeup-preview.png]]
 
