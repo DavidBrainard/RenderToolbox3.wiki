@@ -132,12 +132,12 @@ Here are direct-lighting and path-tracing renderings side-by-side, from PBRT and
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%28PBRT%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28PBRT%29.png]]
 
-_Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
+_Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and some graininess._
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%28Mitsuba%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28Mitsuba%29.png]]
 
-_Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
+_Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and some graininess._
 
 The path-tracing renderings are slightly grainy, but generally look brighter and more natural than the direct-lighting renderings.  The cost of the path-tracing was increased rendering time.
 
