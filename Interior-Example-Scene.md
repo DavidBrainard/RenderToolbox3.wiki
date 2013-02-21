@@ -9,11 +9,11 @@ The Interior scene file and example code are located in the RenderToolbox3 repos
 (path-to-RenderToolbox3)/ExampleScenes/Interior/
 ```
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-pbrt.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-large-direct (PBRT).png]]
 
 _Above, PBRT rendered the Interior scene with the direct-lighting integrator._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-direct-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-large-direct (Mitsuba).png]]
 
 _Above, Mitsuba rendered the Interior scene with the direct-lighting integrator._
 
