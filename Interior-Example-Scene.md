@@ -94,8 +94,8 @@ Now the shapes should render consistently with PBRT and Mitsuba.  There might be
 ##### Move Lights (Blender)
 The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-spots-only-mitsuba.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-spots-only-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct-spots-only%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path-spots-only%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the Interior scene with only spot lights inside the room.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
