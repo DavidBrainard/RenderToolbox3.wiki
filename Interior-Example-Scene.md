@@ -161,7 +161,7 @@ These large renderings used the direct-lighting integrator, which produces clean
 
 _Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%Mitsuba%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
