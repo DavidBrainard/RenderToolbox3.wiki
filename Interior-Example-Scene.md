@@ -123,10 +123,11 @@ Excerpt from mappings file
 }}
 
 ##### Render (Matlab)
-The script `MakeInterior.m` produced the large renderings at the top of this page.  The script looks for an `interio.dae` Collada file as described above.  It applies some special RenderToolbox3 functions, also described above.  Then it renders the scene with PBRT and Mitsuba.
+The script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada file as described and edited above.  It renders the scene with PBRT and Mitsuba, with conditions that vary the image size, light transport integrator, and lighting.
 
-These large renderings used the direct-lighting integrator, which produces clean images but does not allow realistic reflections among objects.  For comparison, here is the same scene with the direct-lighting integrator, and with the path-tracing integrator that allows reflections.
+The direct-lighting integrator is the quickest.  It produces clean images but does not allow realistic reflections among objects.  This results in more shadows and shadows with sharp edges.  The path-tracing integrator takes a lot longer, but produces images that look lighter and more natural.  It forces a tradeoff between long rendering times and noisy image artifacts.
 
+Here are direct-lighting and path-tracing renderings side-by-side, PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%28PBRT%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28PBRT%29.png]]
 
@@ -137,8 +138,9 @@ _Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with n
 
 _Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
-The path-tracing renderings have noisy specs in them.  This is because path tracing increases rendering complexity, which demands more light samples to get a good estimate of what the scene should look like.  These small renderings all used 512 samples per pixel.  Rendering with more light samples per pixel should reduce the noise, but it would take a lot longer.
+The path-tracing renderings are slightly grainy, but generally look brighter and more natural than the direct-lighting renderings.  The cost of the path-tracing was increased rendering time.
 
-Here are some rendering times for large renderings (640x480 pixels) of the Interior scene.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
-  * With the direct-lighting integrator and 512 samples per pixel, Mitsuba took about 5 minutes to render, and PBRT took about an hour.
-  * With the path-tracing integrator and 512 samples per pixel, Mitsuba took about 15 minutes to render, and PBRT took about an hour and a half.
+For reference, these images were rendered at 320x240 pixels, with 512 lighting samples per pixel.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+  * Mitsuba's direct-lighting took about 1 minute to render, path-tracing took about 2 minutes.
+  * PBRT's direct-lighting took about 2 minute to render, path-tracing took about 22 minutes.
+The larger images above (640x480 pixels) took much longer.
