@@ -80,7 +80,7 @@ Finally, you would need to position the camera for a good view.
 
 Now the camera should be ready to export to Collada and RenderToolbox3.
 
-##### Make Better Lights (Blender)
+##### Improve Lighting (Blender)
 The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct-spots-only%20%28Mitsuba%29.png]]
@@ -100,6 +100,8 @@ The are light on the right sits directly behind the camera, so we called this on
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-light-mesh-names.png]]
 
+We also added a point light near the ceiling, in the corner of the room farthest from the camera.  This is called `SneakyPoint` because its light sneaks around the wall in that corner.
+
 ##### Export a Collada File (Blender)
 Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
 
@@ -114,13 +116,40 @@ The Interior scene contains many shapes and lights with uninformative names like
 mappingsFile = WriteDefaultMappingsFile(colladaFile);
 ```
 
-The new `mappingsFile` would contain the id of each material and each light in the scene.  You would be able to customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML text.
+The new `mappingsFile` contains the id of each material and each light in the scene.  You can customize each object without having to remember the id you used in Blender, or having to read the raw Collada XML file.
 
-Add mappings to "bless" the meshes as lights
+By default, materials come out with arbitrarily chosen Color Checker spectra:
+```
+Material_001-material:material:matte
+Material_001-material:diffuseReflectance.spectrum = mccBabel-11.spd
 
-{{
-Excerpt from mappings file
-}}
+Material_002-material:material:matte
+Material_002-material:diffuseReflectance.spectrum = mccBabel-12.spd
+
+Material_003-material:material:matte
+Material_003-material:diffuseReflectance.spectrum = mccBabel-13.spd
+``
+
+Lights all come out with the CIE D65 "daylight" spectrum.  For example:
+```
+Lamp_009-light:light:spot
+Lamp_009-light:intensity.spectrum = D65.spd
+
+SneakyPoint-light:light:point
+SneakyPoint-light:intensity.spectrum = D65.spd
+```
+
+We need to "bless" the area light meshes created above with light-emitting functionality.  For this, we can use RenderToolbox3 generic mappings:
+```
+Generic {
+    CameraLight-mesh:light:area
+    CameraLight-mesh:intensity.spectrum = D65.spd
+
+    WallLight-mesh:light:area
+    WallLight-mesh:intensity.spectrum = D65.spd
+}
+
+The actual mappings file used for this scene is `InteriorMappings.txt`.  It contains modifications like these, plus a few others.
 
 ##### Render (Matlab)
 The script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada file as described and modified above.  It renders the scene with PBRT and Mitsuba, with conditions that vary the image size, light transport integrator, and lighting.
