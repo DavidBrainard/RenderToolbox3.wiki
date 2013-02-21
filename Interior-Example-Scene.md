@@ -1,3 +1,5 @@
+**Note:** I recently updated this scene and added some new renderings.  Some of the text is inaccurate, for the moment.
+
 The Interior example scene uses a Blender model created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more objects than other example scenes, and it required some extra steps before it could be rendered with RenderToolbox3.
 
 This page describes the extra steps.  These steps may be useful for rendering other scenes as well.
