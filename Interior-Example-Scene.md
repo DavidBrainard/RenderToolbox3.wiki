@@ -156,13 +156,13 @@ The script `MakeInterior.m` produced the large renderings at the top of this pag
 
 These large renderings used the direct-lighting integrator, which produces clean images but does not allow realistic reflections among objects.  For comparison, here is the same scene with the direct-lighting integrator, and with the path-tracing integrator that allows reflections.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-pbrt.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-pbrt.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%28PBRT%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-direct-mitsuba.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/small-path-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
