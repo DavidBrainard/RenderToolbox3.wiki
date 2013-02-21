@@ -90,11 +90,14 @@ _Above, Mitsuba rendered the Interior scene with only spot lights inside the roo
 
 Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.
 
-Add meshes to become large area lights
+Instead, we added large area lights to the scene, like large picture windows.  These are outlined in orange in the screenshot below:
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-lights.png]]
 
-Make sure the meshes have useful names.
+These "area lights" are really just rectangular meshes.  We can't use Blender's native area light functionality, because these do not survive the Collada export process.  Instead, we just create meshes and given them useful names.  Later, in the RenderToolbox3 mappings file, we will "bless" these meshes with area light functionality.
+
+The are light on the right sits directly behind the camera, so we called this one `CameraLight`.  The other area light sits in front of an existing wall, so we called it `WallLight`.  Note that in Blender, an "object" is not the same things as a "mesh".  You can see the mesh associated with an object using the **outliner**.  Make sure the **mesh** has a useful name.  The mesh is what RenderToolbox3 can "bless" as an area light.
+
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-light-mesh-names.png]]
 
 ##### Export a Collada File (Blender)
