@@ -139,9 +139,9 @@ _Above, PBRT rendered the well-lit Interior scene.  Left, direct-lighting with n
 
 _Above, Mitsuba rendered the well-lit Interior scene.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and some graininess._
 
-The path-tracing renderings are slightly grainy, but generally look brighter and more natural than the direct-lighting renderings.  The cost of the path-tracing was increased rendering time.
+The path-tracing renderings are slightly grainy, but generally look brighter and more natural than the direct-lighting renderings.
 
-For reference, these images were rendered at 320x240 pixels, with 512 lighting samples per pixel.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM.
+The cost of the path-tracing was increased rendering time.  For reference, these images were rendered at 320x240 pixels, with 512 lighting samples per pixel.  The rendering computer was an iMac with a 4-core 2.7GHz Intel Core i5 processor and 4GB of 1333 MHz DDR3 RAM:
   * Mitsuba's direct-lighting took about 1 minute to render, path-tracing took about 2 minutes.
   * PBRT's direct-lighting took about 2 minute to render, path-tracing took about 22 minutes.
 The larger images above (640x480 pixels) took much longer.
