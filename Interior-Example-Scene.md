@@ -123,7 +123,7 @@ Excerpt from mappings file
 }}
 
 ##### Render (Matlab)
-The script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada file as described and edited above.  It renders the scene with PBRT and Mitsuba, with conditions that vary the image size, light transport integrator, and lighting.
+The script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada file as described and modified above.  It renders the scene with PBRT and Mitsuba, with conditions that vary the image size, light transport integrator, and lighting.
 
 The direct-lighting integrator is the quickest.  It produces clean images but does not allow realistic reflections among objects.  This results in more shadows and shadows with sharp edges.  The path-tracing integrator takes a lot longer, but produces images that look lighter and more natural.  It forces a tradeoff between long rendering times and noisy image artifacts.
 
