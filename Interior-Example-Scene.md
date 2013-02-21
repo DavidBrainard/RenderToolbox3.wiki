@@ -80,7 +80,7 @@ Finally, you would need to position the camera for a good view.
 
 Now the camera should be ready to export to Collada and RenderToolbox3.
 
-##### Move Lights (Blender)
+##### Make Better Lights (Blender)
 The Interior scene has a few spot lights placed inside the room.  They do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct-spots-only%20%28Mitsuba%29.png]]
@@ -88,21 +88,17 @@ The Interior scene has a few spot lights placed inside the room.  They do not fu
 
 _Above, Mitsuba rendered the Interior scene with only spot lights inside the room.  Left, direct-lighting with no reflections.  Right, path-tracing with reflections and image noise._
 
-Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.  Instead, RenderToolbox3 converts ambient lights into point lights.
+Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.
 
-In order to get the benefit of these converted ambient lights, you would have to make sure they are placed inside the room.
-  * In the  **outliner**, select an ambient light by clicking on it.  The ambient lights are numbered `lamp.002` through `lamp.008`.
-  * In the object properties panel, choose the "Object" tab.  The icon for this tab looks like a cube.
-  * Type in transformation values that put the light somewhere inside the room.  For example, this would place a light in one corner of the room:
-    * Location:
-      * X: 15
-      * Y: 20
-      * Z: 10
-  * Save the Blender file.
+Add meshes to become large area lights
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/lights.png]]
+[[screenshot for large area light meshes]]
 
-You could also change the type of each light from "ambient" to "point".  This is optional because RenderToolbox3 can make the change automatically.  See **Extract Supported Scene Elements (Matlab)**, below.
+Add mappings to "bless" the meshes as lights
+
+{{
+Excerpt from mappings file
+}}
 
 ##### Export a Collada File (Blender)
 Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
