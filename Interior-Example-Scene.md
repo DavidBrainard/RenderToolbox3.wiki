@@ -127,7 +127,7 @@ The script `MakeInterior.m` produced the renderings on this this page.  The scri
 
 The direct-lighting integrator is the quickest.  It produces clean images but does not allow realistic reflections among objects.  This results in more shadows and shadows with sharp edges.  The path-tracing integrator takes a lot longer, but produces images that look lighter and more natural.  It forces a tradeoff between long rendering times and noisy image artifacts.
 
-Here are direct-lighting and path-tracing renderings side-by-side, PBRT and Mitsuba:
+Here are direct-lighting and path-tracing renderings side-by-side, from PBRT and Mitsuba:
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct%20%28PBRT%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path%20%28PBRT%29.png]]
