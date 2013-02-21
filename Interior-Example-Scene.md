@@ -92,7 +92,10 @@ Blender solves this problem with ambient lights that light up the whole scene.  
 
 Add meshes to become large area lights
 
-[[screenshot for large area light meshes]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-lights.png]]
+
+Make sure the meshes have useful names.
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-light-mesh-names.png]]
 
 ##### Export a Collada File (Blender)
 Now the scene would be ready for RenderToolbox3.  You would export a Collada file with **File** -> **Export** -> **COLLADA (.dae)**.
