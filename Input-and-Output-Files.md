@@ -29,7 +29,8 @@ image files
 * MakeMontage() images
 * others in future?
 
-hints vs get/setpref()
+#### hints vs get/setpref()
+* GetDefaultHints()
 * custom hints, default to getpref()
 * hints affect only current run
 * setpref() affects subsequent runs
