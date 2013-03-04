@@ -70,8 +70,8 @@ This would add your scene folder and its sub-folders to beginning of the Matlab 
 ### Output Files
 RenderToolbox3 has 3 kinds of "output" file, which it puts in 3 different places.  You can specify each place separately.  The three kinds of file are:
  * **temp files**: these are intermediate files generated during batch processing.  For example, `BatchRender()` produces a separate scene file for each variant specified in the conditions file.  Temp files can be deleted automatically by `BatchRender()`.
- * **output data** these are ".mat" files that contain multi-spectral outputs from renderers.  `BatchRender()` generates these kinds of files.
- * **output images** these are image files, like ".tiff" and ".png" files.  `MakeMontage()` generates these kinds of files.
+ * **output data** these are ".mat" files that contain multi-spectral outputs from renderers.  `BatchRender()` generates these files.
+ * **output images** these are image files, like ".tiff" and ".png" files.  `MakeMontage()` generates these files.
 
 ##### Default Locations
 By default, RenderToolbox3 uses output folders that are stored as Matlab preferences.  To see the current output folders, try:
