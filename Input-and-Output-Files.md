@@ -1,7 +1,9 @@
 RenderToolbox3 needs to know where to find input files and where to put output files.  Here are the conventions for input files and the preferences you can set for output files.
 
 ### Input Files
-Input files should be located on the Matlab path, or in the current Matlab folder.  This works out slightly differently for different kinds of input files.
+Input files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know.
+
+Read on for some details that apply to different kinds of input file.
 
 ##### Function Arguments
 Functions like BatchRender() and MaleMontage() take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve plain names and relative paths and locate the actual files.  To do this, Matlab usually looks in the current folder and on the Matlab path.
