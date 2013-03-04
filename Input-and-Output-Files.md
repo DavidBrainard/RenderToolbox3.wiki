@@ -99,8 +99,22 @@ setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
 setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
 
-#### hints vs get/setpref()
-* GetDefaultHints()
-* custom hints, default to getpref()
-* hints affect only current run
-* setpref() affects subsequent runs
+##### `Setpref()` or Hints
+Using `setpref()` as above will affect the output folders for all subsequent renderings.  You can use a "hints" struct pick the output folders for just the current rendering.  For example:
+```
+% choose output folders for the current rendering
+hints.tempFolder = 'my-temp-files';
+hints.outputDataFolder = '/users/my-user-name/myData';
+hints.outputImageFolder = '/users/my-user-name/myImages';
+
+% render with output folder hints
+outputFiles = BatchRender(myColladaScene, myConditionsFile, myMappingsFile, hints);
+MakeMontage(outputFiles, 'myCoolMontage.png', [], [], hints);
+```
+
+The hints struct has all of the same fields as the RenderToolbox3 `prefs` struct above.  To see all of the default hint values, try:
+```
+hints = GetDefaultHints()
+```
+
+When you pass a hints struct to `BatchRender()` or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any other renderings.
