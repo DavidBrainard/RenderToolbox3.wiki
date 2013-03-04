@@ -25,7 +25,7 @@ MakeMontage(outputFiles, 'myCoolMontage.png');
 ```
 
 ##### Indirect References
-Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in which() function.
+Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in `which()` function.
 
 For example, a mappings file might refer to the spectrum file called `D65.spd`:
 ```
@@ -36,13 +36,13 @@ Generic {
 }
 ```
 
-RenderToolbox3 would encounter the plain file name `D65.spd` on the right hand side of the mapping.  It would check whether such a file exists using Matlab's built-in exist() function.  If the file does exist, it would resolve the absolute path to the file using the built-in which() function.  The results would be similar to this code:
+RenderToolbox3 would encounter the plain file name `D65.spd` on the right hand side of the mapping.  It would check whether such a file exists using Matlab's built-in exist() function.  If the file does exist, it would resolve the absolute path to the file using the built-in `which()` function.  The results would be similar to this code:
 ```
 % plain name of a spectrum file
 mySpectrum = 'D65.spd';
 
 % replace the plain name with the full absolute path
-%    which should be 'path-to-RenderToolbox3/RenderData/D65.spd'
+%    it should be 'path-to-RenderToolbox3/RenderData/D65.spd'
 if exist(mySpectrum, 'file')
     mySpectrum = which(mySpectrum);
 end
@@ -50,8 +50,8 @@ end
 
 Throughout the current rendering, RenderToolbox3 would use the absolute path name in place of the plain file name.  This would allow renderers to locate arbitrary files, even though the renderers don't know about the Matlab path.
 
-##### pwd() Automatically added to the Path
-The which() function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, `BatchRender()` temporarily adds the current folder to the path.  The result would be similar to this code:
+##### Current Folder Automatically Added to the Path
+The `which()` function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, `BatchRender()` temporarily adds the current folder to the path.  The result would be similar to this code:
 ```
 AddWorkingPath(pwd());
 ```
