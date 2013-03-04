@@ -15,6 +15,7 @@ These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
 * [[Building Renderers]]
 * [[Spectrum Bands]]
+* [[Input and Output Files]]
 
 These pages have details about files and syntax used in RenderToolbox3:
 * [[Conditions File Format]]
