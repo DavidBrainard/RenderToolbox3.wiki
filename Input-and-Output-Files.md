@@ -27,7 +27,7 @@ MakeMontage(outputFiles, 'myCoolMontage.png');
 ##### Indirect References
 Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in which() function.
 
-For example, a mappings file might refer to the `D65.spd` spectrum:
+For example, a mappings file might refer to the spectrum file called `D65.spd`:
 ```
 Generic {
     % use a "daylight" point light
