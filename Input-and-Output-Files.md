@@ -41,7 +41,7 @@ RenderToolbox3 would encounter the plain file name `D65.spd` on the right hand s
 % plain name of a spectrum file
 mySpectrum = 'D65.spd';
 
-% replace the plane name with the full absolute path
+% replace the plain name with the full absolute path
 %    which should be 'path-to-RenderToolbox3/RenderData/D65.spd'
 if exist(mySpectrum, 'file')
     mySpectrum = which(mySpectrum);
