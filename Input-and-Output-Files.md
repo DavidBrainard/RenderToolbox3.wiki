@@ -60,7 +60,7 @@ This adds the current folder and its sub-folders to the beginning of the Matlab 
 After rendering, `BatchRender()` attempts to restore the path to its original value.  In case of severe errors, or if the user aborts rendering with control-C, `BatchRender()` might be unable to restore the path to its original value.  In that case, restarting Matlab should restore the path.
 
 ##### Add Custom Folders to the Path
-You might want to render a scene that is not on the Matlab path, and not in the current Matlab folder.  In this case, you can easily, temporarily, add your scene folder to the Matlab path.  For example, you could add code like this to the top of your custom script:
+You might want to render a scene that is not on the Matlab path, and not in the current Matlab folder.  You In that case, you should temporarily add your scene folder to the Matlab path.  For example, you could add code like this to the top of your custom script:
 ```
 mySceneFolder = '/users/my-user-name/scenes';
 AddWorkingPath(mySceneFolder);
