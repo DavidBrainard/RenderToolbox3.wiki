@@ -15,6 +15,8 @@ AddWorkingPath()
 ### Output Files
 may be absolute or relative, in which case they depend on pwd().  empty is pwd().
 
+BatchRender() uses a subfolder for each renderer.
+
 temp files
 * copy of collada file, adjustments file, geometry dumps, various scene files
 * not spectra or images
