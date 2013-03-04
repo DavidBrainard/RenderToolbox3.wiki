@@ -6,7 +6,7 @@ Input files should be located on the Matlab path, or in the current Matlab folde
 Read on for some details that apply to different kinds of input file.
 
 ##### Function Arguments
-Functions like `BatchRender()` and `MakeMontage()` take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths and locate the actual files.  To do this, Matlab usually looks in the current folder and on the Matlab path.
+Functions like `BatchRender()` and `MakeMontage()` take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
 
 Here are sample invokations of `BatchRender()` and `MakeMontage()` with different kinds of input files.
 ```
@@ -25,7 +25,7 @@ MakeMontage(outputFiles, 'myCoolMontage.png');
 ```
 
 ##### Indirect References
-Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve the plain names and relative paths and locate the actual files.  To do this, it uses Matlab's built-in which() function.
+Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in which() function.
 
 For example, a mappings file might refer to the `D65.spd` spectrum:
 ```
