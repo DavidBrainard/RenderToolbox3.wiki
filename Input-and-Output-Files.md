@@ -13,6 +13,7 @@ AddWorkingPath()
 * current folder automatically added
 
 ### Output Files
+may be absolute or relative, in which case they depend on pwd().  empty is pwd().
 
 temp files
 * copy of collada file, adjustments file, geometry dumps, various scene files
