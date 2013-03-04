@@ -117,4 +117,4 @@ The hints struct has all of the same fields as the RenderToolbox3 `prefs` struct
 hints = GetDefaultHints()
 ```
 
-When you pass a hints struct to `BatchRender()` or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any other renderings.
+When you pass a hints struct to `BatchRender()` or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any subsequent renderings.
