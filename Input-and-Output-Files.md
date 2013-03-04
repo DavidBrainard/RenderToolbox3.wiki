@@ -100,7 +100,7 @@ setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
 
 ##### Hints instead of `Setpref()`
-Using `setpref()` as above will affect the output folders for all subsequent renderings.  You can use a "hints" struct pick the output folders for just the current rendering.  For example:
+Using `setpref()` as above will change the output folders for all subsequent renderings.  You can use a "hints" struct to pick the output folders for just the current rendering.  For example:
 ```
 % choose output folders for the current rendering
 hints.tempFolder = 'my-temp-files';
