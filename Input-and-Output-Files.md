@@ -65,7 +65,7 @@ You might want to render a scene that is not on the Matlab path and not in the c
 mySceneFolder = '/users/my-user-name/scenes';
 AddWorkingPath(mySceneFolder);
 ```
-This would add your scene folder and its sub-folders to beginning of the Matlab.  As long as you do not *save* the Matlab path, the change will be temporary.
+This would add your scene folder and its sub-folders to beginning of the Matlab path.  As long as you do not *save* the Matlab path, the change will be temporary.
 
 ### Output Files
 may be absolute or relative, in which case they depend on pwd().  empty is pwd().
