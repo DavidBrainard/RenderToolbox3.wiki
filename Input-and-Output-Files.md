@@ -99,8 +99,6 @@ setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
 setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
 
-BatchRender() stores temp files and output data files in sub-folders for the current renderer.  For example, if the `outputDataFolder` were set to `/users/my-user-name/myData`, data files would be saved in folders called `/users/my-user-name/myData/PBRT` and `/users/my-user-name/myData/Mitsuba`.
-
 #### hints vs get/setpref()
 * GetDefaultHints()
 * custom hints, default to getpref()
