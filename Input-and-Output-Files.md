@@ -1,7 +1,7 @@
 RenderToolbox3 needs to know where to find input files and where to put output files.  Here are the conventions for input files and the preferences you can set for output files.
 
 ### Input Files
-Input files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know.
+Input files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know!
 
 Read on for some details that apply to different kinds of input file.
 
