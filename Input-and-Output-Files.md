@@ -68,21 +68,38 @@ AddWorkingPath(mySceneFolder);
 This would add your scene folder and its sub-folders to beginning of the Matlab path.  As long as you do not *save* the Matlab path, the change will be temporary.
 
 ### Output Files
-may be absolute or relative, in which case they depend on pwd().  empty is pwd().
+RenderToolbox3 has 3 kinds of "output" file, which it puts in 3 different places.  You can specify each place separately.  The three kinds of file are:
+ * **temp files**: these are intermediate files generated during batch processing.  For example, `BatchRender()` produces a separate scene file for each variant specified in the conditions file.  These may be deleted automatically by `BatchRender()`.
+* **output data** these are ".mat" files that contain multi-spectral outputs from renderers.  `BatchRender()` generates these kinds of files.
+* **output images** these are image files, like ".tiff" and ".png" files.  `MakeMontage()` generates these kinds of files.
 
-BatchRender() uses a sub-folder for each renderer.
+##### Default Locations
+By default, RenderToolbox3 uses output folders that are stored as Matlab preferences.  To see the current output folders, try:
+```
+prefs = getpref('RenderToolbox3')
+```
+The `prefs` struct will contain many fields, including 3 fields that specify where to put each type of output file:
+```
+prefs = 
 
-temp files
-* copy of collada file, adjustments file, geometry dumps, various scene files
-* not spectra or images
+           tempFolder: 'render-toolbox-temp'
+     outputDataFolder: 'render-toolbox-data'
+    outputImageFolder: 'render-toolbox-images'
+    % etc...
+```
+Initially, all the output folders are relative paths, so all outputs will go be saved in sub-folders of the current Matlab folder.
 
-data files
-* multi-spectral .mat files
-* others in future?
+You can specify new default output folders using Matlab's built-in `setpref()` function:
+```
+% put temp files relative to the current folder
+setpref('RenderToolbox3', 'tempFolder', 'my-temp-files');
 
-image files
-* MakeMontage() images
-* others in future?
+% put data and image files in fixed locations
+setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
+setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
+```
+
+BatchRender() stores temp files and output data files in sub-folders for the current renderer.  For example, if the `outputDataFolder` were set to `/users/my-user-name/myData`, data files would be saved in folders called `/users/my-user-name/myData/PBRT` and `/users/my-user-name/myData/Mitsuba`.
 
 #### hints vs get/setpref()
 * GetDefaultHints()
