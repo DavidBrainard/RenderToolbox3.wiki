@@ -50,7 +50,7 @@ end
 
 Throughout the current rendering, RenderToolbox3 would use the full absolute path name in place of the plain file name.  This would allow renderers to locate files they need, even though the renderers don't know about the Matlab path.
 
-##### Automatically add pwd() to the Path
+##### pwd() Automatically added to the Path
 The which() function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, BatchRender() temporarily adds the current folder to the path.  The result would be similar to this code:
 ```
 AddWorkingPath(pwd());
