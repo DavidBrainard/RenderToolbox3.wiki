@@ -78,18 +78,19 @@ By default, RenderToolbox3 uses output folders that are stored as Matlab prefere
 ```
 prefs = getpref('RenderToolbox3')
 ```
-The `prefs` struct will contain many fields, including 3 fields that specify where to put each type of output file:
+The `prefs` struct will contain many fields, including 3 fields that specify where to put each type of output file.
+
+Initially, all the output folders are chosen to be inside the user's Matlab Documents folder.  For example, on OS X the folders would be like these:
 ```
 prefs = 
 
-           tempFolder: 'render-toolbox-temp'
-     outputDataFolder: 'render-toolbox-data'
-    outputImageFolder: 'render-toolbox-images'
+           tempFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/temp'
+     outputDataFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/data'
+    outputImageFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/images'
     % etc...
 ```
-Initially, all the output folders are relative paths, so all outputs will go be saved in sub-folders of the current Matlab folder.
 
-You can specify new default output folders using Matlab's built-in `setpref()` function:
+You can customize the default output folders using Matlab's built-in `setpref()` function:
 ```
 % put temp files relative to the current folder
 setpref('RenderToolbox3', 'tempFolder', 'my-temp-files');
@@ -98,6 +99,8 @@ setpref('RenderToolbox3', 'tempFolder', 'my-temp-files');
 setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
 setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
+
+It's a good idea for `tempFolder` to be different from the `outputDataFolder` and `outputImageFolder`.  That way, when BatchRender() tries to clean up its temp files, it will not accidentally clean up the data and image files.
 
 ##### Hints instead of `Setpref()`
 Using `setpref()` as above will change the output folders for all subsequent renderings.  You can use a "hints" struct to pick the output folders for just the current rendering.  For example:
