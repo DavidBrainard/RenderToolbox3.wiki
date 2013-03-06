@@ -14,8 +14,8 @@ The scene contains a point light with unit intensity at all wavelengths, shining
 The scene has 8 conditions that affect how much light should reach the reflector and the camera:
  * The "reference" condition establishes a baseline for comparison, with several parameters set to "usual" values:
    * The point light is 100 meters (or arbitrary distance units) from the reflector.
-   * The camera is 7.1 meters from the reflector.
    * The vector connecting the point light to the center of the reflector is normal to the reflector's surface.
+   * The camera is 7.1 meters from the reflector.
    * The vector connecting the center of the camera to the center of the reflector makes a 45 degree angle with the reflector's surface normal.
    * The light uses a uniform "white" spectrum with unit intensity at all wavelengths, sampled every 5nm between 300nm and 800nm.
  * The "2xFarLight" condition doubles the distance from the point light to the reflector.  As a consequence, the light that reaches the reflector is 1/4 as intense, and the reflection towards the camera has 1/4 of its usual radiance.
