@@ -12,7 +12,9 @@ _Above, Mitsuba rendered the scene._
 The scene contains a point light with unit intensity at all wavelengths, shining directly on the face of a square reflector.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle, so that the camera is not collinear with the light and the reflector.
 
 The scene has 5 conditions that affect how much light should reach the reflector and the camera:
- * The "reference" condition establishes a baseline for comparison.  The point light and camera are at "usual" distances from the reflector, and the target reflects light towards the camera at its "usual" radiance, over the "usual" area.
+ * The "reference" condition establishes a baseline for comparison, with several parameters set to "usual" values:
+   * The point light is 100 meters (or arbitrary distance units) from the reflector.
+   * The camera is 7.1 meters from the reflector.
  * The "2xFarLight" condition doubles the distance from the point light to the reflector.  As a consequence, the light that reaches the reflector is 1/4 as intense, and the reflection towards the camera has 1/4 of its usual radiance.
  * The "2xFarCamera" condition restores the point light to its usual distance, but moves the camera to twice its normal distance from the reflector.  The result is that the light reaching the camera has its usual radiance, but covers 1/4 of its usual area.
  * The "unitAreaLight" condition restores all objects to their usual locations, but replaces the point light with a diffuse area light.  The area light is a flat circle with unit area, aligned with and directly facing the square reflector.  The area light emits unit radiance at all wavelengths, so that the total power emitted towards the reflector is approximately the same as in the "reference" condition.  The light reflected towards the camera has its usual radiance, over its usual area.
