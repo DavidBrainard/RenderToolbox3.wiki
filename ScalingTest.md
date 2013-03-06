@@ -13,12 +13,12 @@ The scene contains a sphere with matte material and green-looking reflectance, i
 
 The scene has 6 conditions that might affect the absolute values of the pixel spectrum components that the renderers write into their output image files:
  * The "reference" condition establishes a baseline for comparison, with several parameters set to "usual" values:
-   * Exposure duration is 1 second (or arbitrary time unit).
+   * Camera "exposure" time is 1 second (or arbitrary time unit).
    * Camera lens radius is 0.1 meters (or arbitrary distance unit).
    * Number of light samples per pixel is 8.
    * Output image is 100 pixels wide and 100 pixels tall.
    * Image reconstruction filter is Gaussian, with standard deviation of 0.5 pixels and cutoff width of 2 pixels.
- * The "2xExposure" condition doubles the camera "exposure" time that the renderers should model during rendering.  This might be expected to increase the absolute magnitudes of output image pixels, but in fact it had no effect on pixel magnitudes.  **Note:** it was unclear how to correctly set the exposure time in PBRT, and some plausible combinations of parameters caused PBRT errors.
+ * The "2xExposure" condition doubles the camera "exposure" time that the renderers should model during rendering.  This might be expected to increase the absolute magnitudes of output image pixels, but in fact it had no effect on pixel magnitudes.  **Note:** it was unclear how to correctly set the exposure time in PBRT, and some parameter values that seemed reasonable actually caused PBRT errors.
  * The "2xLens" condition restores camera exposure time to its usual value, and doubles the radius of the camera lens that renderers should model.  This might be expected to increase the camera's light gathering power and increase the absolute magnitudes of output image pixels, but in fact it had no effect on pixel magnitudes.
  * The "2xSamples" condition restores the camera to usual, and doubles the number of light samples used during light transport integration.  For PBRT, this had the effect of doubling the magnitudes of output pixels in the region of the sphere.  For Mitsuba, this had no such effect. 
  * The "2xFilter" condition restores the number of light samples to usual, and doubles the width of the Gaussian image reconstruction filter that the renderers use when computing output image pixel magnitudes. For PBRT this had the effect of quadrupling the magnitudes of output pixels in the region of the sphere.  For Mitsuba, this had no such effect.
