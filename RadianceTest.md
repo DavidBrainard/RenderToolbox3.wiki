@@ -70,7 +70,7 @@ unitAreaOnDiffuser = 1;
 irradiance_PowerPerUnitAreaUnitWl = pointSource_PowerPerUnitWavelength/(4*pi*(distanceToPointSource^2));
 ```
 
-The light coming off the diffuser scatters over a hemisphere.  We want to know how much goes through one steradian.  At unit distance from the surface, the area of 1 sr is 1.  The area of a hemisphere at this same distance is 2*pi.  So the fraction of the `powerPerUnitArea` going through a steradian is `1/(2*pi)`.  This gives us the radiance that we expect from the surface rendered in the test scene.
+The light coming off the diffuser scatters over a hemisphere.  We want to know how much goes through one steradian.  At unit distance from the surface, the area of 1 sr is 1.  The area of a hemisphere at this same distance is `2*pi`.  So the fraction of the `powerPerUnitArea` going through a steradian is `1/(2*pi)`.  This gives us the radiance that we expect from the surface rendered in the test scene.
 ```
 radiance_PowerPerAreaSrUnitWl = irradiance_PowerPerUnitAreaUnitWl/(2*pi);
 ```
