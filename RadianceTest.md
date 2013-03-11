@@ -82,4 +82,4 @@ To put it another way, if we do this then I believe the following should be the 
 renderedIrradiance_PixelValue = GetTheValueOfAPixelInsideTheLambertianDiffuser();
 rendererRadiometricUnitFactor = radiance_PowerPerAreaSrUnitWl/renderedIrradiance_PixelValue;
 ```
-The rendered irradiance is in arbitrary units.  The corresponding radiance is in units of power/(area-sr-wl).  The `rendererRadiometricUnitFactor` brings the rendered image into physical radiance units.
+The rendered irradiance is in arbitrary units.  The corresponding radiance is in units of power/(area*sr*wl).  The `rendererRadiometricUnitFactor` brings the rendered image into physical radiance units.
