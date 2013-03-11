@@ -75,7 +75,7 @@ The light coming off the diffuser scatters over a hemisphere.  We want to know h
 radiance_PowerPerAreaSrUnitWl = irradiance_PowerPerUnitAreaUnitWl/(2*pi);
 ```
 
-What we want is to scale the rendered output image so that the number in the image within rendered Lambertian surface corresponds to that surface's radiance.  At least, that is what I currently think we want to do.  That way, if one simply displays the rendered image on a monitor, treating the numbers directly, the radiance coming off the monitor will exactly match those that we would have gotten were we standing and looking at the scene.
+What we want is to scale the rendered image so that the number in the image within rendered Lambertian surface corresponds to that surface's radiance.  At least, that is what I currently think we want to do.  That way, if one simply displays the rendered image on a monitor, treating the numbers directly, the radiance coming off the monitor will exactly match those that we would have gotten were we standing and looking at the scene.
 
 To put it another way, if we do this then I believe the following should be the case.  Suppose I took some physical scene and measured the the spectrum of the light coming off all of the light sources in physical units, say in `Watts/nanometer` for point sources and `Watts/meter^2-nanometer` for uniform area lights.  And then I measured the position, size and reflectance of every object in the scene, using meters as my unit of length.  Then I could render the scene, apply the computed scale factor, and display the result on the monitor.  What was coming off the monitor from any angular position should then be a metamer to what would have reached my eye from the same angular position in the original scene.
 ```
