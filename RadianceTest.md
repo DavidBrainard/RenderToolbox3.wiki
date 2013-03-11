@@ -48,8 +48,38 @@ We would like to know the specific radiometric units used by the renderers PBRT 
  
 A key fact we learned in this [[RadianceTest]] is that the output of both PBRT and Mitsuba behaves (as it should) like illuminance (units of Power per Unit Area) in the sensor plane, for an rather simple camera model, as long as pixel size and properties of the samplers/integrators are held fixed.  (See [[ScalingTest]] for information on how those factors affect the output; these are renderer dependent.)  We'll use the term "fixed camera properties" below to refer to the case where we hold all the camera, pixel size, and sampler/integrator properties fixed, as what we want to do here is figure out the radiometric units that go with such "fixed camera properties".
  
-For fixed camera properties, there is a one-to-one mapping between sensor illuminance and the radiance (Power Per Area Per Sr) of surfaces in the scene.  This means that for fixed camera properties, the radiance of surfaces in the scene is related to the image produced by the renderer by a single multiplicative scale factor. We'll call this factor the **rendererRadiometricUnitFactor**, and what we want to do here is figure out what that factor is.
+For fixed camera properties, there is a one-to-one mapping between sensor illuminance and the radiance (Power Per Area Per Sr) of surfaces in the scene.  This means that for fixed camera properties, the radiance of surfaces in the scene is related to the image produced by the renderer by a single multiplicative scale factor. We'll call this factor the `rendererRadiometricUnitFactor`, and what we want to do here is figure out what that factor is.
  
 The renderers are happy to spline input spectra to the wavelength sampling that they have been compiled to use, so the natural convention with respect to wavelength sampling is to treat light power as being in units of Power Per Wavelength Unit.  Typically we think in nm, but the renderers really don't care.  Note that this convention differs from the Psychtoolbox, which uses the convention that light power is in units of Power Per Wavelength Band. This difference will matter to us (a lot) when we convert images produced by RTB into (e.g.) XYZ or LMS images, as we will have to handle this convention switch properly in the code that integrates the output hyperspectral images against sensor sensitivities.  Basically, in the code that converts to XYZ or other sensor coordinates, we should multiply the answer we get by the delta wavelength sampling that the renderer is using.  We would typically omit that factor in a Psychtoolbox summation over wavelength when computing sensor responses.
  
-In this [[RadianceTest]], we render a reference condition we render a perfect Lambertion diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance doesn't matter, however.
+In this [[RadianceTest]], we render a reference condition that contains a perfect Lambertion diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance doesn't matter, however.
+
+To calculate the `rendererRadiometricUnitFactor`, we start with the power of the point light source in our rendered reference scene.  This is in units of Power Per Unit Wavelength.
+```
+pointSource_PowerPerUnitWavelength = 1;
+```
+
+We also need the distance from the point source to Lambertian diffuser.
+```
+distanceToPointSource = 100;
+```
+
+Now we can compute illuminance arriving at a unit area on the diffuser.  The light from the point source is spread out over an area equal to `4*pi*distanceToPointSource^2`, so the power per unit area on the diffuser is the point source power divided by this quantity.
+```
+unitAreaOnDiffuser = 1;
+irradiance_PowerPerUnitAreaUnitWl = pointSource_PowerPerUnitWavelength/(4*pi*(distanceToPointSource^2));
+```
+
+The light coming off the diffuser scatters over a hemisphere.  We want to know how much goes through one steradian.  At unit distance from the surface, the area of 1 sr is 1.  The area of a hemisphere at this same distance is 2*pi.  So the fraction of the `powerPerUnitArea` going through a steradian is `1/(2*pi)`.  This gives us the radiance that we expect from the surface rendered in the test scene.
+```
+radiance_PowerPerAreaSrUnitWl = irradiance_PowerPerUnitAreaUnitWl/(2*pi);
+```
+
+What we want is to scale the rendered output image so that the number in the image within rendered Lambertian surface corresponds to that surface's radiance.  At least, that is what I currently think we want to do.  That way, if one simply displays the rendered image on a monitor, treating the numbers directly, the radiance coming off the monitor will exactly match those that we would have gotten were we standing and looking at the scene.
+
+To put it another way, if we do this then I believe the following should be the case.  Suppose I took some physical scene and measured the the spectrum of the light coming off all of the light sources in physical units, say in `Watts/nm` for point sources and `Watts/m^2-nm` for uniform area lights.  And then I measured the position, size and reflectance of every object in the scene, using meters as my unit of length.  Then I could render the scene, apply the computed scale factor, and display the result on the monitor.  What was coming off the monitor from any angular position should then be a metamer to what would have reached my eye from the same angular position in the original scene.
+```
+renderedIrradiance_PixelValue = GetTheValueOfAPixelInsideTheLambertianDiffuser();
+rendererRadiometricUnitFactor = radiance_PowerPerAreaSrUnitWl/renderedIrradiance_PixelValue;
+```
+The rendered irradiance is in arbitrary units.  The corresponding radiance is in units of power/(area-sr-wl).  The `rendererRadiometricUnitFactor` brings the rendered image into physical radiance units.
