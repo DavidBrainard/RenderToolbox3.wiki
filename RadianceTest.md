@@ -50,7 +50,7 @@ A key fact we learned in this [[RadianceTest]] is that the output of both PBRT a
  
 For fixed camera properties, there is a one-to-one mapping between sensor illuminance and the radiance (Power per Area per Sr) of surfaces in the scene.  This means that for fixed camera properties, the radiance of surfaces in the scene is related to the image produced by the renderer by a single multiplicative scale factor. We'll call this factor the `rendererRadiometricUnitFactor`, and what we want to do here is figure out what that factor is.
  
-In this [[RadianceTest]], we render a reference condition that contains a perfect Lambertion diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance doesn't matter, however.
+In this [[RadianceTest]], we render a reference condition that contains a perfect Lambertion diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance and angle don't matter, however.
 
 To calculate the `rendererRadiometricUnitFactor`, we start with the power of the point light source in our rendered reference scene.  This is in units of Power per Unit Wavelength.
 ```
@@ -68,9 +68,9 @@ unitAreaOnDiffuser = 1;
 irradiance_PowerPerUnitAreaUnitWl = pointSource_PowerPerUnitWavelength/(4*pi*(distanceToPointSource^2));
 ```
 
-The light coming off the diffuser scatters over a hemisphere.  We want to know how much goes through one steradian.  At unit distance from the surface, the area of 1 sr is 1.  The area of a hemisphere at this same distance is `2*pi`.  So the fraction of the `powerPerUnitArea` going through a steradian is `1/(2*pi)`.  This gives us the radiance that we expect from the surface rendered in the test scene.
+The light coming off the diffuser scatters over a hemisphere.  We want to know how much goes through one steradian.  This involves integrating the light reflected from a Lambertian surface over the hemisphere.  For the derivation, see for example Wyszecki and Stiles, Colour Science, 2cd edition, pp. 273-274.  The key results is Equation 29(4.3.6), which gives that the irradiance coming off a Lambertian surface is pi times its radiance.
 ```
-radiance_PowerPerAreaSrUnitWl = irradiance_PowerPerUnitAreaUnitWl/(2*pi);
+radiance_PowerPerAreaSrUnitWl = irradiance_PowerPerUnitAreaUnitWl/pi;
 ```
 
 What we want is to scale the output image so that the number in the image within rendered Lambertian surface corresponds to that surface's radiance.  At least, that is what I currently think we want to do.  That way, if one simply displays the rendered image on a monitor, treating the numbers directly, the radiance coming off the monitor will exactly match what we would have gotten were we standing and looking at the scene.
