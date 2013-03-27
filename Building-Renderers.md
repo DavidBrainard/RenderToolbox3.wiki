@@ -2,7 +2,12 @@ RenderToolbox3 uses sampled spectra instead of RGB colors.  This improves render
 
 If you use OS X 10.6 or higher, you should be able to use pre-built renderers.  Here is [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and here is [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip).
 
-Or you can read on and try to build the renderers from source.
+Below, you can read an overview of building each renderer from source.
+
+You can also read our detailed descriptions of building renderers on a specific Linux system:
+  * [[Building PBRT on CentOS]]
+  * [[Building Mitsuba on CentOS]]
+These are somewhat gory because we were building the renderers without root privileges, on a CentOS system that has out of date RPM packages.
 
 ## PBRT
 [PBRT](http://www.pbrt.org/index.php) is a physically-based renderer.  By default, PBRT can't write multi-spectral outuput files, so RenderToolbox3 uses a special variation on PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  Thanks to Andy Lin and others at Stanford University for making pbrt-v2-spectral available.
