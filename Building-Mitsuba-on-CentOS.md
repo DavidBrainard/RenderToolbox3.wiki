@@ -165,7 +165,7 @@ Then we chose the Mitsuba build configuration for Linux and GCC:
 ```
 cp build/config-linux-gcc.py config.py
 ```
-Then we edited our chosen `config.py` to agree with RenderToolbos3 and all of the dependencies we built above:
+Then we edited our chosen `config.py` to agree with RenderToolbox3 and all of the dependencies we built above:
   * We defined the `SPECTRUM_SAMPLES` to be 31, to enable multi-spectral rendering.
   * We edited some existing lines of to use new values that agree with our custom dependencies.
   * We added several new "LIBDR" lines that define library search paths for our custom dependencies.
