@@ -121,7 +121,7 @@ ln -sf /home2/brainard/dependencies/collada-dom-2.3 /home2/brainard/dependencies
 ```
 
 ### GCC
-Most of the time, we used the default system installation of the [GNU Compiler Collection].  But it turned out that Mitsuba needed an updated version of GCC in order to build correctly.  We installed GCC 4.7.2 like so:
+Most of the time, we used the default system installation of the [GNU Compiler Collection](http://gcc.gnu.org/wiki/InstallingGCC).  But it turned out that Mitsuba needed an updated version of GCC in order to build correctly.  We installed GCC 4.7.2 like so:
 ```
 cd /home2/brainard/src
 wget 'http://ftp.gnu.org/gnu/gcc/gcc-4.7.2/gcc-4.7.2.tar.gz'
