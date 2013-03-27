@@ -4,6 +4,7 @@ For reference, here are the packages we would have installed or updated if we we
 ```
 sudo yum install/update mercurial gcc-c++ scons boost-devel qt4-devel OpenEXR-devel xerces-c-devel python-devel glew-devel libpng-devel libjpeg-devel collada-dom-devel eigen3-devel pcre-devel
 ```
+Most of these packages were present, but most of them were too old for Mitsuba version 0.4.4.
 
 Here are the extra steps we took to build Mitsuba and its dependencies.  These are specific to our situation, but we hope they will be helpful if you find yourself in a similar situation.
 
