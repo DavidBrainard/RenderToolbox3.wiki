@@ -168,7 +168,7 @@ cp build/config-linux-gcc.py config.py
 Then we edited our chosen `config.py` to agree with RenderToolbox3 and all of the dependencies we built above:
   * We defined the `SPECTRUM_SAMPLES` to be 31, to enable multi-spectral rendering.
   * We edited some existing lines of to use new values that agree with our custom dependencies.
-  * We added several new "LIBDIR" lines that define library search paths for our custom dependencies.
+  * We added several new `LIBDIR` lines that define library search paths for our custom dependencies.
 
 ```
 CXX            = '/home2/brainard/opt/gcc-4.7.2/bin/g++'
