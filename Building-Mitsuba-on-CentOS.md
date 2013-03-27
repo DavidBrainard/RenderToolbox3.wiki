@@ -154,7 +154,7 @@ Note that this took about an hour, even though we omitted many unneeded Qt compo
 #### Mitsuba
 Finally, we were able to install [Mitsuba](http://www.mitsuba-renderer.org/docs.html).  We had to reconfigure many parts of the Mitsuba build because we had so many custom-built dependencies.  Fortunately, the Mitsuba build scripts are pretty flexible.
 
-First, we got the Mitsuba source using [Mercurial](http://mercurial.selenic.com/):
+First, we got the Mitsuba version 0.4.4 source using [Mercurial](http://mercurial.selenic.com/):
 ```
 cd /home2/brainard/src
 hg clone https://www.mitsuba-renderer.org/hg/mitsuba mitsuba
