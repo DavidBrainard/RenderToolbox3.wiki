@@ -138,7 +138,7 @@ make install 2>&1 | tee log.install
 Note that this took a few hours to complete.
 
 #### Qt
-Mitsuba depends on the [Qt](http://qt-project.org/doc/qt-4.8/install-x11.html) framework.  We found that Mitsuba uses Qt features that were introduced in Qt version 4.5, so we had to install an updated version.  We installed Qt version 4.8.4 like so:
+Mitsuba depends on the [Qt](http://qt-project.org/doc/qt-4.8/install-x11.html) framework.  The Mitsuba build scripts explicitly check for Qt version 4.  We found that Mitsuba uses specific Qt features that were introduced in Qt version 4.5, so we had to install an updated version.  We installed Qt version 4.8.4 like so:
 ```
 cd /home2/brainard/src
 wget 'http://releases.qt-project.org/qt4/source/qt-everywhere-opensource-src-4.8.4.tar.gz'
