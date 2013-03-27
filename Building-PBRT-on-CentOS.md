@@ -1,4 +1,4 @@
-The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS](http://en.wikipedia.org/wiki/CentOS) Linux distribution.  We were able to build PBRT on Rhino, but it took some extra steps because we don't have root privileges on Rhino.  Instead of installing and updating PBRT's dependencies the normal way, with the [yum](http://en.wikipedia.org/wiki/Yellowdog_Updater,_Modified) package manager, we had to build them by hand.
+The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS](http://en.wikipedia.org/wiki/CentOS) version 5.9 Linux distribution.  We were able to build PBRT on Rhino, but it took some extra steps because we don't have root privileges on Rhino.  Instead of installing and updating PBRT's dependencies the normal way, with the [yum](http://en.wikipedia.org/wiki/Yellowdog_Updater,_Modified) package manager, we had to build them by hand.
 
 Here are the steps we took to build PBRT and its dependencies.  These are specific to our situation, but we hope they will be helpful if you find yourself in a similar situation.
 
