@@ -63,16 +63,16 @@ ln -s /home2/brainard/pbrt/bsdftest /home2/brainard/bin
 ```
 
 #### Test PBRT
-Now PBRT should be installed for us, in our `/home2/brainard` folder.  Before we can test PBRT, we need to set up the shell environment to locate PBRT and the GSL dependency that we just build:
+Before we could test PBRT, we had to set up the shell environment to locate the PBRT executable and the GSL library dependency:
 ```
 export PATH=/home2/brainard/bin:$PATH
 export LD_LIBRARY_PATH=/home2/brainard/dependencies/gsl/lib:$LD_LIBRARY_PATH
 ```
-Now we should be able to render one of the PBRT demo scenes:
+Now we were able to render one of the PBRT demo scenes:
 ```
 mkdir /home2/brainard/test
 cd /home2/brainard/test
 pbrt /home2/brainard/src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
 pbrt src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
 ```
-The resulting `metal.dat` should contain multi-spectral output data.  But it's not in a standard image file format, so we can't view it until we set up the rest or RenderToolbox3.
+pbrt-v2-spectral produces data files like `metal.dat`.  We would not be able to view the file until we set up the rest of RenderToolbox3.
