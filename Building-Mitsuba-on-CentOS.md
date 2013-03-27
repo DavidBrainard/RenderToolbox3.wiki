@@ -83,7 +83,7 @@ ln -s /home2/brainard/dependencies/glew-1.5.5 /home2/brainard/dependencies/glew
 ```
 
 #### NVIDIA CG Toolkit
-Mitsuba depends indirectly on the [NVIDIA CG Toolkit](https://developer.nvidia.com/cg-toolkit), via the COLLADA DOM dependency below.  The NVIDIA CG Toolkit might be unnecessary, depending on how COLLADA DOM is built.  Nevertheless, we installed a pre-built version of the NVIDIA CG Toolkit like so:
+Mitsuba depends indirectly on the [NVIDIA CG Toolkit](https://developer.nvidia.com/cg-toolkit), via the COLLADA DOM dependency below.  The CG Toolkit might be unnecessary, depending on how COLLADA DOM is built.  Nevertheless, we installed a pre-built version of the CG Toolkit like so:
 ```
 cd /home2/brainard/src
 wget 'http://developer.download.nvidia.com/cg/Cg_2.0/2.0.0012/Cg-2.0_Jan2008_x86_64.tar.gz'
