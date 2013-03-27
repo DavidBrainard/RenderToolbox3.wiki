@@ -9,70 +9,231 @@ Our general approach was to install things in the `/home2/brainard` folder that 
   * `/home2/brainard/bin` contains links to Mitsuba executables
   * `/home2/brainard/test` contains output data from testing Mitsuba
 
-#### Bison
-PBRT uses [Bison](http://www.gnu.org/software/bison/) to parse scene files.  We installed Bison like so:
+#### SCons
+Mitsuba uses the [SCons](http://www.scons.org/doc/0.98.5/HTML/scons-user/x166.html) build system, version 2.0 or later.  We installed Scons like so:
 ```
 cd /home2/brainard/src
-wget 'http://ftp.gnu.org/gnu/bison/bison-2.7.tar.gz'
-tar xzf bison-2.7.tar.gz
-cd bison-2.7
-./configure --prefix=/home2/brainard/dependencies/bison-2.7 2>&1 | tee log.configure
+wget 'http://sourceforge.net/projects/scons/files/scons/2.3.0/scons-2.3.0.tar.gz/download'
+tar xzf scons-2.3.0.tar.gz
+cd scons-2.3.0
+python setup.py build 2>&1 | tee log.build
+python setup.py install --home /home2/brainard/dependencies/scons-2.3.0 2>&1 | tee log.install
+ln -s /home2/brainard/dependencies/scons-2.3.0 /home2/brainard/dependencies/scons
+```
+Commands like `2>&1 | tee log.build` cause error messages and output messages to be saved in a log file. 
+
+#### Python
+SCons is a Python-based build system.  Building Mitsuba with SCons requires an updated Python version, such as [Python 2.7.3](http://www.python.org/download/releases/2.7.3/).
+
+Fortunately, we found Python 2.7.3 in an alternate location on our Rhino system:
+```
+/usr/global/python-2.7.3-intel/bin/python
+```
+
+It should also be straightforward to download and install Python with instructions like these from [Stack Overflow](http://stackoverflow.com/questions/6630873/how-to-download-python-from-command-line).
+
+#### Boost
+Mitsuba uses some of the [Boost](http://www.boost.org/doc/libs/1_53_0/doc/html/bbv2/installation.html) libraries.  Many Boost libraries are header-only and therefore easy to incorporate into a project.  Mitsuba also uses some Boost libraries that have to be compiled separately and linked.  We installed the necessary Boost libraries like so:
+```
+cd /home2/brainard/src
+wget 'http://sourceforge.net/projects/boost/files/boost/1.53.0/boost_1_53_0.tar.gz/download'
+tar xzf boost_1_53_0.tar.gz
+cd boost_1_53_0
+./bootstrap.sh --prefix=/home2/brainard/dependencies/boost_1_53_0 --with-libraries=thread,python,system,filesystem 2>&1 | tee log.bootstrap
+./b2 2>&1 | tee log.b2
+./b2 install 2>&1 | tee log.b2
+ln -s /home2/brainard/dependencies/boost_1_53_0/ /home2/brainard/dependencies/boost
+```
+
+#### Xerces
+Mitsuba depends on the [Xerces](http://xerces.apache.org/xerces-c/install-2.html#Unix) XML library.  We installed Xerces like so:
+```
+cd /home2/brainard/src
+wget 'http://mirror.reverse.net/pub/apache//xerces/c/3/sources/xerces-c-3.1.1.tar.gz'
+tar xzf xerces-c-3.1.1.tar.gz
+cd xerces-c-3.1.1
+./configure --prefix=/home2/brainard/dependencies/xerces-c-3.1.1 2>&1 | tee log.configure
+make 2>&1 | tee log.make
+make install 2>&1 | tee log.install
+ln -s /home2/brainard/dependencies/xerces-c-3.1.1 /home2/brainard/dependencies/xerces-c
+```
+
+#### Eigen
+Mitsuba depends on the [Eigen](http://eigen.tuxfamily.org/index.php?title=Main_Page) math library.  We installed the Eigen 3 headers like so:
+```
+cd /home2/brainard/src
+wget 'http://bitbucket.org/eigen/eigen/get/3.1.2.tar.gz'
+mv 3.1.2.tar.gz eigen-3.1.2.tar.gz
+tar xzf eigen-3.1.2.tar.gz
+cp -r eigen-eigen-5097c01bcdc4 /home2/brainard/dependencies/eigen-3.1.2
+ln -s /home2/brainard/dependencies/eigen-3.1.2 /home2/brainard/dependencies/eigen
+```
+
+#### GLEW
+Mitsuba depends on the [OpenGL Extension Wrangler Library](http://glew.sourceforge.net/install.html).  It also requires GLEW's "MX" support for multiple rendering contexts.  We build GLEW with MX support like so:
+```
+cd /home2/brainard/src
+wget 'http://sourceforge.net/projects/glew/files/glew/1.5.5/glew-1.5.5.tgz/download'
+tar xzf glew-1.5.5.tgz
+cd glew-1.5.5
+export GLEW_DEST=/home2/brainard/dependencies/glew-1.5.5
+make CFLAGS.EXTRA="-DGLEW_MX" LDFLAGS.GL="-lGLU -lGL -lXext -lX11" 2>&1 | tee log.make
+make install CFLAGS.EXTRA="-DGLEW_MX" LDFLAGS.GL="-lGLU -lGL -lXext -lX11" 2>&1 | tee log.install
+ln -s /home2/brainard/dependencies/glew-1.5.5 /home2/brainard/dependencies/glew
+```
+
+#### NVIDIA CG Toolkit
+Mitsuba depends indirectly on the [NVIDIA CG Toolkit](https://developer.nvidia.com/cg-toolkit), via the COLLADA DOM dependency below.  The NVIDIA CG Toolkit might be unnecessary, depending on how COLLADA DOM is built.  Nevertheless, we installed a pre-built version of the NVIDIA CG Toolkit like so:
+```
+cd /home2/brainard/src
+wget 'http://developer.download.nvidia.com/cg/Cg_2.0/2.0.0012/Cg-2.0_Jan2008_x86_64.tar.gz'
+tar xzf Cg-2.0_Jan2008_x86_64.tar.gz
+mv usr /home2/brainard/dependencies/Cg-2.0
+ln -s /home2/brainard/dependencies/Cg-2.0 /home2/brainard/dependencies/Cg
+```
+Note that the tar archive creates a folder called `usr`, which is not very descriptive.
+
+#### COLLADA DOM
+Mitsuba uses the [COLLADA DOM](http://collada.org/mediawiki/index.php/DOM_guide:_Setting_up) to parse Collada scene files and import them into its native scene file format.  Unfortunately, the COLLADA DOM build system is brittle and irritating.  By default, it tries to build products that we don't need, and this introduces unneeded dependencies and other headaches.  It is also difficult to reconfigure the build without editing the [Make](http://en.wikipedia.org/wiki/Make_%28software%29) files.
+
+First, we got the COLLADA DOM source:
+```
+cd /home2/brainard/src
+wget 'http://sourceforge.net/projects/collada-dom/files/Collada%20DOM/Collada%20DOM%202.3/collada-dom-2.3.tgz/download'
+tar xzf collada-dom-2.3.tgz
+cd collada-dom-2.3
+```
+Then we edited the Make file `dom/make/common.mk` to avoid some unneeded dependencies.  There should be a line that starts with `ccFlags :=` near the top of the file.  We changed to read:
+```
+ccFlags := -Wall -DNO_BOOST -DNO_ZAE
+```
+Then we proceeded to build the two COLLADA DOM components that Mitsuba needs.  This required some tiptoeing around the existing Make files.
+```
+cp Makefile.linux Makefile
+make os=linux project=minizip parser=libxml -C dom 2>&1 | tee log.build-minizip
+make os=linux project=dom parser=libxml -C dom 2>&1 | tee log.build-dom
+cd dom
+mkdir -p /home2/brainard/dependencies/collada-dom-2.3/include/colladadom
+mkdir -p /home2/brainard/dependencies/collada-dom-2.3/lib
+make install prefix=/home2/brainard/dependencies/collada-dom-2.3 2>&1 | tee log.install
+cp build/linux-1.4/libminizip.* /home2/brainard/dependencies/collada-dom-2.3/lib
+ln -sf /home2/brainard/dependencies/collada-dom-2.3 /home2/brainard/dependencies/collada-dom
+```
+
+### GCC
+All along, we used the default system installation of the [GNU Compiler Collection].  But it turned out that Mitsuba needed an updated version of GCC in order to build correctly.  We installed GCC 4.7.2 like so:
+```
+cd /home2/brainard/src
+wget 'http://ftp.gnu.org/gnu/gcc/gcc-4.7.2/gcc-4.7.2.tar.gz'
+tar xzf gcc-4.7.2.tar.gz
+cd gcc-4.7.2
+./contrib/download_prerequisites
+cd ..
+mkdir gcc-4.7.2-build
+cd gcc-4.7.2-build
+$PWD/../gcc-4.7.2/configure --prefix=/home2/brainard/opt/gcc-4.7.2
 make 2>&1 | tee log.build
 make install 2>&1 | tee log.install
-ln -s /home2/brainard/dependencies/bison-2.7/ /home2/brainard/dependencies/bison
 ```
-Commands like `2>&1 | tee log.build` cause error messages and output messages to be saved in a log file.
+Note that this took a few hours to complete.
 
-#### GSL
-PBRT depends on the [GNU Scientific Library](http://www.gnu.org/software/gsl/).  We installed GSL like so:
+#### Qt
+Mitsuba depends on the [Qt](http://qt-project.org/doc/qt-4.8/install-x11.html) framework.  We found that Mitsuba uses Qt features that were introduced in Qt version 4.5, so we had to install an updated version.  We installed Qt version 4.8.4 like so:
 ```
 cd /home2/brainard/src
-wget 'http://mirror.team-cymru.org/gnu/gsl/gsl-1.15.tar.gz'
-tar xzf gsl-1.15.tar.gz
-cd gsl-1.15
-./configure --prefix=/home2/brainard/dependencies/gsl-1.15 2>&1 | tee log.configure
-make 2>&1 | tee log.build
+wget 'http://releases.qt-project.org/qt4/source/qt-everywhere-opensource-src-4.8.4.tar.gz'
+tar xzf qt-everywhere-opensource-src-4.8.4.tar.gz
+cd qt-everywhere-opensource-src-4.8.4
+./configure -prefix /home2/brainard/dependencies/qt-4.8.4 -fast -no-webkit -release -nomake examples -nomake demos -no-declarative -nomake docs 2>&1 | tee log.configure
+make -j 4 2>&1 | tee log.make
 make install 2>&1 | tee log.install
-ln -s /home2/brainard/dependencies/gsl-1.15/ /home2/brainard/dependencies/gsl
+ln -s /home2/brainard/dependencies/qt-4.8.4 /home2/brainard/dependencies/qt
 ```
+Note that this took about an hour, even though we omitted many unneeded Qt components.
 
-#### GitHub SSH
-We used [git](http://git-scm.com/) to access the [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral) repository here at GitHub.  But the version of git on our Rhino system was not configured to use the HTTPS protocol that GitHub recommends.  Instead, we set up SSH access using GitHub instructions:
-  * [Generating SSH Keys](https://help.github.com/articles/generating-ssh-keys)
-  * [Fixing Permission Errors](https://help.github.com/articles/error-permission-denied-publickey)
+#### Mitsuba
+Finally we were able to install [Mitsuba](http://www.mitsuba-renderer.org/docs.html).  We had to reconfigure many parts of the Mitsuba build because of all our custom-built dependencies.  Fortunately, the Mitsuba build scripts are pretty flexible.
 
-#### PBRT
-RenderToolbox3 uses a modified version of PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  pbrt-v2-spectral is set up for multi-spectral rendering and can produce multi-spectral output data files.  We installed pbrt-v2-spectral like so:
+First, we got the Mitsuba source using [Mercurial](http://mercurial.selenic.com/):
 ```
 cd /home2/brainard/src
-git clone git@github.com:ydnality/pbrt-v2-spectral.git pbrt-v2-spectral
-cd pbrt-v2-spectral/src
-
-# the "realistic" camera seems to be broken the master branch, we don't need it
-rm cameras/realistic.h
-rm cameras/realistic.cpp
-
-export PATH=/home2/brainard/dependencies/bison/bin/:$PATH
-make HAVE_EXR=1 EXR_INCLUDES=-I/usr/include/OpenEXR/ EXR_LIBDIR="-L/usr/lib64 -L/home2/brainard/dependencies/gsl/lib/" 2>&1 | tee log.build
-mkdir /home2/brainard/pbrt
-cp bin/* /home2/brainard/pbrt
-ln -s /home2/brainard/pbrt/pbrt /home2/brainard/bin
-ln -s /home2/brainard/pbrt/exrdiff /home2/brainard/bin
-ln -s /home2/brainard/pbrt/exravg /home2/brainard/bin
-ln -s /home2/brainard/pbrt/bsdftest /home2/brainard/bin
+hg clone https://www.mitsuba-renderer.org/hg/mitsuba mitsuba
+cd mitsuba
+hg checkout v0.4.4
+cp build/config-linux-gcc.py config.py
 ```
+Then we chose a build configuration for Linux and GCC:
+```
+cp build/config-linux-gcc.py config.py
+```
+Then we edited our chosen `config.py` to agree with RenderToolbos3 and all of the dependencies we built above:
+  * We defined the `SPECTRUM_SAMPLES` to be 31, to enable multi-spectral rendering.
+  * We edited some existing lines of to use new values that agree with our custom dependencies.
+  * We added several new "LIBDR" lines that define library search paths for our custom dependencies.
+```
+CXX            = '/home2/brainard/opt/gcc-4.7.2/bin/g++'
+CC             = '/home2/brainard/opt/gcc-4.7.2/bin/gcc'
+CXXFLAGS       = [... '-DSPECTRUM_SAMPLES=31' ...]
+EIGENINCLUDE   = ['/home2/brainard/dependencies/eigen']
+XERCESINCLUDE  = ['/home2/brainard/dependencies/xerces-c/include']
+XERCESLIBDIR   = ['/home2/brainard/dependencies/xerces-c/lib']
+GLINCLUDE      = ['/home2/brainard/dependencies/glew/include']
+GLLIBDIR       = ['/home2/brainard/dependencies/glew/lib64']
+GLLIB          = ['GL', 'GLU', 'GLEW', 'X11']
+BOOSTINCLUDE   = ['/home2/brainard/dependencies/boost/include']
+BOOSTLIBDIR    = ['/home2/brainard/dependencies/boost/lib']
+COLLADAINCLUDE = ['/home2/brainard/dependencies/collada-dom/include/colladadom', '/home2/brainard/dependencies/collada-dom/include/colladadom/1.4']
+COLLADALIBDIR  = ['/home2/brainard/dependencies/collada-dom/lib']
+COLLADALIB     = ['collada14dom', 'xml2']
+```
+We also edited `include/mitsuba/core/spectrum.h` to customize the range of wavelengths used for multi-spectral rendering:
+```
+#define SPECTRUM_MIN_WAVELENGTH   395
+#define SPECTRUM_MAX_WAVELENGTH   705
+```
+Then we were able to build Mistuba with SCons and install it like so:
+```
+export PATH=/home2/brainard/dependencies/qt/bin:$PATH
+export PKG_CONFIG_PATH=/home2/brainard/dependencies/qt/lib/pkgconfig:$PKG_CONFIG_PATH
+/usr/global/python-2.7.3-intel/bin/python /home2/brainard/dependencies/scons/bin/scons -j 4 2>&1 | tee log.build
+mkdir /home2/brainard/mitsuba
+cp -r dist/* /home2/brainard/mitsuba
+ln -s /home2/brainard/mitsuba/mitsuba /home2/brainard/bin
+ln -s /home2/brainard/mitsuba/mtsimport /home2/brainard/bin
+ln -s /home2/brainard/mitsuba/mtssrv /home2/brainard/bin
+ln -s /home2/brainard/mitsuba/mtsutil /home2/brainard/bin
+ln -s /home2/brainard/mitsuba/mtsgui /home2/brainard/bin
+```
+Note that we had to specify environment variables with the paths to our custom-build Qt framework.
 
-#### Test PBRT
-Before we could test PBRT, we had to set up the shell environment to locate the PBRT executable and the GSL library dependency:
+#### Test Mitsuba
+Before we could test Mitsuba, we had to set up the shell environment to locate the Mitsuba executables and several library dependencies:
 ```
 export PATH=/home2/brainard/bin:$PATH
-export LD_LIBRARY_PATH=/home2/brainard/dependencies/gsl/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/opt/gcc-4.7.2/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/opt/gcc-4.7.2/lib64:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/dependencies/boost/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/dependencies/xerces-c/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/dependencies/glew/lib64:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/dependencies/collada-dom/lib:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/mitsuba:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/home2/brainard/mitsuba/plugins:$LD_LIBRARY_PATH
 ```
-Now we were able to render one of the PBRT demo scenes:
+Now we were able to render one of the Mitsuba demo scenes:
 ```
 mkdir /home2/brainard/test
 cd /home2/brainard/test
-pbrt /home2/brainard/src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
-pbrt src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
+wget 'http://www.mitsuba-renderer.org/scenes/cbox.zip'
+unzip cbox.zip
+cd cbox
+mitsuba cbox.xml
 ```
-pbrt-v2-spectral produces data files like `metal.dat`.  We would not be able to view the file until we set up the rest of RenderToolbox3.  See [[Installing RenderToolbox3]].
+We also tested Mitsuba's Collada scene file importer with one of the RenderToolbox3 example scenes:
+```
+cd /home2/brainard/test
+mtsimport -r 320x240 /home2/brainard/toolboxes/RenderToolbox3/ExampleScenes/CoordinatesTest/CoordinatesTest.dae CoordinatesTest.xml
+mitsuba CoordinatesTest.xml
+```
+Note that this produced many Mitsuba warnings about things like conservation of energy.  But it demonstrated that the Collada importer was working!
+
+To set up RenderToolbox3 and the example scenes, see [[Installing RenderToolbox3]].
