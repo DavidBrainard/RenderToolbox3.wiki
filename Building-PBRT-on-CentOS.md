@@ -75,4 +75,4 @@ cd /home2/brainard/test
 pbrt /home2/brainard/src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
 pbrt src/pbrt-v2-spectral/scenes/metal.pbrt --outfile metal.dat
 ```
-pbrt-v2-spectral produces data files like `metal.dat`.  We would not be able to view the file until we [set up the rest of RenderToolbox3.  See [[Installing RenderToolbox3]].
+pbrt-v2-spectral produces data files like `metal.dat`.  We would not be able to view the file until we set up the rest of RenderToolbox3.  See [[Installing RenderToolbox3]].
