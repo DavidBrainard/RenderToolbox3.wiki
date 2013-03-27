@@ -160,7 +160,6 @@ cd /home2/brainard/src
 hg clone https://www.mitsuba-renderer.org/hg/mitsuba mitsuba
 cd mitsuba
 hg checkout v0.4.4
-cp build/config-linux-gcc.py config.py
 ```
 Then we chose a build configuration for Linux and GCC:
 ```
