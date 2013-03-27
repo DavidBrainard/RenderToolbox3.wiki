@@ -161,7 +161,7 @@ hg clone https://www.mitsuba-renderer.org/hg/mitsuba mitsuba
 cd mitsuba
 hg checkout v0.4.4
 ```
-Then we chose a build configuration for Linux and GCC:
+Then we chose the Mitsuba build configuration for Linux and GCC:
 ```
 cp build/config-linux-gcc.py config.py
 ```
