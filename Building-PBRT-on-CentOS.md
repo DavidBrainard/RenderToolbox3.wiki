@@ -1,12 +1,13 @@
-The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS](http://en.wikipedia.org/wiki/CentOS) Linux distribution.  We were able to build PBRT on Rhino, but it took some extra steps because we don't have root privileges on Rhino, which means we can't install and update RPM packages normally.
+The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS](http://en.wikipedia.org/wiki/CentOS) Linux distribution.  We were able to build PBRT on Rhino, but it took some extra steps because we don't have root privileges on Rhino.  Instead of installing PBRT's dependencies the normal way, with the [yum](http://en.wikipedia.org/wiki/Yellowdog_Updater,_Modified) package manager, we had to build them by hand.
 
 Here are the steps we took to build PBRT and its dependencies.  These are specific to our situation, but we hope they will be helpful if you find yourself in a similar situation.
 
-The general approach is to install things in the `/home2/brainard` folder that we have access to.  In particular:
-  * `/home2/brainard/src` will contain source code that we download
-  * `/home2/brainard/dependencies` will contain PBRT dependencies
-  * `/home2/brainard/pbrt` will contain PBRT itself
-  * `/home2/brainard/bin` will contain links to PBRT executables
+Our general approach was to install things in the `/home2/brainard` folder that we have access to.  In particular:
+  * `/home2/brainard/src` contains source code that we downloaded
+  * `/home2/brainard/dependencies` contains PBRT dependencies that we built
+  * `/home2/brainard/pbrt` contains PBRT that we built
+  * `/home2/brainard/bin` contains links to PBRT executables
+  * `/home2/brainard/test` contains output data from testing PBRT
 
 #### Bison
 PBRT uses [Bison](http://www.gnu.org/software/bison/) to parse scene files.  We installed Bison like so:
