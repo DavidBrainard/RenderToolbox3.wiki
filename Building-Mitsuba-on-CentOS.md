@@ -107,7 +107,7 @@ Then we edited the Make file `dom/make/common.mk` to avoid some unneeded depende
 ```
 ccFlags := -Wall -DNO_BOOST -DNO_ZAE
 ```
-Then we proceeded to build the two COLLADA DOM components that Mitsuba needs.  This required some tiptoeing around the existing Make files.
+Then we proceeded to build the 2 COLLADA DOM components that Mitsuba needs: `minizip` and `dom`.  This required some tiptoeing around the existing Make files.
 ```
 cp Makefile.linux Makefile
 make os=linux project=minizip parser=libxml -C dom 2>&1 | tee log.build-minizip
