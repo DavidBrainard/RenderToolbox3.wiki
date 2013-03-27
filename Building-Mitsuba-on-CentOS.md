@@ -170,6 +170,7 @@ Then we edited our chosen `config.py` to agree with RenderToolbos3 and all of th
   * We defined the `SPECTRUM_SAMPLES` to be 31, to enable multi-spectral rendering.
   * We edited some existing lines of to use new values that agree with our custom dependencies.
   * We added several new "LIBDR" lines that define library search paths for our custom dependencies.
+
 ```
 CXX            = '/home2/brainard/opt/gcc-4.7.2/bin/g++'
 CC             = '/home2/brainard/opt/gcc-4.7.2/bin/gcc'
