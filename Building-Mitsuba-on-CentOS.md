@@ -1,6 +1,11 @@
-The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS](http://en.wikipedia.org/wiki/CentOS) Linux distribution.  We were able to build Mitsuba on Rhino, but it took some extra steps because we don't have root privileges on Rhino.  Instead of installing and updating Mitsuba's dependencies the normal way, with the [yum](http://en.wikipedia.org/wiki/Yellowdog_Updater,_Modified) package manager, we had to build them by hand.
+The RenderToolbox3 team has access to a computing cluster called Rhino, which is based on the [CentOS] (http://en.wikipedia.org/wiki/CentOS) version 5.9 Linux distribution.  We were able to build Mitsuba on Rhino, but it took some extra steps because we don't have root privileges on Rhino.  Instead of installing and updating Mitsuba's dependencies the normal way, with the [yum](http://en.wikipedia.org/wiki/Yellowdog_Updater,_Modified) package manager, we had to build them by hand.
 
-Here are the steps we took to build Mitsuba and its dependencies.  These are specific to our situation, but we hope they will be helpful if you find yourself in a similar situation.
+For reference, here are the packages we would have installed or updated if we were building Mitsuba the normal way:
+```
+sudo yum install/update mercurial gcc-c++ scons boost-devel qt4-devel OpenEXR-devel xerces-c-devel python-devel glew-devel libpng-devel libjpeg-devel collada-dom-devel eigen3-devel pcre-devel
+```
+
+Here are the extra steps we took to build Mitsuba and its dependencies.  These are specific to our situation, but we hope they will be helpful if you find yourself in a similar situation.
 
 Our general approach was to install things in the `/home2/brainard` folder that we have access to.  In particular:
   * `/home2/brainard/src` contains source code that we downloaded
