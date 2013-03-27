@@ -42,7 +42,7 @@ We used [git](http://git-scm.com/) to access the [pbrt-v2-spectral](https://gith
   * [Fixing Permission Errors](https://help.github.com/articles/error-permission-denied-publickey)
 
 #### PBRT
-We use a modified version of PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  pbrt-v2-spectral is set up for multi-spectral rendering and can produce multi-spectral output data files.  We installed pbrt-v2-spectral like so:
+RenderToolbox3 uses a modified version of PBRT called [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral).  pbrt-v2-spectral is set up for multi-spectral rendering and can produce multi-spectral output data files.  We installed pbrt-v2-spectral like so:
 ```
 cd /home2/brainard/src
 git clone git@github.com:ydnality/pbrt-v2-spectral.git pbrt-v2-spectral
