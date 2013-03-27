@@ -152,7 +152,7 @@ ln -s /home2/brainard/dependencies/qt-4.8.4 /home2/brainard/dependencies/qt
 Note that this took about an hour, even though we omitted many unneeded Qt components.
 
 #### Mitsuba
-Finally we were able to install [Mitsuba](http://www.mitsuba-renderer.org/docs.html).  We had to reconfigure many parts of the Mitsuba build because of all our custom-built dependencies.  Fortunately, the Mitsuba build scripts are pretty flexible.
+Finally, we were able to install [Mitsuba](http://www.mitsuba-renderer.org/docs.html).  We had to reconfigure many parts of the Mitsuba build because we had so many custom-built dependencies.  Fortunately, the Mitsuba build scripts are pretty flexible.
 
 First, we got the Mitsuba source using [Mercurial](http://mercurial.selenic.com/):
 ```
