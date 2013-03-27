@@ -37,7 +37,7 @@ ln -s /home2/brainard/dependencies/gsl-1.15/ /home2/brainard/dependencies/gsl
 ```
 
 #### GitHub SSH
-We use [git](http://git-scm.com/) to access the [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral) repository here at GitHub.  But the version of git on our Rhino system was not configured to use the HTTPS protocol that GitHub recommends.  Instead, we set up SSH access using GitHub instructions:
+We used [git](http://git-scm.com/) to access the [pbrt-v2-spectral](https://github.com/ydnality/pbrt-v2-spectral) repository here at GitHub.  But the version of git on our Rhino system was not configured to use the HTTPS protocol that GitHub recommends.  Instead, we set up SSH access using GitHub instructions:
   * [Generating SSH Keys]](https://help.github.com/articles/generating-ssh-keys)
   * [Fixing Permission Errors]](https://help.github.com/articles/error-permission-denied-publickey)
 
