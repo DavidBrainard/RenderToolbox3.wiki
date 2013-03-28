@@ -61,13 +61,21 @@ InitializeRenderToolbox(true);
 ```
 The `true` argument causes preferences entries to be created from scratch.
 
-Then modify the preferences based on where you installed the renderers:
+Then modify the preferences based on where you installed the renderers.  On OS X, you should set values like these:
 ```
-setpref('PBRT', 'executable', path-to-PBRT)
+setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
 setpref('Mitsuba', 'app', path-to-Mitsuba)
 ```
 
-If you are using a renderer compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
+On Linux (and probably Windows?) you should set values like these:
+```
+setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
+setpref('Mitsuba', 'app', '')
+setpref('Mitsuba', 'executable', fullfile(path-to-Mitsuba, 'mitsuba'))
+setpref('Mitsuba', 'importer', fullfile(path-to-Mitsuba, 'mtsimport'))
+```
+
+If you are using a version of PBRT compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
 
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
