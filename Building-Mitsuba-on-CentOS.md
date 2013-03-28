@@ -223,7 +223,6 @@ export LD_LIBRARY_PATH=/home2/brainard/dependencies/xerces-c/lib:$LD_LIBRARY_PAT
 export LD_LIBRARY_PATH=/home2/brainard/dependencies/glew/lib64:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/home2/brainard/dependencies/collada-dom/lib:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/home2/brainard/mitsuba:$LD_LIBRARY_PATH
-export LD_LIBRARY_PATH=/home2/brainard/mitsuba/plugins:$LD_LIBRARY_PATH
 ```
 Now we were able to render one of the Mitsuba demo scenes:
 ```
