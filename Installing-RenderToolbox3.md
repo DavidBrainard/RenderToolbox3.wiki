@@ -33,15 +33,6 @@ Psychtoolbox is a large project which includes several intricate mex-functions. 
 
 Remember where you put Psychtoolbox.  This will be your `path-to-Psychtoolbox`.
 
-##### Brainard Lab Toolbox
-RenderToolbox3 uses a few functions from [David Brainard's lab](http://color.psych.upenn.edu/lab/) at the [University of Pennsylvania](http://www.upenn.edu/).
-
-You can checkout the Brainard Lab toolbox with the version control tool [Subversion](http://subversion.apache.org/), aka svn.  From a terminal, you can type:
-```
-svn checkout https://platypus.psych.upenn.edu/repos/toolboxes/BrainardLabToolbox/trunk BrainardLabToolbox
-```
-This should create a new folder called "BrainardLabToolbox".  Remember where this is.  It will be your `path-to-BrainardLabToolbox`.
-
 ##### SphereRendererToolbox (optional)
 RenderTooblox3 contains an example scene called SimpleSphere, which uses the [SphereRendererToolbox](https://github.com/DavidBrainard/SphereRendererToolbox) to validate the output of other renderers.  You can find installation instructions at the [SphereRendererToolbox wiki](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).
 
@@ -52,7 +43,6 @@ Once you have the RenderToolbox3 Matlab code and all the required applications a
 RenderToolbox3 needs to find Matlab functions and data files, so add the following to your Matlab path, with subfolders:
 * `path-to-RenderToolbox3`
 * `path-to-Psychtoolbox`
-* `path-to-BrainardLabToolbox`
 
 From the Matlab desktop, try **File** -> **Set Path...** -> **Add with Subfolders...**
 
