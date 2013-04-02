@@ -1,4 +1,4 @@
-The MaterialSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene can be rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
+The MaterialSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene is rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
 
 This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
 
@@ -30,27 +30,22 @@ Read more below, about how each file contributes to the final montage.
 In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `MaterialSphere.dae`.  You should be able to explore the scene and each scene object.
 
 #### MakeMaterialSphere.m
-`MakeMaterialSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
+`MakeMaterialSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.  It also produces several sensor images, which are alternative representations of the multi-spectral renderings, based on arbitrary color matching functions. 
 
 Here is the full text, with comments:
 ```
 %% Render the MaterialSphere scene with 3 materials.
-
 clear;
 clc;
 
-%% Create new files in the same folder as these example files.
-working = fullfile(RenderToolboxRoot(), 'ExampleScenes', 'MaterialSphere');
-cd(working);
-
-%% Choose example files.
+%% Choose example files, make sure they're on the Matlab path.
+AddWorkingPath(mfilename('fullpath'));
 sceneFile = 'MaterialSphere.dae';
 conditionsFile = 'MaterialSphereConditions.txt';
 mappingsFile = 'MaterialSphereMappings.txt';
 
 %% Choose batch renderer options.
-
-% which materials to use, [] means all 3
+% which materials to use, [] means all
 hints.whichConditions = [];
 
 % pixel size of each rendering
@@ -58,11 +53,24 @@ hints.imageWidth = 200;
 hints.imageHeight = 160;
 
 % automatically clean up batch renderer intermediate files?
-hints.isDeleteIntermediates = true;
+hints.isDeleteTemp = false;
 
-% put multi-spectral renderings in a subfolder
-batchOutputs = fullfile(working, 'outputs');
-hints.outputFolder = batchOutputs;
+%% Choose some color matching functions to make sensor images.
+% choose several Pyschtoolbox matching functions
+%   these are the names of Pyschtoolbox colorimetric .mat files
+matchFuncs = {'T_xyz1931.mat', 'T_cones_smj', 'T_rods'};
+
+% invent a new matching function that extracts a narrow wavelength band
+bandName = 'narrow-band-matching';
+nBands = 81;
+bandSampling = [380 5 nBands];
+bandFunction = zeros(1, nBands);
+bandFunction(round(nBands/2)) = 1;
+
+% choose the invented matching function, along with descriptive metadata
+matchFuncs{4} = bandFunction;
+matchSampling{4} = bandSampling;
+matchNames{4} = bandName;
 
 %% Render with Mitsuba and PBRT.
 
@@ -70,7 +78,7 @@ hints.outputFolder = batchOutputs;
 toneMapFactor = 100;
 isScaleGamma = true;
 
-% make a montage with each renderer
+% make a montage and sensor images with each renderer
 for renderer = {'Mitsuba', 'PBRT'}
     
     % choose one renderer
@@ -79,20 +87,18 @@ for renderer = {'Mitsuba', 'PBRT'}
     % make 3 multi-spectral renderings, saved in .mat files
     outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
     
-    % condense multi-spectral renderings into one sRGB montage,
-    %   saved in a .tiff file
-    montageName = sprintf('%s (%s)', 'MaterialSphere', hints.renderer);
-    montageFile = [montageName '.tiff'];
+    % condense multi-spectral renderings into one sRGB montage
+    montageName = sprintf('MaterialSphere (%s)', hints.renderer);
+    montageFile = [montageName '.png'];
     [SRGBMontage, XYZMontage] = ...
-        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma);
+        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma, hints);
     
     % display the sRGB montage
     ShowXYZAndSRGB([], SRGBMontage, montageName);
-end
-
-% automatically clean up multi-spectral renderings?
-if hints.isDeleteIntermediates
-    rmdir(batchOutputs, 's')
+    
+    % make some sensor images, in addition to the sRGB montage
+    sensorImages = MakeSensorImages( ...
+        outFiles, matchFuncs, matchSampling, matchNames, hints);
 end
 ```
 
