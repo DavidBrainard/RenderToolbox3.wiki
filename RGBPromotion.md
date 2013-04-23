@@ -31,3 +31,8 @@ The script `MakeRGBPromotionFigure.m` produces a summary of RGB promotion result
 ```
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RGBPromotion/RGBPromotionFigure.png]]
+
+Figures in the top row show results obtained using the a CIE daylight spectrum correlated to 4000K (labeled "CIE-day-4000").  Figures in the bottom row show results obtained using the a CIE daylight spectrum correlated to 10000K (labeled "CIE-day-10000").
+
+Figures on the left show results for an original RGB reflectance that is red-looking (titled "RGB=[0.8 0.1 0.4]", with red point markers).  Figures on the right show results for an original RGB reflectance that is gray-looking (titled "RGB=[0.5 0.5 0.5]", with gray point markers).
+
