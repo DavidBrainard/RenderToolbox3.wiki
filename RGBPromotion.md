@@ -1,4 +1,4 @@
-The RGBPromotion scene exposes the algorithms that renderers use to "promote" RGB reflectances to full-fledged spectral representations and checks the promoted spectral for sanity.
+The RGBPromotion scene exposes the algorithms that renderers use to "promote" RGB reflectances to full-fledged spectral representations, and checks the promoted spectra for sanity.
 
 #### Description
 Uses the PromoteRGBReflectance() utility which is located here:
