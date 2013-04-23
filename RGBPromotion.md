@@ -1,7 +1,7 @@
 The RGBPromotion scene exposes the algorithms that renderers use to "promote" RGB reflectances to internal spectral representations, and checks the promoted spectra for sanity.
 
 #### Description
-The RGBPromotion example scene is based on the PromoteRGBReflectance() utility, which render a matte reflector with a given RGB reflectance, under an arbitrary illuminant.  The PromoteRGBReflectance() utility us located here:
+The RGBPromotion example scene is based on the PromoteRGBReflectance() utility, which renders a matte reflector with a given RGB reflectance, under an arbitrary illuminant.  The PromoteRGBReflectance() utility us located here:
 ```
 (path-to-RenderToolbox3)/Utilities/SpectralPromotion/PromoteRGBReflectance.m
 ```
