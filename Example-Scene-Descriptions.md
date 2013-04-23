@@ -10,6 +10,7 @@ Here are descriptions for all the scenes that work:
  * [[Interreflection]]
  * [[MaterialSphere]]
  * [[RadianceTest]]
+ * [[RGBPromotion]]
  * [[ScalingTest]]
  * [[SimpleSphere]]
  * [[SimpleSquare]]
