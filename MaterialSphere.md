@@ -18,7 +18,7 @@ The script `MakeMaterialSphere.m` produced the images above.  It is located at h
 ```
 
 #### Bump Map Variant
-MaterialSphereBumps is a variant of the MaterialSphere scene that adds bumps to the sphere.  The bumps are taken from an image of the earth and applied to the sphere as a [bump map](https://en.wikipedia.org/wiki/Bump_mapping).
+MaterialSphereBumps is a variant of the MaterialSphere scene that adds bumps to the sphere.  The bumps are taken from an image of the earth and applied to the sphere as a [bump map](https://en.wikipedia.org/wiki/Bump_mapping).  Note that PBRT and Mitsuba seem to treat bump maps differently, so their bumps are not the same size and shape.
 
 The script `MakeMaterialSphereBumps.m` produces the variant images below.
 
