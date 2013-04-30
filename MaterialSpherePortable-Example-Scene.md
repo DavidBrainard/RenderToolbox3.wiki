@@ -15,7 +15,7 @@ Like MaterialSphere, MaterialSpherePortable uses 4 basic files:
 Most of these files behave the same way as they do in the original MaterialSphere scene.  Read below for how `MakeMaterialSpherePortable.m` separates scene file generation from rendering.  In particular, `MakeMaterialSpherePortable.m` must deal with auxiliary files like spectrum definitions and image files, that the 4 basic files refer to.
 
 #### MakeMaterialSpherePortable.m
-`MakeMaterialSpherePortable.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, generates scene files, and invokes PBRT and Mitsuba.  Although all of these steps occur in one file, the scene file generation and rendering could be performed on separate machines.
+`MakeMaterialSpherePortable.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, generates scene files, and invokes PBRT and Mitsuba.  Although all of these steps appear in one file, the scene file generation and rendering could be performed on separate machines.
 
 Here is the full text, with comments:
 ```
