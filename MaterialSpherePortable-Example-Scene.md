@@ -1,6 +1,4 @@
-The MaterialSpherePortable example scene is a variation on the [[MaterialSphere Example Scene]].  It renders the scene in a way that separates scene file generation from rendering.  That way, scene files could be generated on one machine, and rendered on another.
-
-This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
+The MaterialSpherePortable example scene is a variation on the [[MaterialSphere Example Scene]].  It renders the scene in a way that separates scene file generation from rendering.  That way, scene files could be generated on one machine, and rendered on another.  This might be useful if, for example, one machine is convenient to work, while another machine is fast and powerful.
 
 The scene file and example code are located in the RenderToolbox3 repository at:
 ```
@@ -43,7 +41,7 @@ hints.imageHeight = 160;
 hints.isAbsoluteResourcePaths = false;
 
 %% Create scene files for Mistuba and PBRT.
-%   this coould happen on "machine A"
+%   this could happen on "machine A"
 startFolder = pwd();
 for renderer = {'Mitsuba', 'PBRT'}
     % choose one renderer
@@ -84,4 +82,8 @@ end
 
 cd(startFolder);
 ```
-TODO: more explanation of auxiliary files.
+Note the section labeled `Create scene files for Mistuba and PBRT.`.  This code produces new scene files for the 3 Material sphere conditions.  It copies these files to a custom folder called 'outputFolder'.  It also copies several auxiliary files to the same folder, such as geometry files created by the renderer Collada importers, spectrum files that define sphere surface reflctances, and an image file used to create a bump map on the surface of the sphere.  Spectrum and image files are located using the Matlab path on the local machine, which we might call "machine A".  The new scene files will refer to these files using only their names, with no path information.
+
+All of the files in the 'outputFolder' could be copied to a new machine, which we might call "machine B".
+
+Machine B could execute the next section of code, labeled `Render with Mitsuba and PBRT.`.  This code picks out scene files from the specified `outputFolder`, which would have been copied from "machine A".  The scene files will refer to the auxiliary geometry, spectrum, and image files located in that folder.  In order for the renderers to locate these auxiliary files during rendering, the script must change directory to the copied `outputFolder`.  Then it can render the MaterialSphere scene files and produce montages similar to the [[MaterialSphere Example Scene]] montages.
