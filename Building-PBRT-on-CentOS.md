@@ -56,10 +56,10 @@ export PATH=/home2/brainard/dependencies/bison/bin/:$PATH
 make HAVE_EXR=1 EXR_INCLUDES=-I/usr/include/OpenEXR/ EXR_LIBDIR="-L/usr/lib64 -L/home2/brainard/dependencies/gsl/lib/" 2>&1 | tee log.build
 mkdir /home2/brainard/pbrt
 cp bin/* /home2/brainard/pbrt
-ln -s /home2/brainard/pbrt/pbrt /home2/brainard/bin
-ln -s /home2/brainard/pbrt/exrdiff /home2/brainard/bin
-ln -s /home2/brainard/pbrt/exravg /home2/brainard/bin
-ln -s /home2/brainard/pbrt/bsdftest /home2/brainard/bin
+ln -sf /home2/brainard/pbrt/pbrt /home2/brainard/bin
+ln -sf /home2/brainard/pbrt/exrdiff /home2/brainard/bin
+ln -sf /home2/brainard/pbrt/exravg /home2/brainard/bin
+ln -sf /home2/brainard/pbrt/bsdftest /home2/brainard/bin
 ```
 
 #### Test PBRT
