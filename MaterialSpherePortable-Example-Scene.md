@@ -9,7 +9,7 @@ The scene file and example code are located in the RenderToolbox3 repository at:
 Like MaterialSphere, MaterialSpherePortable uses 4 basic files:
 * `MaterialSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
 * `MakeMaterialSpherePortable.m` is the Matlab script that generates renderings and the final montage.
-* `MaterialSphereBumpsMappings.txt` introduces bump maps to the basic MaterialSphere scene.
+* `MaterialSphereBumpsMappings.txt` introduces custom materials and a bump map to the basic MaterialSphere scene.
 * `MaterialSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
 
 Most of these files behave the same way as they do in the original MaterialSphere scene.  Read below for how `MakeMaterialSpherePortable.m` separates scene file generation from rendering.  In particular, `MakeMaterialSpherePortable.m` must deal with auxiliary files like spectrum definitions and image files, that the 4 basic files refer to.
