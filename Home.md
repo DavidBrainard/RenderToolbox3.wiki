@@ -11,6 +11,7 @@ Here are some pages about example scenes:
 * [[ColorChecker Dragon Example Scene]] (includes annotated RenderToolbox3 code)
 * [[Interior Example Scene]] (includes Blender tips)
 * [[Dice Example Scene]] (includes Blender tips and textures)
+* [[Generate and RenderAllExampleSceneFiles]] (includes annotated RenderToolbox3 code)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
