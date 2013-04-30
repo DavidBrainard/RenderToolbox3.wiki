@@ -16,3 +16,16 @@ The script `MakeMaterialSphere.m` produced the images above.  It is located at h
 ```
 (path-to-RenderToolbox3)/ExampleScenes/MaterialSphere/MakeMaterialSphere.m
 ```
+
+#### Bump Map Variant
+MaterialSphereBumps is a variant of the MaterialSphere scene that adds bumps to the sphere.  The bumps are taken from an image of the earth and applied to the sphere as a [bump map](https://en.wikipedia.org/wiki/Bump_mapping).
+
+The script `MakeMaterialSphereBumps.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphereBumps%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphereBumps%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
