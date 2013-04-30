@@ -34,18 +34,19 @@ The script `MakeRGBPromotionFigure.m` produces a summary of RGB promotion result
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RGBPromotion/RGBPromotionFigure.png]]
 
-There are 8 plots, organized into 4 pairs. 
+Each row contains results for a different condition, with a different initial RGB value:
+ * the "irregular" RGB has all different red, green, and blue components, and none zero or saturated.
+ * the "red" RGB has only saturated red.
+ * the "green" RGB has only saturated green.
+ * the "blue" RGB has only saturated blue.
+ * the "white" RGB has all components saturated.
+ * the "sum" condition shows the sum of results from the "red" "green", and "blue" conditions.
+ * the "gray" condition has all components at half maximum.
 
-Plots in the left half of the figure show results for an original RGB reflectance that is red-looking (titled "RGB=[0.8 0.1 0.4]", with red point markers).  Plots in the right half show results for an original RGB reflectance that is gray-looking (titled "RGB=[0.5 0.5 0.5]", with gray point markers).
-
-Plots in the top row show results obtained using the a CIE daylight illuminant spectrum correlated to 4000K (labeled "CIE-day-4000").  Plots in the bottom row show results obtained using the a CIE daylight illuminant spectrum correlated to 10000K (labeled "CIE-day-10000").
+Plots in the two left-hand columns show results obtained using the a CIE daylight illuminant spectrum correlated to 4000K (labeled "CIE-day-4000").  Plots in the two right-hand columns show results obtained using the a CIE daylight illuminant spectrum correlated to 10000K (labeled "CIE-day-10000").
 
 Plots come in pairs.  Within each pair, the left plot shows RGB reflectances, with "R" (red), "G" (green), and "B" (blue) components separated.  Components for original RGB reflectances use "X" and "O" markers for Mitsuba and PBRT, respectively.  Since the original RGB reflectances are the same for both renderers, the "X" markers always fill in the "O" markers.
 
-Components for down-converted RGB reflectances based on CIE XYZ 1931 matching functions use "+" and "[]" markers for Mitsuba and PBRT, respectively.  These components differ from the original RGB components.  Nevertheless, Mitsuba and PBRT generally agree, so the "+" markers generally fill in the "[]" markers.
+Components for down-converted RGB reflectances based on CIE XYZ 1931 matching functions use "+" and "[]" markers for Mitsuba and PBRT, respectively.  These components may differ from the original RGB components.  Nevertheless, Mitsuba and PBRT generally agree, so the "+" markers generally fill in the "[]" markers.
 
 Within each pair of plots, the right plot shows "promoted" spectra, which are defined for wavelengths in the range 400-700nm. Components for "promoted" spectra use "X" and "O" markers for Mitsuba and PBRT, respectively.  Mitsuba and PBRT generally agree, so the "X" markers generally fill in the "O" markers.  The promoted spectra generally have the same shape as the original RGB reflectances.
-
-For visual comparison:
- * all RGB and spectrum values are normalized by maximum value
- * spectrum wavelengths are plotted in reverse order, the same order as RGB components
