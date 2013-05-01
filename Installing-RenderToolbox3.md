@@ -64,7 +64,7 @@ The `true` argument causes preferences entries to be created from scratch.
 Then modify the preferences based on where you installed the renderers.  On OS X, you should set values like these:
 ```
 setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
-setpref('Mitsuba', 'app', path-to-Mitsuba)
+setpref('Mitsuba', 'app', fullfile(path-to-Mitsuba, 'Mitsuba.app'))
 ```
 
 On Linux (and probably Windows?) you should set values like these:
