@@ -1,4 +1,4 @@
-The Dragon example scene contains a dragon model in the corner of a room, illuminated with 3 directional lights.  The ColorChecker version of the scene uses 24 sampled spectra to render the dragon in 24 colors.  The final 4x6 montage of 24 dragons resembles a standard ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) chart.
+The Dragon example scene contains a dragon model in the corner of a room, illuminated with 2 area lights.  The ColorChecker version of the scene uses 24 sampled spectra to render the dragon in 24 colors.  The final 4x6 montage of 24 dragons resembles a standard ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) chart.
 
 This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
 
