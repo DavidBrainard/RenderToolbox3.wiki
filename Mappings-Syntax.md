@@ -62,30 +62,35 @@ Configurations should be followed by an `operator` and a `value`.
 ##### PBRT Scene Target Example
 Inside a `PBRT` block, scene targets may use `category`, `property`, and `type` names that only PBRT knows about.  For example, these scene targets would declare and configure a new PBRT material:
 ```
-myMaterial:Material:plastic
-myMaterial:roughness.float = 0.2
+PBRT {
+    myMaterial:Material:plastic
+    myMaterial:roughness.float = 0.2
+}
 ```
 The words `Material`, `plastic`, `roughness`, and `float` are all native to PBRT's scene file format.
 
 ##### Mitsuba Scene Target Example
 Likewise, inside a `Mitsuba` block, scene targets may use `category`, `property`, and `type` names that only Mitsuba knows about.  For example, these scene targets would declare and configure a new Mitsuba light source:
 ```
-myLight:emitter:directional
-myLight:irradiance.spectrum = mySpectrum.spd
+Mitsuba {
+    myLight:emitter:directional
+    myLight:irradiance.spectrum = mySpectrum.spd
+}
 ```
 The words `emitter`, `directional`, `irradiance`, and `spectrum` are all native to Mitsuba's scene file format.
 
 ##### Generic Scene Target Example
 Inside a `Generic` block, scene targets must use `category`, `property`, and `type` names that are defined in RenderToolbox3's  [[Generic Scene Elements]].  For example, these scene targets would declare and configure a new material and light source, for use with either renderer:
 ```
-% a generic anisotropic Ward material
-myMaterial:material:anisoward
-myMaterial:alphaU.float = 0.1
+Generic {
+    % a generic anisotropic Ward material
+    myMaterial:material:anisoward
+    myMaterial:alphaU.float = 0.1
 
-% a generic directional light
-myLight:light:directional
-myLight:intensity.spectrum = mySpectrum.spd
-
+    % a generic directional light
+    myLight:light:directional
+    myLight:intensity.spectrum = mySpectrum.spd
+}
 ```
 The words `material`, `anisoward`, `alphaU`, and `float` are all defined as part of the RenderToolbox3 generic Ward material.
 
