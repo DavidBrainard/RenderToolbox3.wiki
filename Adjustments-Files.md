@@ -17,7 +17,7 @@ Read on to learn about how adjustments work, behind the scenes.
 #### Unique Identifiers
 Adjustments can replace or modify scene elements, based on unique identifiers.  Unique identifiers start life in modeling applications like Blender, where users can assign an arbitrary names to scene objects.  These are saved in the Collada scene file as XML `id` attributes that contain object names, plus descriptive suffixes like "-material" or "-light".
 
-Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element is replaced or modified depends on the adjustments syntax, which is different for PBRT and Mitsuba.
+Adjustments also use `id` attributes.  These allow adjustments and scene elements to be matched up, and the scene elements to be replaced or modified.  Whether a scene element, or part of a scene element, is present in both the adjustments file and the scene file, the values in the adjustments file take precedence.
 
 #### Supplementing: Default Adjustments
 The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments files for PBRT and Mitsuba.  These supplement the Collada scene with elements that are necessary for physically-based rendering, but are unknown in modeling applications like Blender, or Collada scene files.
