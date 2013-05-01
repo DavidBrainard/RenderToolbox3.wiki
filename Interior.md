@@ -1,10 +1,10 @@
 The Interior scene renders a furnished room based on a Blender model created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-path-pbrt.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-large-path%20%28PBRT%29.png]]
 
 _Above, PBRT rendered the scene with the path tracing integrator._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/large-path-mitsuba.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-large-path%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene with the path tracing integrator._
 
