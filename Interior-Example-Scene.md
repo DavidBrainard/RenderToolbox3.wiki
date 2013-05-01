@@ -128,7 +128,7 @@ Material_002-material:diffuseReflectance.spectrum = mccBabel-12.spd
 
 Material_003-material:material:matte
 Material_003-material:diffuseReflectance.spectrum = mccBabel-13.spd
-``
+```
 
 It also specified the CIE D65 "daylight" spectrum for each light.  For example:
 ```
