@@ -20,8 +20,8 @@ The RGB Promotion example invokes `PromoteRGBReflectance()` several times, with 
 Generally, by visual comparison:
  * the "promoted" spectra from PBRT and Mitsuba are quite similar
  * the "promoted" spectra depend on the illuminant weakly or not at all
- * the "promoted" spectra seem to scale linearly with initial RGB values, so the renderers probably are not performing any gamma correction.
- * the sum of "red", "green" and "blue" promoted spectra is approximately equal to the a "white" promoted spectrum, so the renderers seem to be promoting RGB values to spectral representations in a linear fashion.
+ * the "promoted" spectra seem to scale linearly with initial RGB values (compare 1, 1, 1 with 1/2, 1/2, 1/2 below), so the renderers probably are not performing any gamma correction on the RGB values as part of the promotion.
+ * the sum of "red", "green" and "blue" promoted spectra is approximately but not exactly equal to the a "white" promoted spectrum, so the renderers seem to be promoting RGB values to spectral representations in a fashion that is not exactly linear.
  * the down-converted RGB reflectances based on CIE XYZ 1931/sRGB are not the same as the original RGB reflectances.
 
 There isn't any a priori reason why the down-converted RGB reflectances should match RGB specified for promotion, we were just interested in the comparison.  Indeed, we expect that the main application of understanding the promotion algorithm is to be able to produce full reflectance spectra that can be used elsewhere in a scene that employs RGB texture mapping, and that will match the texture mapped surfaces in reflectance. Thus, `PromoteRGBReflectance()` makes it easy to expose the promotion that the renderers perform.
