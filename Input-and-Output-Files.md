@@ -6,9 +6,9 @@ Input files should be located on the Matlab path, or in the current Matlab folde
 Read on for some details that apply to different kinds of input file.
 
 ##### Function Arguments
-Functions like `BatchRender()` and `MakeMontage()` take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
+Functions like `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
 
-Here are sample invokations of `BatchRender()` and `MakeMontage()` with different kinds of input files:
+Here are sample invokations of `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` with different kinds of input files:
 ```
 % plain file name
 myColladaScene = 'coolScene.dae';
@@ -20,7 +20,8 @@ myMappingsFile = 'mappingsStuff/coolScene/coolMappings.txt';
 myConditionsFile = '/users/my-user-name/conditions-lists/coolConditions.txt';
 
 % render and make a montage
-outputFiles = BatchRender(myColladaScene, myConditionsFile, myMappingsFile);
+sceneFiles = MakeSceneFiles(myColladaScene, myConditionsFile, myMappingsFile);
+outputFiles = BatchRender(sceneFiles);
 MakeMontage(outputFiles, 'myCoolMontage.png');
 ```
 
@@ -55,7 +56,7 @@ The `which()` function does not consider the current Matlab folder to be part of
 ```
 AddWorkingPath(pwd());
 ```
-This adds the current folder and its sub-folders to the beginning of the Matlab path.
+This adds the current folder (but not its sub-folders) to the beginning of the Matlab path.
 
 After rendering, `BatchRender()` attempts to restore the path to its original value.  In case of severe errors, or if the user aborts rendering with control-C, `BatchRender()` might be unable to restore the path to its original value.  In that case, restarting Matlab should restore the path.
 
@@ -63,9 +64,9 @@ After rendering, `BatchRender()` attempts to restore the path to its original va
 You might want to render a scene that is not on the Matlab path and not in the current Matlab folder.  In that case, you should temporarily add your scene folder to the Matlab path.  You could add code like this to the top of your custom script:
 ```
 mySceneFolder = '/users/my-user-name/scenes';
-AddWorkingPath(mySceneFolder);
+AddWorkingPath(mySceneFolder, true);
 ```
-This would add your scene folder and its sub-folders to beginning of the Matlab path.  As long as you do not *save* the Matlab path, the change will be temporary.
+This would add your scene folder, and its sub-folders, to beginning of the Matlab path.  As long as you do not *save* the Matlab path, the change will be temporary.
 
 ### Output Files
 RenderToolbox3 has 3 kinds of "output" file, which it puts in 3 different places.  You can specify each place separately.  The three kinds of file are:
@@ -100,9 +101,9 @@ setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
 setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
 
-It's a good idea for `tempFolder` to be different from the `outputDataFolder` and `outputImageFolder`.  That way, when BatchRender() tries to clean up its temp files, it will not accidentally clean up the data and image files.
+It's a good idea for all these folders to be different because you might want archive, delete them, or overwrite at different times separately.
 
-##### Hints instead of `Setpref()`
+##### Hints instead of `setpref()`
 Using `setpref()` as above will change the output folders for all subsequent renderings.  You can use a "hints" struct to pick the output folders for just the current rendering.  For example:
 ```
 % choose output folders for the current rendering
@@ -111,7 +112,8 @@ hints.outputDataFolder = '/users/my-user-name/myData';
 hints.outputImageFolder = '/users/my-user-name/myImages';
 
 % render with output folder hints
-outputFiles = BatchRender(myColladaScene, myConditionsFile, myMappingsFile, hints);
+sceneFiles = MakeSceneFiles(myColladaScene, myConditionsFile, myMappingsFile, hints);
+outputFiles = BatchRender(sceneFiles);
 MakeMontage(outputFiles, 'myCoolMontage.png', [], [], hints);
 ```
 
@@ -120,4 +122,4 @@ The hints struct has all of the same fields as the RenderToolbox3 `prefs` struct
 hints = GetDefaultHints()
 ```
 
-When you pass a hints struct to `BatchRender()` or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any subsequent renderings.
+When you pass a hints struct to `MakeSceneFiles()`, `BatchRender()`, or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any subsequent renderings.
