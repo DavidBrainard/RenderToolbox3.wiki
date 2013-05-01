@@ -53,40 +53,23 @@ You can copy and modify the die to produce a fun scene.  This scene also contain
 **File** -> **Export** -> **COLLADA (.dae)**
 
 #### Rendering with a Texture (RenderToolbox3)
-As of January 2013, rendering with textures in RenderToolbox3 is slightly awkward, but it works fine.
+RenderToolbox3 defines a generic mappings syntax for assigning texture images to materials.
 
-The first step is to strip texture image file references out of the Collada file.  This allows the Mitsuba and PBRT converters to convert the Collada scene without having to know where the image files are located.  This excerpt from `MakeDice.m` does the stripping:
+The first step is to define a new texture based on an image file.  OpenEXR images should work for both PBRT and Mitsuba.  The next step is to assign the texture to a target material, in this case the material of the dice.  All the hard work of wrapping the image around the dice is handled by the renderers, based on the UV coordinates created in Blener.
+
+This excerpt from `DiceMappings.txt` demonstrates the RenderToolbox3 generic syntax for working with textures:
 ```
-% remove image file references from the Collada file
-sceneFile = CreateReducedColladaScene(sceneFile);
-```
+% specify the reflectance bitmap for the dice
+Generic {
+    % define a bitmap texture based on an .exr image
+    diceTexture:spectrumTexture:bitmap
+    diceTexture:filename.string = DiceUVColored.exr
 
-The next step is to define textures in the Mappings file and to re-add texture image file references.  With the image file references in the Mappings file instead of in the Collada file, RenderToolbox3 is able to search the Matlab path to locate the image files.  The following excerpt from `DiceMappings.txt` defines the textures and refers an image file:
-```
-% specify Mitsuba-style bitmap texture for the dice
-Mitsuba {
-    % define a texture that usues an .exr image
-    diceTexture:texture:bitmap
-    diceTexture:filename.string = DiceUVLayoutTest.exr
-
-    % use the texture for the dice reflectance
-    %   this requires a special Mitsuba Scene Dom path
-    Textured-material:bsdf:diffuse
-    <Textured-material:ref|name=reflectance.id> = diceTexture
-}
-
-% specify PBRT-style bitmap texture for the dice
-PBRT {
-    % define a texture that usues an .exr image
-    diceTexture:Texture:spectrum
-    diceTexture:class.string = imagemap
-    diceTexture:filename.string = DiceUVLayoutTest.exr
-
-    % use the texture for the dice reflectance
-    Textured-material:Material:matte
-    Textured-material:Kd.texture = diceTexture
+    % apply the bitmatp texture to the dice diffuse reflectance
+    Textured-material:material:anisoward
+    Textured-material:diffuseReflectance.texture = diceTexture
+    Textured-material:specularReflectance.spectrum = 300:0 800:0
 }
 ```
-Note that the texture syntax is different for PBRT and Mitsuba.
 
-The last step is to render the image!  The script `MakeDice.m` produces the renderings at the top of this page.
+The last step is to render the image!  The script `MakeDice.m` produced the renderings at the top of this page.
