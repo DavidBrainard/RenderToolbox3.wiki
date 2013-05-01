@@ -28,7 +28,7 @@ RenderToolbox3 can use two different physically-based renderers: [PBRT](http://p
 
 RenderToolbox3 works with sampled spectra, as opposed to RGB colors.  This requires special multi-spectral builds of the renderers.  We have pre-built versions of [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip) which should work with OS X 10.6 or later.  We also have instructions for [[Building Renderers]].
 
-The output of either renderer will be multi-spectral image files, which are difficult to visualize.  RenderToolbox includes tools for converting multi-spectral images to XYZ and sRBG color.  Many of these are borrowed from the [Psychophysics Toolbox](http://psychtoolbox.org/HomePage).
+The output of either renderer will be multi-spectral data files, which are difficult to visualize.  RenderToolbox includes tools for converting multi-spectral images to XYZ and sRBG color.  Many of these are borrowed from the [Psychophysics Toolbox](http://psychtoolbox.org/HomePage).
 
 RenderToolbox3 also has tools for combining multiple multi-spectral images into a single montage.
 
