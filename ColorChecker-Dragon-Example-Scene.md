@@ -141,34 +141,34 @@ See [[Adjustments Files]] and [[Scene DOM Paths]] for more about scene element u
 #### DragonColorCheckerConditions.txt
 `DragonColorCheckerConditions.txt` is the conditions file, which lists variable names and values for each condition.
 
-For the ColorChecker Dragon, it is just a list of 24 `.spd` spectrum files.  These are located in the `RenderData/` subfolder of RenderToolbox3.  Each file name replaces the `(dragonColor)` text in the mappings file, above.
+For the ColorChecker Dragon, contains a list of 24 `.spd` spectrum files.  These files are located in the `RenderData/` subfolder of RenderToolbox3.  Each file name replaces the `(dragonColor)` text in the mappings file, above.  The conditions file also contains an `imageName` used in file names of the renderings.
 
 Here is the full text:
 ```
-dragonColor
-mccBabel-1.spd
-mccBabel-2.spd
-mccBabel-3.spd
-mccBabel-4.spd
-mccBabel-5.spd
-mccBabel-6.spd
-mccBabel-7.spd
-mccBabel-8.spd
-mccBabel-9.spd
-mccBabel-10.spd
-mccBabel-11.spd
-mccBabel-12.spd
-mccBabel-13.spd
-mccBabel-14.spd
-mccBabel-15.spd
-mccBabel-16.spd
-mccBabel-17.spd
-mccBabel-18.spd
-mccBabel-19.spd
-mccBabel-20.spd
-mccBabel-21.spd
-mccBabel-22.spd
-mccBabel-23.spd
-mccBabel-24.spd
+imageName	        dragonColor	
+macbethDragon-1         mccBabel-1.spd	
+macbethDragon-2	        mccBabel-2.spd	
+macbethDragon-3	        mccBabel-3.spd	
+macbethDragon-4	        mccBabel-4.spd	
+macbethDragon-5	        mccBabel-5.spd	
+macbethDragon-6	        mccBabel-6.spd	
+macbethDragon-7	        mccBabel-7.spd	
+macbethDragon-8	        mccBabel-8.spd	
+macbethDragon-9	        mccBabel-9.spd	
+macbethDragon-10	mccBabel-10.spd	
+macbethDragon-11	mccBabel-11.spd	
+macbethDragon-12	mccBabel-12.spd	
+macbethDragon-13	mccBabel-13.spd	
+macbethDragon-14	mccBabel-14.spd	
+macbethDragon-15	mccBabel-15.spd	
+macbethDragon-16	mccBabel-16.spd	
+macbethDragon-17	mccBabel-17.spd	
+macbethDragon-18	mccBabel-18.spd	
+macbethDragon-19	mccBabel-19.spd	
+macbethDragon-20	mccBabel-20.spd	
+macbethDragon-21	mccBabel-21.spd	
+macbethDragon-22	mccBabel-22.spd	
+macbethDragon-23	mccBabel-23.spd	
+macbethDragon-24	mccBabel-24.spd	
 ```
 See [[Conditions File Format]] for more about specifying variables and values.
