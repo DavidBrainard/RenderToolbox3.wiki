@@ -13,7 +13,7 @@ The RGBPromotion example scene is based on the `PromoteRGBReflectance()` utility
  * the illuminant spectrum that the user provided
  * the algorithm that the renderer used to "promote" the RGB reflectance to its internal spectral representation
 
-`PromoteRGBReflectance()` estimates the "promoted" reflectance spectrum that the renderer used internally by taking the output pixel spectrum, dividing out the illuminant spectrum, and dividing out a scene-specific constant that is related to the scene geometry.  It returns this "promoted" spectrum.  It also returns a new RGB reflectance, based on the "promoted" spectrum, for direct comparison with the original RGB reflectance that the user provided.  The RGB down-conversion is based on CIE XYZ 1931 color matching functions.
+`PromoteRGBReflectance()` estimates the "promoted" reflectance spectrum that the renderer used internally by taking the output pixel spectrum, dividing out the illuminant spectrum, and dividing out a scene-specific constant that is related to the scene geometry.  It returns this "promoted" spectrum.  It also returns a new RGB reflectance, based on the "promoted" spectrum, for direct comparison with the original RGB reflectance that the user provided.  The RGB down-conversion is based on CIE XYZ 1931 color matching functions via the sRGB standard.
 
 The RGB Promotion example invokes `PromoteRGBReflectance()` several times, with different RGB reflectances and illuminant spectra.  It plots the original RGB reflectances for visual comparison with the "promoted" spectra, and with the down-converted RGB reflectances based on CIE XYZ 1931.  It superimposes results from PBRT and Mitsuba.
 
@@ -22,9 +22,9 @@ Generally, by visual comparison:
  * the "promoted" spectra depend on the illuminant weakly or not at all
  * the "promoted" spectra seem to scale linearly with initial RGB values, so the renderers probably are not performing any gamma correction.
  * the sum of "red", "green" and "blue" promoted spectra is approximately equal to the a "white" promoted spectrum, so the renderers seem to be promoting RGB values to spectral representations in a linear fashion.
- * the down-converted RGB reflectances based on CIE XYZ 1931 are not the same as the original RGB reflectances
+ * the down-converted RGB reflectances based on CIE XYZ 1931/sRGB are not the same as the original RGB reflectances.
 
-Perhaps the down-converted RGB reflectances differ from the original RGB reflectances because the renderers do not "promote" spectra using CIE XYZ 1931 matching functions.  Regardless, `PromoteRGBReflectance()` makes it easy to expose the promotion that the renderers perform.
+There isn't any a priori reason why the down-converted RGB reflectances should match RGB specified for promotion, we were just interested in the comparison.  Indeed, we expect that the main application of understanding the promotion algorithm is to be able to produce full reflectance spectra that can be used elsewhere in a scene that employs RGB texture mapping, and that will match the texture mapped surfaces in reflectance. Thus, `PromoteRGBReflectance()` makes it easy to expose the promotion that the renderers perform.
 
 #### Figure
 The script `MakeRGBPromotionFigure.m` produces a summary of RGB promotion results.  It is located here:
