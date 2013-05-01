@@ -20,11 +20,10 @@ On the left-hand side of each mapping, `myID` represents any scene element uniqu
 ##### Materials
 Generic materials must be declared with the category name `material`.  A generic material will replace any existing material that has the same id.
 
-The `matte` material specifies Lambertian diffuse scattering from a rough surface.
+The `matte` material specifies Lambertian diffuse scattering from a smooth surface.
 ```
 myID:material:matte
 myID:diffuseReflectance.spectrum = 300:0.5 800:0.5
-myID:roughness.float = 0.0
 ```
 
 The `anisoward` material specifies Lambertian diffuse scattering and anisotropic Ward specular scattering from a smooth surface.
@@ -46,6 +45,17 @@ myID:roughness.float = 0.4
 **Note**: the `roughness` property is experimental.  Renderers may produce different results when `roughness` in non-zero.
 
 **Note**: `Cu.eta.spd` and `Cu.k.spd` are measured spectrum files locate in the `RenderData/` sub-folder of RenderToolbox3. 
+
+The `bumpmap` material combines an existing material with a float texture.  The texture values are interpreted as bumps on the existing material.
+```
+myID:material:bumpmap
+myID:materialID.string = ''
+myID:textureID.string = ''
+myID:scale.float = 1.0
+```
+`materialID` and `textureID` have no default values.  You must specify the id of an existing material and an existing texture.  `scale` affects the height of the bumps on the surface.
+
+**Note**: even with the same `scale` value, PBRT and Mitsuba seem to produce bumps of different sizes, and possibly different fine-scale geometry.
 
 ##### Lights
 Generic lights must be declared with the category name `light`.  A generic light will modify any existing light that has the same id.  This allows you to change the emission spectrum of a light without erasing its position, orientation, etc.
@@ -92,3 +102,18 @@ myID:offsetV.float = '0.0'
 myID:scaleU.float = '1.0'
 myID:scaleV.float = '1.0'
 ```
+
+The `checkerboard` texture creates a tesselated pattern of squares, of alternating colors.
+```
+myID:checksPerU.float = '2'
+myID:checksPerV.float = '2'
+myID:offsetU.float = '0'
+myID:offsetV.float = '0'
+% for floatTextures
+myID:oddColor.float = '0'
+myID:evenColor.float = '1'
+% for spectrumTextures
+myID:oddColor.float = '300:0 800:0'
+myID:evenColor.float = '300:1 800:1'
+```
+`checksPerU` and `checksPerV` determine how many checks will appear, per UV coordinate.  The default value of `2` creates a 2x2 checkerboard in the default UV coordinate interval [0 1].
