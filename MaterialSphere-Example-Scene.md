@@ -52,9 +52,6 @@ hints.whichConditions = [];
 hints.imageWidth = 200;
 hints.imageHeight = 160;
 
-% automatically clean up batch renderer intermediate files?
-hints.isDeleteTemp = false;
-
 %% Choose some color matching functions to make sensor images.
 % choose several Pyschtoolbox matching functions
 %   these are the names of Pyschtoolbox colorimetric .mat files
@@ -85,7 +82,8 @@ for renderer = {'Mitsuba', 'PBRT'}
     hints.renderer = renderer{1};
     
     % make 3 multi-spectral renderings, saved in .mat files
-    outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
+    sceneFiles = MakeSceneFiles(sceneFile, conditionsFile, mappingsFile, hints);
+    outFiles = BatchRender(sceneFiles, hints);
     
     % condense multi-spectral renderings into one sRGB montage
     montageName = sprintf('MaterialSphere (%s)', hints.renderer);
