@@ -30,7 +30,7 @@ The montage at the top of the figure is an sRGB representation of PBRT, Mitsuba,
 
 By visual inspection, the PBRT, Mitsuba, and predicted sRGB values appear to be similar.  The plots at the bottom of the figure compare the output and predicted spectra in greater detail.
 
-The plot at the bottom right samples the PBRT and Mitsuba output spectra at the locations indicated by the orange square and blue cross in the montage.  The plot shows the CIELAB distances between the rendered spectra and the predicted spectrum, for each condition.  The greatest CIELAB distance occurs for the 3rd tile, which looks "dark blue".  For both renderers, this distance is less than 1, indicating that all of the spectral differences are expected to be less than human detection threshold.
+The plot at the bottom right samples the PBRT and Mitsuba output spectra at the locations indicated by the orange square and blue cross in the montage.  The plot shows the CIELAB distances between the rendered spectrum and the predicted spectrum, for each condition.  The greatest CIELAB distance occurs for the 3rd tile, which looks "dark blue".  For both renderers, this distance is less than 1, indicating that all of the spectral differences are expected to be less than human detection threshold.
 
 Thus, PBRT and Mitsuba seem to obey the rendering principle that reflected color should equal the element-wise product of reflectance and illuminant spectra.
 
