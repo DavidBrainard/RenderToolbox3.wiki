@@ -46,6 +46,21 @@ sceneFile = 'Dragon.dae';
 conditionsFile = 'DragonColorCheckerConditions.txt';
 mappingsFile = 'DragonColorCheckerMappings.txt';
 
+%% Make a fresh conditions file.
+% choose spectrum file names and output image names
+nSpectra = 24;
+imageNames = cell(nSpectra, 1);
+fileNames = cell(nSpectra, 1);
+for ii = 1:nSpectra
+    imageNames{ii} = sprintf('macbethDragon-%d', ii);
+    fileNames{ii} = sprintf('mccBabel-%d.spd', ii);
+end
+
+% write file names and image names to a conditions file
+varNames = {'imageName', 'dragonColor'};
+varValues = cat(2, imageNames, fileNames);
+WriteConditionsFile(conditionsFile, varNames, varValues);
+
 %% Choose batch renderer options.
 
 % which colors to use, [] means all
@@ -54,9 +69,6 @@ hints.whichConditions = [];
 % pixel size of each rendering
 hints.imageWidth = 150;
 hints.imageHeight = 120;
-
-% automatically clean up batch renderer intermediate files?
-hints.isDeleteTemp = true;
 
 %% Render with Mitsuba and PBRT.
 
@@ -71,7 +83,8 @@ for renderer = {'Mitsuba', 'PBRT'}
     hints.renderer = renderer{1};
     
     % make 24 multi-spectral renderings, saved in .mat files
-    outFiles = BatchRender(sceneFile, conditionsFile, mappingsFile, hints);
+    sceneFiles = MakeSceneFiles(sceneFile, conditionsFile, mappingsFile, hints);
+    outFiles = BatchRender(sceneFiles, hints);
     
     % condense multi-spectral renderings into one sRGB montage
     montageName = sprintf('%s (%s)', 'DragonColorChecker', hints.renderer);
