@@ -53,9 +53,9 @@ Blocks gather up related mappings.  Blocks have **names**, which help RenderTool
 #### Block Names
 Block names determine how RenderToolbox3 interprets mappings and applies them to the scene.  There are 6 valid block names:
 * `Collada` mappings modify the Collada scene file.
-* `PBRT` and `PBRT-path` mappings modify the the PBRT scene adjustments file.
-* `Mitsuba` and `Mitsuba-path` mappings modify the the Mitsuba scene adjustments file.
-* `Generic` mappings modify the scene adjustments file for either renderer.  See [[Generic Scene Elements]].
+* `PBRT` and `PBRT-path` mappings modify the the PBRT adjustments file.
+* `Mitsuba` and `Mitsuba-path` mappings modify the the Mitsuba adjustments file.
+* `Generic` mappings modify the adjustments file for either renderer.  See [[Generic Scene Elements]].
 
 Blocks with any other names will go unused.
 
