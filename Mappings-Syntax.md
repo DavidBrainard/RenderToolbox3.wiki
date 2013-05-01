@@ -37,7 +37,7 @@ RenderToolbox3 uses 2 types of `target`: [[Scene DOM Paths]], and **Scene Target
 Each type of mappings block accepts targets of one type:
 * `Collada` blocks accept Scene DOM Paths.
 * `PBRT-path` and `Mitsuba-path` blocks accept Scene DOM Paths.
-* `PBRT` and 'Mitsuba' blocks accept Scene Targets, using renderer-native names and values.
+* `PBRT` and `Mitsuba` blocks accept Scene Targets, using renderer-native names and values.
 * `Generic` blocks accept Scene Targets, using [generic](Generic Scene Elements) names and values.
 
 ## Scene Targets
