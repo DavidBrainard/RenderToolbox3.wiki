@@ -31,12 +31,9 @@ Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustmen
     <parameter name="pixelsamples" type="integer">8</parameter>
 </Sampler>
 
-<SurfaceIntegrator id="integrator" type="directlighting">
-    <parameter name="maxdepth" type="integer">5</parameter>
-    <parameter name="strategy" type="string">all</parameter>
-</SurfaceIntegrator>
+<SurfaceIntegrator id="integrator" type="directlighting" />
 ```
-These adjustments specify a **sample generator** and an **integreator**, with some default properties.
+These adjustments specify a default **sample generator** and **integrator**.
 
 The `ColladaToPBRT()` converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a PBRT scene file that contained the specified sample generator and integreator, as in this excerpt:
 ```
@@ -45,43 +42,41 @@ Sampler "lowdiscrepancy"
   "integer pixelsamples" [8]
 
 # Integrator
-SurfaceIntegrator "directlighting" 
-  "integer maxdepth" [5] 
-  "string strategy" "all" 
+SurfaceIntegrator "directlighting"
 ```
 
 ##### Mitsuba
 Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a Mistuba schema that is very similar to Mitsuba scene files.
 ```
 <sampler id="Camera-camera_sampler" type="ldsampler">
-    <integer name="sampleCount" value="4"/>
+    <integer name="sampleCount" value="8"/>
 </sampler>
 
 <integrator id="integrator" type="direct">
-    <integer name="shadingSamples" value="100"/>
+    <integer name="shadingSamples" value="32"/>
 </integrator>
 ```
-These adjustments specify a **sample generator** and an **integreator**, with some default properties.
+These adjustments specify a **sample generator** and an **integrator**, with some default properties.
 
 Mitsuba's scene converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a Mitsuba scene file that contained the specified sample generator and integrator, as in this excerpt:
 ```
 <sensor id="Camera-camera" type="perspective">
     ...
     <sampler id="Camera-camera_sampler" type="ldsampler">
-        <integer name="sampleCount" value="4"/>
+        <integer name="sampleCount" value="8"/>
     </sampler>
     ...
 </sensor>
 
 <integrator id="integrator" type="direct">
-    <integer name="shadingSamples" value="100"/>
+    <integer name="shadingSamples" value="32"/>
 </integrator>
 ```
 
 #### Replacing and Modifying: Adjustments in the Mappings File
 The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce a new material and **sampled spectra** to a scene.
 
-Consider a Collada scene file that contains a dragon model and a distant sun light.  The scene could be converted to PBRT or Mitsuba without any adjustments, but the dragon would use a boring default material type, and the material and light would use undesirable RGB colors.
+Consider a Collada scene file that contains a dragon model and a distant sun light.  The scene could be converted to PBRT or Mitsuba without any adjustments, but the dragon would use a boring default material type, and the material and light would use simple RGB colors.
 
 The examples below show how adjustments can replace the default material with a renderer-specific material, and modify an existing light to use a sampled spectrum.
 
@@ -109,7 +104,7 @@ PBRT {
     DragonMaterial-material:Material:plastic
     DragonMaterial-material:roughness.float = 0.003
     DragonMaterial-material:Kd.spectrum = mccBabel-23.spd
-    DragonMaterial-material:Ks.spectrum = 300:1.0
+    DragonMaterial-material:Ks.spectrum = 300:1 800:1
 }
 
 % daylight spectrum
@@ -126,7 +121,7 @@ Using these adjustments, the PBRT scene file would contain the replacement plast
 MakeNamedMaterial "DragonMaterial-material" 
   "string type" "plastic" 
   "spectrum Kd" "mccBabel-23.spd" 
-  "spectrum Ks" [300:1.0] 
+  "spectrum Ks" [300:1 800:1] 
   "float roughness" [0.003] 
 
 # light source Sun-light
