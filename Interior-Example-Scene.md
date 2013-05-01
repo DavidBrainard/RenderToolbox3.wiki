@@ -150,7 +150,7 @@ Generic {
     WallLight-mesh:light:area
     WallLight-mesh:intensity.spectrum = D65.spd
 }
-
+```
 Note that the mesh names started out in Blender as `CameraLight` and `WallLight`.  During the Collada export process, they got appended with `-mesh`.  This is not a big deal, once you know to expect it!
 
 The actual mappings used for the renderings on this page, with all my modifications, is `InteriorMappings.txt`.
