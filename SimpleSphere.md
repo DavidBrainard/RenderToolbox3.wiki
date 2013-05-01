@@ -18,7 +18,7 @@ The scene contains a sphere made of the Ward material, with orange-looking diffu
 Each renderer rendered the scene once.  By visual inspection, the renderings are all similar.
 
 #### Rendering
-The scripts MakeMatlabSimpleSphere.m and `MakeSimpleSphere.m` produced the images above.  They are located at here:
+The scripts `MakeMatlabSimpleSphere.m` and `MakeSimpleSphere.m` produced the images above.  They are located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/SimpleSphere/MakeSimpleSphere.m
 ```
