@@ -7,7 +7,7 @@ RenderToolbox3 has a predecessor, RenderToolbox2.  RenderToolbox2 was developed 
 RenderToolbox3 Copyright (c) 2012-2013 The RenderToolbox3 Team.  RenderToolbox3 is released under the MIT License.  See more here: http://opensource.org/licenses/MIT.
 
 If you make use of RenderToolbox3 in published research, please cite its use as:
-  Heasly, B., Lichtman, D. P., Xiao, B., & Brainard, D. H., RenderToolbox: MATLAB Rendering
+  Heasly, B., Lichtman, D. P., Xiao, B., & Brainard, D. H. (2013), RenderToolbox: MATLAB Rendering
   Tools for Visual Psychophysics, https://github.com/DavidBrainard/RenderToolbox3/.
 We are preparing a paper describing the toolbox, which we hope to publish.  At that point, citing 
 the paper will be more appropriate. 
