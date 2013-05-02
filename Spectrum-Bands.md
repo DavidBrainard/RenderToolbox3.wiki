@@ -9,7 +9,7 @@ Note that spectrum values specified at renderer build time refer to spectrum ban
 
 Each renderer outputs images with multiple color channels, one for each spectrum band.  Mitsuba saves a band description along with each color channel, so RenderToolbox3 is able to read band descriptions along with image data.  pbrt-v2-spectral doesn't save band descriptions, so RenderToolbox3 keeps track of PBRT spectrum bands using a different mechanism (see **Determining "S"**, below).
 
-#### RenderToolbox3 and Psychtoolbox
+#### Band Edges vs. Centers
 Unlike the renderers, RenderToolbox3 describes spectrum bands using band **centers**.  This allows RenderToolbox3 to use lots of colorimetric tools from [Psychtoolbox](http://docs.psychtoolbox.org/PsychColorimetric).
 
 Specifically, RenderToolbox3 uses the Psychtoolbox ["S"](http://docs.psychtoolbox.org/WlsToS) format, which is a compact description of the spectrum bands in an image.  It is matrix with 3 elements:
@@ -47,3 +47,16 @@ InitializeRenderToolbox();
 S = [371 6 77];
 setpref('PBRT', 'S', S);
 ```
+
+#### Wavelength Bands vs. Unit Wavelengths
+RenderToolbox3 interprets spectral power distributions as having units of Power per Unit Wavelength.  In [[Radiance Test]], we determined that Mitsuba and PBRT obey the same convention.
+
+Psychtoolbox colorimetric functions use a different convention, interpreting spectral power distributions as having units of Power per Wavelength Band.
+
+In order for RenderToolbox to make use of Psychtoolbox colorimetric functions, it must keep track of the different conventions:
+ * When getting spectral power distributions **from** Psychtoolbox, RenderTooblox3 uses the functions `ImportPsychColorimetricMatFile()` and `SpdPowerPerWlBandToPowerPerNm()`.
+ * When sending spectral power distributions **to** Psychtoolbox, RenderTooblox3 uses the function `SpdPowerPerNmToPowerPerWlBand()`.
+
+These functions scale spectral power distributions up or down, by the width of a spectrum band, in order to accommodate one convention or the other.
+
+When invoking RenderToolbox3 functions, users should always assume that spectral power distributions are in units of Power per Unit Wavelength.  Users should not need to worry about Power per Wavelength Band, unless invoking Psychtoolbox colorimetric functions directly.
