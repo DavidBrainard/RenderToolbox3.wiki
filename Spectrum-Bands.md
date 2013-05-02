@@ -49,7 +49,7 @@ setpref('PBRT', 'S', S);
 ```
 
 #### Wavelength Bands vs. Unit Wavelengths
-RenderToolbox3 interprets spectral power distributions as having units of Power per Unit Wavelength.  In [[Radiance Test]], we determined that Mitsuba and PBRT obey the same convention.
+RenderToolbox3 interprets spectral power distributions as having units of Power per Unit Wavelength.  In [[RadianceTest]], we determined that Mitsuba and PBRT obey the same convention.
 
 Psychtoolbox colorimetric functions use a different convention, interpreting spectral power distributions as having units of Power per Wavelength Band.
 
