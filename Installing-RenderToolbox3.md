@@ -100,3 +100,10 @@ This should result in a new `ReadMultichannelEXR()` mex-function.  It should als
 Your version of OpenEXR must be compatible with your version of Matlab.  If you are using 64-bit Matlab, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
 
 On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
+
+#### Validating Your Installation
+You might wish to verify that your installation of RenderToolbox3 behaves as expected.  To help with this validation, the RenderToolbox3 team makes an archive of reference renderings availableon GitHub, called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
+
+You can browse images from the GitHub web interface, in order to visually compare individual example scene renderings.
+
+You can also use the RenderToolbox3 `CompareAllExampleScenes()` function to compare your local renderings with archived renderings, automatically.
