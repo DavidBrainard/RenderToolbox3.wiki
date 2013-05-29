@@ -18,7 +18,7 @@ RenderToolbox3 uses the physically-based renderers PBRT and Mitsuba.  These are 
 
 If you're using OS X 10.6 or later, you can download pre-built versions of the renderers.  Here is [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and here is [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip).  Otherwise, see [[Building Renderers]] for more about how to build the renderers from source.
 
-**Note**: RenderTooblox3 uses a customized version of PBRT called pbrt-v2-spectral, which depends on the [GSL](http://www.gnu.org/software/gsl/) framework.  You must install GSL before you can use pbrt-v2-spectral.  You can find an OS X installer for GSL at the [Kyng Chaos Wiki](http://www.kyngchaos.com/software/frameworks).  You can also install GSL using [MacPorts](http://www.macports.org/index.php).  (Once you have MacPorts working generally, the specific command you need is `sudo port install gsl`. 
+**Note**: RenderTooblox3 uses a customized version of PBRT called pbrt-v2-spectral, which depends on the [GSL](http://www.gnu.org/software/gsl/) framework.  You must install GSL before you can use pbrt-v2-spectral.  You can find an OS X installer for GSL at the [Kyng Chaos Wiki](http://www.kyngchaos.com/software/frameworks).  You can also install GSL using [MacPorts](http://www.macports.org/index.php).  (Once you have MacPorts working generally, the specific command you need is `sudo port install gsl`.) 
 
 Once you have the renderers, remember where you put them.  These will be your `path-to-PBRT` and `path-to-Mitsuba`.
 
