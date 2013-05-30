@@ -146,7 +146,7 @@ This should result in a new `ReadMultichannelEXR()` mex-function.  It should als
 
 **Note**: On some OS X configurations, you will need to run a Matlab patch that allows Matlab to work with newer versions of XCode.  Mathworks provides some [patching instructions](http://www.mathworks.com/support/solutions/en/data/1-FR6LXJ/).
 
-**Note**: You must have OpenEXR library installed.  On OS X, you can install OpenEXR using [MacPorts](http://www.macports.org/index.php).  The MacPorts command should be `sudo port install openexr`.  On Linux, you probably have a [package manager](http://en.wikipedia.org/wiki/List_of_software_package_management_systems) similar to MacPorts.
+**Note**: You must have the OpenEXR library installed.  On OS X, you can install OpenEXR using [MacPorts](http://www.macports.org/index.php).  The MacPorts command should be `sudo port install openexr`.  On Linux, you probably have a [package manager](http://en.wikipedia.org/wiki/List_of_software_package_management_systems) similar to MacPorts.
 
 **Note**: Your version of OpenEXR must be compatible with your version of Matlab.  If you are using 64-bit Matlab, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
 
