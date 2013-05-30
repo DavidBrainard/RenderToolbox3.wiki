@@ -118,7 +118,7 @@ This resulted in a heap size of 1024MB for Java in Matlab.
 
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
-RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
+RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  This allows RenderToolbox3 to read multi-spectral output images from Mitsuba.
 
 If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with RenderToolbox3.  However, this requires that you have a compatible version of the OpenEXR library installed.  See **note** below for details.
 
@@ -134,7 +134,9 @@ MakeReadMultichannelEXR();
 ```
 This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open a figure and display channel data from a test image, to verify that the function is working.
 
-**Note**: in order to build this mex-function, you must have a compatible version of the OpenEXR library installed.  On OS X, [MacPorts](http://www.macports.org/index.php) is a good tool for installing things like OpenEXR.
+**Note**: on some OS X configurations, you will need to run a Matlab patch that allows Matlab to work with newer versions of XCode.  Mathworks provides some [patching instructions](http://www.mathworks.com/support/solutions/en/data/1-FR6LXJ/).
+
+**Note**: in order to build this mex-function, you must have a compatible version of the OpenEXR library installed.  On OS X, you can install OpenEXR using [MacPorts](http://www.macports.org/index.php).  The MacPorts command should be `sudo port install openexr`.
 
 Your version of OpenEXR must be compatible with your version of Matlab.  If you are using 64-bit Matlab, you might need to add `x86_64` to the `universal_archs` section of your MacPorts configuration file.  Here is some general information about [configuring MacPorts](http://guide.macports.org/chunked/internals.configuration-files.html).
 
