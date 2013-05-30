@@ -77,6 +77,35 @@ setpref('Mitsuba', 'importer', fullfile(path-to-Mitsuba, 'mtsimport'))
 
 If you are using a version of PBRT compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
 
+##### Java Heap Memory
+Some scenes will require large amounts of Java heap memory, when they are converted from Collada to PBRT scene format.
+
+For Matlab on Linux, increasing the heap size is easy, using the Matlab desktop preferences dialogs.  From the Matlab desktop, go to:
+ * File
+ * Preferences
+ * General
+ * Java Heap Memory
+ * type in "1024"
+ * click OK
+
+On OS X, the preferences dialogs may constrain the heap size you're allowed to choose.  You can still increase the heap space using a `java.opts` file.  Mathworks provides [these instructions](https://www.mathworks.com/support/solutions/en/data/1-18I2C/) for making a `java.opts` file.
+
+For example, on one particular Mac, running OS X 10.6.8, with Matlab version  2011a, and Java version 1.6, the `java.opts` file was located at `/Applications/MATLAB_R2011a.app/bin/maci64/java.opts`.  It looked like this:
+```
+# In Java 1.5.0_13 and later on Mac OS X 10.5 (Leopard), the default
+# rendering pipeline is provided by Sun. Previous versions used the Quartz
+# pipeline. This change has significantly slowed down rendering for many
+# interface components.
+# 
+# Setting the following system property to true forces Java to use the 
+# Quartz rendering pipeline to improve rendering performance.
+-Dapple.awt.graphics.UseQuartz=true
+
+# Increase the Java heap size to accommodate large XML DOM documents
+-Xmx1024m
+```
+This resulted in a heap size of 1024MB for Java in Matlab.
+
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  In particular, the `ReadMultichannelEXR()` function allows RenderToolbox3 to read multi-spectral images from Mitsuba.
