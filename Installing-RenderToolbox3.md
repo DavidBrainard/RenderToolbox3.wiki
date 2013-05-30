@@ -130,7 +130,7 @@ This resulted in a heap size of 1024MB for Java in Matlab.
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  This allows RenderToolbox3 to read multi-spectral output images from Mitsuba.
 
-If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with RenderToolbox3.  However, this requires that you have a compatible version of the OpenEXR library installed.  See **note** below for details.
+If you're using OS X 10.6 or later, you might be able to use the pre-built version of `ReadMultichannelEXR()` that comes with RenderToolbox3.  However, this requires that you have a compatible version of the OpenEXR library installed.  See **notes** below for details.
 
 RenderToolbox3 includes a Matlab script called `MakeReadMultichannelEXR`, to help with building the mex-function from source.  It's located at:
 ```
