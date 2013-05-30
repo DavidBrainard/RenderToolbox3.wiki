@@ -24,11 +24,11 @@ You might also be able to install GSL using [MacPorts](http://www.macports.org/i
 
 You should put the renderers in locations that you will remember.  These will be your `path-to-PBRT` and `path-to-Mitsuba`.
 
-On OS X, RenderToolbox3 expects these default locations:
+On OS X, you might want to use these locations:
  * `path-to-PBRT` = `/usr/local/bin`
  * `path-to-Mitsuba` = `/Applications`
 
-On Linux, RenderToolbox3 expects these default locations:
+On Linux, you might want to use these locations:
  * `path-to-PBRT` = `/usr/local/bin`
  * `path-to-Mitsuba` = `/usr/local/bin`
 
@@ -62,16 +62,26 @@ CleanMatlabPath();
 ```
 Then save your path.
 
-##### Preferences
-RenderToolbox3 needs to locate the renderers, which are separate from Matlab.  It uses Matlab's `getpref()`/`setpref()` mechanism to store the paths to the renderers.
+##### Paths and Preferences
+RenderToolbox3 needs to know where to find the renderers and where to store output files.  It uses Matlab's `getpref()`/`setpref()` mechanism to store these paths.
 
-First, let RenderToolbox3 create its own preference entries:
+First, you must make sure that RenderToolbox3 can find a path that the user is allowed to write to.  To check this, type
+```
+myPath = userpath()
+```
+This should return a string with the full path to a folder that you own.  If it returns an empty string or something else, you can set a folder of your choice.  For example:
+```
+myPath = '/Users/myName/myCustomFolder/';
+userpath(myPath);
+```
+
+Second, you must let RenderToolbox3 create its own `getpref()`/`setpref()` entries:
 ```
 InitializeRenderToolbox(true);
 ```
 The `true` argument causes preferences entries to be created from scratch.
 
-Then modify the preferences based on where you installed the renderers.  On OS X, you should set values like these:
+Third, you must modify the preferences based on where you installed the renderers.  On OS X, you should set values like these:
 ```
 setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
 setpref('Mitsuba', 'app', fullfile(path-to-Mitsuba, 'Mitsuba.app'))
@@ -85,7 +95,7 @@ setpref('Mitsuba', 'executable', fullfile(path-to-Mitsuba, 'mitsuba'))
 setpref('Mitsuba', 'importer', fullfile(path-to-Mitsuba, 'mtsimport'))
 ```
 
-If you are using a version of PBRT compiled with a custom spectrum sampling, you must also set your sampling preference.  See [[Spectrum Bands]].
+Finally, if you are using a version of PBRT compiled with a custom spectrum sampling, you must modify some additional preference entries.  See [[Spectrum Bands]].
 
 ##### Java Heap Memory
 Some scenes will require large amounts of Java heap memory, when they are converted from Collada to PBRT scene format.
