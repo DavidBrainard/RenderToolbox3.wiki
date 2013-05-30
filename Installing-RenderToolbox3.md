@@ -1,6 +1,6 @@
 RenderToolbox3 runs in [Matlab](http://www.mathworks.com/products/matlab/).  From Matlab, it calls on other libraries and applications.  Installing RenderToolbox3 involves downloading the RenderToolbox3 Matlab code, installing the required applications and libraries, and configuring the Matlab path and preferences.
 
-Depending on your platform, you might also need to compile some things.  If you use OS X 10.6 or later, you should be all set.
+Depending on your platform, you might also need to compile some things.  If you use OS X 10.6 or later, you might be all set.
 
 #### RenderToolbox3 Matlab Code
 You can get the RenderToolbox3 Matlab code from GitHub.  Here is a static [.zip archive](https://github.com/DavidBrainard/RenderToolbox3/zipball/master) of the code.
