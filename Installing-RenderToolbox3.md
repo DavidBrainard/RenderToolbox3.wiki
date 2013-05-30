@@ -152,8 +152,22 @@ Your version of OpenEXR must be compatible with your version of Matlab.  If you 
 
 On other platforms, you must install OpenEXR by other means.  You might also need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
 
+#### Testing Your Installation
+Once RenderToolbox3 is installed, you can try rendering some [example scenes](Example Scene Descriptions).  Some of the simple scenes are [[CoordinatesTest]], [[Checkerboard]], and [[Dragon]].  You can render these scenes like so:
+```
+% render the CoordinatesTest scene
+MakeCoordinatesTest;
+
+% render the Checkerboard scene
+MakeCheckerboard;
+
+% render the Dragon scene
+MakeDragon;
+```
+Each command should take seconds or minutes to complete, and should print lots of messages to the Matlab command window.  Then they should show some figures with rendered images.
+
 #### Validating Your Installation
-You might wish to verify that your installation of RenderToolbox3 behaves as expected.  To help with this validation, the RenderToolbox3 team makes an archive of reference renderings availableon GitHub, called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
+You might wish to verify that your installation of RenderToolbox3 is working correctly, and that your renderings "came out right".  To help with this validation, the RenderToolbox3 team makes an archive of reference renderings available in a GitHub repository called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
 
 You can browse images from the GitHub web interface, in order to visually compare individual example scene renderings.
 
