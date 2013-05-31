@@ -1,4 +1,4 @@
-Begin by following the instructions to [Installing RenderToolbox3](Instal RenderToolbox3)).
+Begin by following the instructions to [Install RenderToolbox3](Installing RenderToolbox3).
 
 Once you have RenderToolbox3 installed (see , a good way to get started is to look at some example scenes.
 
