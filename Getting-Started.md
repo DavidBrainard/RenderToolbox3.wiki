@@ -1,8 +1,8 @@
-Begin by following the instructions to [Install RenderToolbox3](Installing RenderToolbox3).
+Begin by following the instructions for [Installing RenderToolbox3](Installing RenderToolbox3).
 
-Once you have RenderToolbox3 installed (see , a good way to get started is to look at some example scenes.
+Once you have RenderToolbox3 installed successfully, a sensible next step is to look at some example scenes.  These contain scenes that have already been created with Blender as well as their associated RenderToolbox3 files.  Thus you can look at them to get an idea of how things work.
 
-You can also get started with Blender, the modeling application of choice for RenderToolbox3.
+You can also get started with Blender, the modeling application of choice for RenderToolbox3.  (And indeed, the only modeling application that we have tested with.)
 
 #### Example Scenes
 There are some example scenes in the `ExampleScenes/` folder, including:
