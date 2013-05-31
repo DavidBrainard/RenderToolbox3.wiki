@@ -1,4 +1,4 @@
-Once you have RenderToolbox3 installed (see [Installing RenderToolbox3](Installing RenderToolbox3), a good way to get started is to look at some example scenes.
+Once you have RenderToolbox3 installed (see [Installing RenderToolbox3](Installing RenderToolbox3)), a good way to get started is to look at some example scenes.
 
 You can also get started with Blender, the modeling application of choice for RenderToolbox3.
 
