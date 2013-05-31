@@ -12,7 +12,7 @@ There are some example scenes in the `ExampleScenes/` folder, including:
 Two of these example scenes are annotated here on the RenderToolbox3 wiki.  Check out the [[MaterialSphere Example Scene]] and the [[ColorChecker Dragon Example Scene]].
 
 #### Blender
-To create your own scenes, you must model the camera, lights, shapes, and materials in a modeling application like Blender.  [Blender Cookie](http://cgcookie.com/blender/) has some helpful [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
+To create your own scenes, you must model the camera, lights, shapes, and materials in a modeling application.  RenderToolbox3 is currently set to use [Blender](http://blender.org).  [Blender Cookie](http://cgcookie.com/blender/) has some helpful [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
 The videos that are most relevant to RenderToolbox3 are:
 * [Download and Install](http://cgcookie.com/blender/2010/08/31/into-to-blender-downloading-and-installing/)
