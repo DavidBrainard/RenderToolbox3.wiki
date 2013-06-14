@@ -131,12 +131,12 @@ If you're using OS X 10.6 or later, you might be able to use the pre-built versi
 
 RenderToolbox3 includes a Matlab script called `MakeReadMultichannelEXR`, to help with building the mex-function from source.  It's located at:
 ```
-path-to-RenderToolbox3/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
+(path-to-RenderToolbox3)/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m
 ```
 
 In Matlab, type:
 ```
-cd path-to-RenderToolbox3/Utilities/ReadMultispectralEXR
+cd (path-to-RenderToolbox3)/Utilities/ReadMultispectralEXR
 MakeReadMultichannelEXR();
 ```
 This should result in a new `ReadMultichannelEXR()` mex-function.  It should also open a figure and display channel data from a test image, to verify that the function is working.
@@ -149,23 +149,58 @@ This should result in a new `ReadMultichannelEXR()` mex-function.  It should als
 
 **Note**: You might need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
 
-#### Testing Your Installation
-Once RenderToolbox3 is installed, you can try rendering some [example scenes](Example Scene Descriptions).  Some of the simple scenes are [[CoordinatesTest]], [[Checkerboard]], and [[Dragon]].  You can render these scenes like so:
+#### Checking Your Installation
+RenderToolbox3() contains a function that checks basic configuration and rendering functionality.  It's located at
 ```
-% render the CoordinatesTest scene
-MakeCoordinatesTest;
-
-% render the Checkerboard scene
-MakeCheckerboard;
-
-% render the Dragon scene
-MakeDragon;
+(path-to-RenderToolbox3)/Utilities/RenderToolbox3InstallationTest.m
 ```
-Each command should take seconds or minutes to complete, and should print lots of messages to the Matlab command window.  Then they should show some figures with rendered images.
 
-#### Validating Your Installation
-You might wish to verify that your installation of RenderToolbox3 is working correctly, and that your renderings "came out right".  To help with this validation, the RenderToolbox3 team makes an archive of reference renderings available in a GitHub repository called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
+If your path is configured correctly, you can run this function in Matlab:
+```
+renderResults = RenderToolbox3InstallationTest()
+```
 
-You can browse images from the GitHub web interface, in order to visually compare individual example scene renderings.
+The function will check some preferences for sanity and try to render a few example scenes.  Rendering might take a few minutes.  If all goes well, you should see figures appear that contain rendered images.
 
-You can also use the RenderToolbox3 `CompareAllExampleScenes()` function to compare your local renderings with archived renderings, automatically.
+The function will print messages related to sanity checks and rendering.  It will also return a `renderResults` struct with data about rendering results. 
+
+If you need to fix errors, you can run your configuration script and this installation test as a pair:
+```
+% make changes to your configuration script
+RenderToolbox3ConfigurationCopy
+
+% try again
+renderResults = RenderToolbox3InstallationTest()
+```
+
+#### Validating Your Renderings
+You might wish to verify that your renderings are coming out correctly.
+
+To help with this validation, the RenderToolbox3 team shares an archive of reference renderings in a GitHub repository called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
+
+You can browse sRGB images from the GitHub web interface, in order to visually compare individual example scene renderings.  For example, see these [coordinates test](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeCoordinatesTest/CoordinatesTest%20%28Mitsuba%29.png), [checkerboard](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeCheckerboard/Checkerboard%20%28Mitsuba%29.png), and [material sphere](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeMaterialSphere/MaterialSphere%20%28Mitsuba%29.png) example renderings.
+
+You can also clone the repository in order to obtain multi-spectral rendering data files.  Beware: the repository takes up more than 1GB.  The git command would look like this:
+```
+git clone https://github.com/DavidBrainard/RenderToolbox3-ReferenceData.git path-to-reference-data
+```
+Your `path-to-reference-data` can be any path you choose.
+
+Then you can generate example renderings locally, and compare them to the reference renderings.  The `CompareAllExampleScenes()` function will match up pairs of multi-spectral data files: one file generated locally and one data file from the reference repository.  For each pair, it can compute some comparison statistics and show a comparison visualization.
+
+Beware: these commands may take hours to complete:
+```
+% store lots of renderings in your output data folder
+renderResults = TestAllExampleScenes();
+
+% summarize renderings in the output data folder vs reference renderings
+visualize = 1;
+matchInfo = CompareAllExampleScenes([], referenceRoot, '', visualize);
+
+% look in detail at renderings from the coordinates test scene
+visualize = 2;
+CompareAllExampleScenes([], referenceRoot, 'CoordinatesTest', visualize);
+```
+The function will produce a summary figure with image comparison statistics.  When `visualize` = 2, it will also show a detailed comparison figure for each pair of multi-spectral data files.
+
+The function will also return a `matchInfo` struct with data about each matched pair of data files.
