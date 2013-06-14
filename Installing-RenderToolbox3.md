@@ -107,13 +107,13 @@ RenderToolbox3 contains a script that can help you set these values.  It's locat
 (path-to-RenderToolbox3)/Utilities/RenderToolbox3ConfigurationTemplate.m
 ```
 
-You should copy this script to a folder that's separate from RenderToolbox3, then edit your copy with values that are specific to your computer.  These will include your `path-to-PBRT` and `path-to-Mitsuba`.
+You should copy this script to a folder that's separate from RenderToolbox3 and rename it however you want.  You might call it `MyRenderToolbox3ConfigurationScript.m`.  Then edit your copy of the script with values that are specific to your computer.  These will include your `path-to-PBRT` and `path-to-Mitsuba`.
 
 If you compiled PBRT using your own custom spectrum sampling, you should also edit the "S" value near the bottom of the script.  See [[Spectrum Bands]] for more about spectral sampling and "S" values.
 
 When you're done customizing this script, you should run it in matlab:
 ```
-RenderToolbox3ConfigurationCopy;
+MyRenderToolbox3ConfigurationScript;
 ```
 
 This will establish RenderToolbox3 preference values.  You can see all the values using `getpref()`:
@@ -167,7 +167,7 @@ The function will print messages related to sanity checks and rendering.  It wil
 If you need to fix errors, you can run your configuration script and this installation test as a pair:
 ```
 % make changes to your configuration script
-RenderToolbox3ConfigurationCopy
+MyRenderToolbox3ConfigurationScript;
 
 % try again
 renderResults = RenderToolbox3InstallationTest()
