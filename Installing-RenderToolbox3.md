@@ -150,7 +150,7 @@ This should result in a new `ReadMultichannelEXR()` mex-function.  It should als
 **Note**: You might need to edit the `MakeReadMultichannelEXR` script with the OpenEXR installation location for your platform.
 
 #### Checking Your Installation
-RenderToolbox3() contains a function that checks basic configuration and rendering functionality.  It's located at
+RenderToolbox3 contains a function that checks basic configuration and rendering functionality.  It's located at
 ```
 (path-to-RenderToolbox3)/Utilities/RenderToolbox3InstallationTest.m
 ```
