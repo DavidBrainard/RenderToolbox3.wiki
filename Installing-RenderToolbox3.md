@@ -62,41 +62,6 @@ CleanMatlabPath();
 ```
 Then save your path.
 
-##### Paths and Preferences
-RenderToolbox3 needs to know where to find the renderers and where to store output files.  It uses Matlab's `getpref()`/`setpref()` mechanism to store these paths.
-
-First, you must make sure that RenderToolbox3 can find a path that the user is allowed to write to.  To check this, type
-```
-myPath = userpath()
-```
-This should return a string with the full path to a folder that you own.  If it returns an empty string or something else, you can set a folder of your choice.  For example:
-```
-myPath = '/Users/myName/myCustomFolder/';
-userpath(myPath);
-```
-
-Second, you must let RenderToolbox3 create its own `getpref()`/`setpref()` entries:
-```
-InitializeRenderToolbox(true);
-```
-The `true` argument causes preferences entries to be created from scratch.
-
-Third, you must modify the preferences based on where you installed the renderers.  On OS X, you should set values like these:
-```
-setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
-setpref('Mitsuba', 'app', fullfile(path-to-Mitsuba, 'Mitsuba.app'))
-```
-
-On Linux (and probably Windows?) you should set values like these:
-```
-setpref('PBRT', 'executable', fullfile(path-to-PBRT, 'pbrt'))
-setpref('Mitsuba', 'app', '')
-setpref('Mitsuba', 'executable', fullfile(path-to-Mitsuba, 'mitsuba'))
-setpref('Mitsuba', 'importer', fullfile(path-to-Mitsuba, 'mtsimport'))
-```
-
-Finally, if you are using a version of PBRT compiled with a custom spectrum sampling, you must modify some additional preference entries.  See [[Spectrum Bands]].
-
 ##### Java Heap Memory
 Some scenes will require large amounts of Java heap memory, when they are converted from Collada to PBRT scene format.
 
@@ -133,6 +98,30 @@ java.lang.Runtime.getRuntime.totalMemory
 java.lang.Runtime.getRuntime.freeMemory
 ```
 If `java.lang.Runtime.getRuntime.maxMemory` is close to one billion (1e9) then your heap should be big enough.
+
+##### Preferences
+You must configure RenderToolbox3 with several "preference" values, such as where it can find the renderers and where it's allowed to write output files.  RenderToolbox3 uses Matlab's `getpref()`/`setpref()` mechanism to store these values.
+
+RenderToolbox3 contains a script that can help you set these values.  It's located at
+```
+(path-to-RenderToolbox3)/Utilities/RenderToolbox3ConfigurationTemplate.m
+```
+
+You should copy this script to a folder that's separate from RenderToolbox3, then edit it with values that are specific to your computer.  These will include your `path-to-PBRT` and `path-to-Mitsuba`.
+
+If compiled PBRT using your own custom spectrum sampling, you should also edit the "S" value near the bottom of the script.  See [[Spectrum Bands]] for more about spectral sampling and "S" values.
+
+When you're done customizing this script, you should run it in matlab:
+```
+RenderToolbox3ConfigurationCopy;
+```
+
+This will establish RenderToolbox3 preference values.  You can see all the values using `getpref()`:
+```
+renderToolbox3Prefs = getpref('RenderToolbox3')
+pbrtPrefs = getpref('PBRT')
+mitsubaPrefs = getpref('Mitsuba')
+```
 
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
