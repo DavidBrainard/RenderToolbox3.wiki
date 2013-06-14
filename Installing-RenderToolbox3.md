@@ -126,6 +126,14 @@ For example, on one particular Mac, running OS X 10.6.8, with Matlab version  20
 ```
 This resulted in a heap size of 1024MB for Java in Matlab.
 
+You can check your Java heap settings in Matlab by looking at the following values:
+```
+java.lang.Runtime.getRuntime.maxMemory
+java.lang.Runtime.getRuntime.totalMemory
+java.lang.Runtime.getRuntime.freeMemory
+```
+If `java.lang.Runtime.getRuntime.maxMemory` is close to one billion (1e9) then your heap should be big enough.
+
 #### Building Mex Functions
 ##### ReadMultichannelEXR()
 RenderToolbox3 uses a custom mex-function for reading images in the [OpenEXR](http://www.openexr.com/) format.  This allows RenderToolbox3 to read multi-spectral output images from Mitsuba.
