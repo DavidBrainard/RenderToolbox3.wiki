@@ -109,7 +109,7 @@ RenderToolbox3 contains a script that can help you set these values.  It's locat
 
 You should copy this script to a folder that's separate from RenderToolbox3, then edit your copy with values that are specific to your computer.  These will include your `path-to-PBRT` and `path-to-Mitsuba`.
 
-If compiled PBRT using your own custom spectrum sampling, you should also edit the "S" value near the bottom of the script.  See [[Spectrum Bands]] for more about spectral sampling and "S" values.
+If you compiled PBRT using your own custom spectrum sampling, you should also edit the "S" value near the bottom of the script.  See [[Spectrum Bands]] for more about spectral sampling and "S" values.
 
 When you're done customizing this script, you should run it in matlab:
 ```
