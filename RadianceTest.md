@@ -90,7 +90,7 @@ _Automatic conversion to physical radiance units._ RenderToolbox3 automatically 
 ```
 (path-to-RenderToolbox3)/BatchRender/ComputeRadiometricScaleFactors.m
 ```
-This will store a new radiometric unit factor for each renderer as a Matlab preference value.  These will be applied automatically during batch render.  They can also be applied to renderer outputs "by hand" using the functions `PBRTDataToRadiance()` and `MitsubaDataToRadiance()`, located here:
+This will store a new radiometric unit factor for each renderer as a Matlab preference value.  These will be applied automatically by the BatchRender() function.  They can also be applied to renderer outputs "by hand" using the functions `PBRTDataToRadiance()` and `MitsubaDataToRadiance()`, located here:
 ```
 (path-to-RenderToolbox3)/BatchRender/PBRTDataToRadiance.m
 (path-to-RenderToolbox3)/BatchRender/MitsubaDataToRadiance.m
