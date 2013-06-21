@@ -50,7 +50,7 @@ A key fact we learned in this [[RadianceTest]] is that the output of both PBRT a
  
 For fixed camera properties, there is a one-to-one mapping between sensor illuminance and the radiance (Power per Area per Sr) of surfaces in the scene.  This means that for fixed camera properties, the radiance of surfaces in the scene is related to the image produced by the renderer by a single multiplicative scale factor. We'll call this factor the `rendererRadiometricUnitFactor`, and what we want to do here is figure out what that factor is.
  
-In this [[RadianceTest]], we render a reference condition that contains a perfect Lambertion diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance and angle don't matter, however.
+In this [[RadianceTest]], we render a reference condition that contains a perfect Lambertian diffuser with unit reflectance at all wavelengths under a point source with unit power at the same set of wavelengths.  The point source is 100 distance units from the diffuser, and the camera 7.1 distance units from the surface.  The camera distance and angle don't matter, however.
 
 To calculate the `rendererRadiometricUnitFactor`, we start with the power of the point light source in our rendered reference scene.  This is in units of Power per Unit Wavelength.
 ```
