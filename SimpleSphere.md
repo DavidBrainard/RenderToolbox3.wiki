@@ -13,7 +13,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a sphere made of the Ward material, with orange-looking diffuse reflectance and uniform specular reflectance.  A point light illuminates the sphere, with uniform intensity across the spectrum.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
+The scene contains a sphere made of the Ward material, with orange-looking diffuse reflectance and uniform specular reflectance.  A point light illuminates the sphere, using the CIE D65 "daylight" spectrum.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
 
 Each renderer rendered the scene once.  By visual inspection, the renderings are all similar.
 
