@@ -1,4 +1,4 @@
-The TableSphere scene compares renderings from PBRT and Mitsuba for a scene of modest complexity and realism.
+The TableSphere recipe compares renderings from PBRT and Mitsuba for a scene of modest complexity and realism.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/TableSphere/TableSphere%20%28PBRT%29.png]]
 
@@ -9,13 +9,11 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a Ward material sphere with beige-looking diffuse reflectance and uniform specular reflectance.  The sphere sits on a rectangular table of matte material and gray-looking reflectance.  The table stands on a floor of matte material and green-looking reflectance.  The floor is part of a room with 3 walls and a ceiling of matte material and gray-looking reflectance.
+The parent scene contains a mesh approximation of a sphere, sitting on a rectangular table.  The table stands on a floor, in a room with 3 walls and a ceiling.  A single point light illuminates the scene, from above and in front of the sphere, so that the sphere casts a shadow on the table.  A perspective camera views the sphere and table together, including the sphere's shadow.
 
-A single point light illuminates the scene, from above and in front of the sphere, so that the sphere casts a shadow on the table.
+The sphere is manipulated to use a Ward material sphere with beige-looking diffuse reflectance and uniform specular reflectance.  The table is manipulated to use matte material and gray-looking reflectance.  The  floor is manipulated to use green-looking reflectance.  The floor and walls are manipulated to use gray-looking reflectance.
 
-The camera views the sphere and table together, including the sphere's shadow.
-
-The scene was rendered with a path tracing integrator so that light could reflect realistically among the scene objects, especially between the table and the sphere in the region of the sphere's shadow.
+The mappings file specifies the path tracing light transport integrator so that light may reflect realistically among the scene objects, especially between the table and the sphere in the region of the sphere's shadow.
 
 The scene has 3 conditions that vary the emission spectrum of the point light:
  * In the "reddish" condition, the point light emits high intensity at long wavelengths and ramps down to low intensity at short wavelengths.  The ratio of high to low intensity is approximately 10:1.
@@ -27,13 +25,13 @@ In all conditions, the sphere has a prominent specular highlight.  The sphere ca
 By visual inspection the renderings from PBRT and Mitsuba are similar.
 
 #### Rendering
-The script `MakeTableSphere.m` produced the images above.  It is located at here:
+The executive script `MakeTableSphere.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/TableSphere/MakeTableSphere.m
 ```
 
 #### Figure
-The script `MakeTableSphereFigure.m` produces a summary of results from the 3 TableSphere conditions.
+The executive script `MakeTableSphereFigure.m` produces a figure with a summary of results from the 3 TableSphere conditions.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/TableSphere/TableSphereFigure.png]]
 
