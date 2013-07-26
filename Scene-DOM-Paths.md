@@ -1,9 +1,13 @@
 RenderTooblox3 defines a syntax called "Scene DOM Paths", which facilitates working with XML files.  RenderTooblox3 works with a few kinds of XML file:
-* Collada scene files
-* Mitsuba [[Adjustments Files]]
-* PBRT [[Adjustments Files]]
+* Collada parent scene files
+* Mitsuba-native scene files and [[Adjustments Files]]
+* PBRT-XML scene files and [[Adjustments Files]]
+
+PBRT-XML files are used by RenderToolbox3's `ColladaToPBRT()` utility.  They are an intermediate between Collada parent scene files and PBRT-native plain text files.
 
 XML is nice because it allows RenderToolbox3 to read and write file data through a convenient [Document Object Model](http://en.wikipedia.org/wiki/Document_Object_Model), aka DOM, instead of reading and writing plain text. Scene DOM Paths specify which parts of an XML file the DOM should access.
+
+Scene DOM paths may be used in mappings files, in inside `Mitsuba-path` and `PBRT-path` blocks.  See [[Mappings File Format]] and [[Mappings Syntax]]. 
 
 #### Overview of XML Structure
 XML files use a structured syntax based on **elements** and **attributes**.
@@ -12,7 +16,7 @@ XML files use a structured syntax based on **elements** and **attributes**.
 
 **Attributes** are attached to elements, and describe them.  Each attribute is attached to one element, and an element may have any number of attributes.  All attributes have a string name and a string value.
 
-Here is an XML example, taken from a Collada scene file:
+Here is an XML example, taken from a Collada parent scene file:
 ```
       <node id="Camera" type="NODE">
         <translate sid="location">0 0 5</translate>
