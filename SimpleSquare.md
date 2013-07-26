@@ -1,4 +1,4 @@
-The SimpleSquare scene tests a simple rendering principle: that the spectrum of light reflected from an object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination impinging on the object.
+The SimpleSquare recipe tests a simple rendering principle: that the spectrum of light reflected from an object should be equal to the element-wise product of the object's reflectance spectrum and the spectrum of illumination impinging on the object.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSquare/SimpleSquare%20%28PBRT%29.png]]
 
@@ -9,20 +9,22 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a square planar matte reflector, directly facing the camera.  A point light using the CIE D65 "daylight" emission spectrum sits behind the camera.  Although the light, camera, and reflector are collinear, the point light is able to illuminate the reflector, and the camera casts no shadow. 
+The parent scene contains a square reflector, directly facing the camera.  A point light sits behind the camera.  Although the light, camera, and reflector are collinear, the point light is able to illuminate the reflector, and the camera casts no shadow. 
+
+The point light is manipulated to use the CIE D65 "daylight" emission spectrum.  The reflector is manipulated to use a matte material, with various reflectances.
 
 The scene has 24 conditions that vary the reflectance of the the reflector.  Each condition uses a different reflectance spectrum from the Macbeth Color Checker chart.
 
 By visual inspection, the PBRT and Mistuba renderings are similar.
 
 #### Rendering
-The script `MakeSimpleSquare.m` produced the images above.  It is located at here:
+The executive script `MakeSimpleSquare.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/SimpleSquare/MakeSimpleSquare.m
 ```
 
 #### Figure
-The script `MakeSimpleSquareFigure.m` produces a summary of results from the  SimpleSquare conditions.
+The executive script `MakeSimpleSquareFigure.m` produces a summary of results from the  SimpleSquare conditions.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSquare/SimpleSquareFigure.png]]
 
