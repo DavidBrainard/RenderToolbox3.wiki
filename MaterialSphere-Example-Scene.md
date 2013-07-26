@@ -1,8 +1,8 @@
-The MaterialSphere example scene is minimal.  It contains a polygon approximation of a sphere, illuminated by a single point light.  The scene is rendered with 3 different sphere materials: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
+The MaterialSphere example recipe is minimal.  The Collada parent scene contains a mesh approximation of a sphere, illuminated by a single point light.  The recipe produces a family of 3 renderer-native scene files and renderings, each with a different different sphere material: matte, anisotropic Ward, and metal.  The final montage is a row of 3 spheres.
 
 This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
 
-The scene file and example code are located in the RenderToolbox3 repository at:
+The full recipe is located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/MaterialSphere/
 ```
@@ -16,31 +16,29 @@ _Above, PBRT rendered the MaterialSphere scene, 3 times, with the sphere materia
 _Above, Mitsuba rendered the MaterialSphere scene, 3 times, with the sphere material as a variable._
 
 #### Files
-The MaterialSphere uses 4 files:
-* `MaterialSphere.dae` is the Collada scene file, with camera, point light, sphere, and default material.
-* `MakeMaterialSphere.m` is the Matlab script that generates renderings and the final montage.
+The MaterialSphere recipe uses 4 files:
+* `MaterialSphere.dae` is the Collada parent scene file, with camera, point light, sphere, and default material.
+* `MakeMaterialSphere.m` is the Matlab executive script that generates renderings and the final montage.
 * `MaterialSphereMappings.txt` introduces new materials and sampled spectra to the scene.
 * `MaterialSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
 
 Read more below, about how each file contributes to the final montage.
 
 #### MaterialSphere.dae
-`MaterialSphere.dae` is the Collada scene file that is the basis for the MaterialSphere renderings and montage.  You can view the scene with a modeling application like Blender.
+`MaterialSphere.dae` is the Collada parent scene file that is the basis for the MaterialSphere renderings and montage.  You can view the scene with a modeling application like Blender.
 
 In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `MaterialSphere.dae`.  You should be able to explore the scene and each scene object.
 
 #### MakeMaterialSphere.m
-`MakeMaterialSphere.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.  It also produces several sensor images, which are alternative representations of the multi-spectral renderings, based on arbitrary color matching functions. 
+`MakeMaterialSphere.m` is the executive script that binds together the Collada parent scene with a conditions file and mappings file.  It invokes RenderToolbox3 utilities to produce a family of renderer-native scene files and renderings, and a final sRGB montage.  It also produces several sensor images, which are alternative representations of the multi-spectral renderings, based on arbitrary color matching functions. 
 
-Here is the full text, with comments:
+Here is the text of the executive script, with comments:
 ```
 %% Render the MaterialSphere scene with 3 materials.
-clear;
-clc;
 
 %% Choose example files, make sure they're on the Matlab path.
 AddWorkingPath(mfilename('fullpath'));
-sceneFile = 'MaterialSphere.dae';
+parentSceneFile = 'MaterialSphere.dae';
 conditionsFile = 'MaterialSphereConditions.txt';
 mappingsFile = 'MaterialSphereMappings.txt';
 
@@ -51,6 +49,9 @@ hints.whichConditions = [];
 % pixel size of each rendering
 hints.imageWidth = 200;
 hints.imageHeight = 160;
+
+% put outputs in a subfolder named like this script
+hints.outputSubfolder = mfilename();
 
 %% Choose some color matching functions to make sensor images.
 % choose several Pyschtoolbox matching functions
@@ -82,21 +83,21 @@ for renderer = {'Mitsuba', 'PBRT'}
     hints.renderer = renderer{1};
     
     % make 3 multi-spectral renderings, saved in .mat files
-    sceneFiles = MakeSceneFiles(sceneFile, conditionsFile, mappingsFile, hints);
-    outFiles = BatchRender(sceneFiles, hints);
+    nativeSceneFiles = MakeSceneFiles(parentSceneFile, conditionsFile, mappingsFile, hints);
+    radianceDataFiles = BatchRender(nativeSceneFiles, hints);
     
     % condense multi-spectral renderings into one sRGB montage
     montageName = sprintf('MaterialSphere (%s)', hints.renderer);
     montageFile = [montageName '.png'];
     [SRGBMontage, XYZMontage] = ...
-        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma, hints);
+        MakeMontage(radianceDataFiles, montageFile, toneMapFactor, isScaleGamma, hints);
     
     % display the sRGB montage
     ShowXYZAndSRGB([], SRGBMontage, montageName);
     
     % make some sensor images, in addition to the sRGB montage
     sensorImages = MakeSensorImages( ...
-        outFiles, matchFuncs, matchSampling, matchNames, hints);
+        radianceDataFiles, matchFuncs, matchSampling, matchNames, hints);
 end
 ```
 
@@ -105,13 +106,13 @@ end
 
 It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It sets parameters of the point light, to make sure that it behaves with realistic inverse-square attenuation.  It also specifies sphere material properties in three different blocks of code.
 
-The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These groups refer to the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name.
+The sphere material properties are contained in blocks of code that use group names: `matteGroup`, `wardGroup`, and `metalGroup`.  These group names are used in the conditions file, below.  The conditions file specifies a keyword variable, `groupName` which causes blocks of code to be switched on and off according to the current group name.
 
 Switching on and off whole blocks of code allows a lot of flexibility.  In this example, the different materials use unrelated parameters, and different numbers of parameters.
 
-**Note**: sphere material spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
+**Note**: sphere material spectra are specified in multi-spectral data spd-files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.
 
-Here is the full text, with comments:
+Here is the mappings file text, with comments:
 ```
 Collada {
     % swap camera handedness from Blender's Collada output
