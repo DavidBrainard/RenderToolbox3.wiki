@@ -1,4 +1,4 @@
-The Interreflection scene demonstrates how renderers can control the reflection of light among scene objects, and how these reflections affect the spectrum of light that reaches the camera and perceived object color.
+The Interreflection recipe demonstrates how renderers can control the reflection of light among scene objects, and how these reflections affect the spectrum of light that reaches the camera and perceived object color.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interreflection/Interreflection%20%28PBRT%29.png]]
 
@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains two square panels, arranged in a "V".  Both panels use matte material.  The panel on the left, the "blue" panel, is a perfect reflector of short wavelengths and does not reflect long wavelengths.  The panel on the right, the "white" panel, is a perfect reflector of all wavelengths.  The camera and a point light with uniform white emission sit outside the "V", so as to view the interior angle.
+The parent scene contains two square panels, arranged in a "V".  The camera and a point light with uniform white emission sit outside the "V", so as to view the interior angle.  Both panels are manipulated to use matte material.  The panel on the left, the "blue" panel, is a perfect reflector of short wavelengths and does not reflect long wavelengths.  The panel on the right, the "white" panel, is a perfect reflector of all wavelengths.
 
 The scene has 3 conditions that affect how light reflects between the panels:
  * In the "reference" condition, the scene is rendered with a path tracing integrator, which allows light to reflect back and forth between the panels, and allows the white panel to acquire some "blueness" from the blue panel.
@@ -17,13 +17,13 @@ The scene has 3 conditions that affect how light reflects between the panels:
  * In the "convex" condition, the panels are rotated so that the camera views their exterior angle instead of their interior angle.  Even with the path tracing integrator, there is no opportunity for light to reflect between panels, and the white panel acquires no "blueness".
 
 #### Rendering
-The script `MakeInterreflection.m` produced the images above.  It is located at here:
+The executive script `MakeInterreflection.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Interreflection/MakeInterreflection.m
 ```
 
 #### Figure
-The script `MakeInterreflectionFigure.m` produces a summary of results from the 3 Interreflection conditions.
+The executive script `MakeInterreflectionFigure.m` produces a figure summarizing the results from the 3 Interreflection conditions.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interreflection/InterreflectionFigure.png]]
 
