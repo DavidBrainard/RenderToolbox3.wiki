@@ -38,7 +38,7 @@ hints.imageHeight = 160;
 % resources like images and spectrum files should use relative paths
 hints.isAbsoluteResourcePaths = false;
 
-% put output files in a subfolder named like this script
+% put output files in a subfolder named like this executive script
 hints.outputSubfolder = mfilename();
 
 %% Create scene files for Mistuba and PBRT.
@@ -89,4 +89,4 @@ Note the section labeled `Create scene files for Mistuba and PBRT`.  This code p
 
 All of the recipe files and auxiliary files in the `outputFolder` could be copied to a new machine, which we might call "machine B".
 
-Machine B could execute the next section of code, labeled `Render with Mitsuba and PBRT`.  This code picks out scene files from the specified `outputFolder`, which would have been copied from "machine A".  These scene files refer to the auxiliary geometry, spectrum, and image files located in the same folder.  In order for the renderers to locate these files during rendering, the script changes directory to the copied `outputFolder`.  That way, "machine B" could render the scene files and produce montages similar to the original [[MaterialSphere Example Scene]] montages.
+Machine B could execute the next section of code, labeled `Render with Mitsuba and PBRT`.  This code picks out scene files from the specified `outputFolder`, which would have been copied from "machine A".  These scene files refer to the auxiliary geometry, spectrum, and image files located in the same folder.  In order for the renderers to locate these files during rendering, the executive script changes directory to the copied `outputFolder`.  That way, "machine B" could render the scene files and produce montages similar to the original [[MaterialSphere Example Scene]] montages.
