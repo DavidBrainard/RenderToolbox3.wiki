@@ -88,7 +88,6 @@ prefs =
            tempFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/temp'
      outputDataFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/data'
     outputImageFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/images'
-    % etc...
 ```
 
 You can customize the default output folders using Matlab's built-in `setpref()` function:
