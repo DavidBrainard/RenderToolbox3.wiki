@@ -1,10 +1,10 @@
-The Interior example scene uses a Blender model created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  It contains more objects than other example scenes, and I had to go through some extra steps before rendering with RenderToolbox3.
+The Interior recipe uses a Blender model created by [Nextwave Multimedia](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Collada parent scene contains more objects than other parent scenes.
 
-This page describes the extra steps.  Many of these steps would apply to other complex scenes.
+This page describes some extra steps I had to take before rendering with RenderToolbox3.  Many of these steps would apply to other complex scenes.
 
 This page assumes you are already somewhat familiar with Blender and RenderToolbox3.  See [[Getting Started]] for some Blender basics.  See [[MaterialSphere Example Scene]] and [[ColorChecker Dragon Example Scene]] for more about RenderToolbox3.
 
-The Interior scene file and example code are located in the RenderToolbox3 repository at:
+The Interior recipe is located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Interior/
 ```
@@ -18,12 +18,12 @@ _Above, PBRT rendered the Interior scene with the path-tracing integrator._
 _Above, Mitsuba rendered the Interior scene with the path-tracing integrator._
 
 #### Overview
-The Interior scene required some extra steps before I could render it with RenderToolbox3.  Some steps addressed the unusually large number of objects in the scene.  Some steps addressed the fact that the scene was not originally intended for use with RenderToolbox3.
+The Interior recipe required some extra steps before I could render it with RenderToolbox3.  Some steps addressed the unusually large number of objects in the scene.  Some steps addressed the fact that the scene was not originally intended for use with RenderToolbox3.
 
 The extra steps involved a web browser, Blender, and Matlab.
 
 ##### Download from Nextwave (web browser)
-The Interior example scene started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
+The Interior recipe started with a free Blender model from Nextwave Multimedia.  Thanks to Nextwave for making lots of free Blender models available!
 
 As of December 2012, the free Blender models are posted at the [Nextwave website](http://www.nextwavemultimedia.com/html/3dblendermodel.html).  The Interior scene used the model called _3D Architectural and Interior view_.  The download link at that site gave me a file called `interior.zip`.  Unzipping the file gave me some folders, including `interior/source/interio.blend` ("interio" might be a typo for "interior".  It is also Basque for "inside".).
 
@@ -41,7 +41,7 @@ Blender's scene object **outliner** helped me with many of the steps below.  Thi
 **Note**: I used Blender version 2.63.  For more tips about using Blender, see [Blender Cookie](http://cgcookie.com/blender/). In particular, see the [Getting Started videos](http://cgcookie.com/blender/get-started-with-blender/).
 
 ##### Tweak the Camera (Blender)
-The camera in this scene uses some Blender features that interfere with RenderToolbox3.  I had to disable these before exporting to Collada.
+The camera in this parent scene uses some Blender features that interfere with RenderToolbox3.  I had to disable these before exporting to Collada.
 
 First, I turned off the "AutoTrack" feature, which constrains what the camera can look at.
   * In the  **outliner**, I selected the `Camera` object by clicking it.
@@ -81,7 +81,7 @@ Finally, I positioned the camera for a good view.
 At this point the camera was all set.
 
 ##### Improve Lighting (Blender)
-The Interior scene has a few spot lights placed inside the room.  These do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts:
+The Interior parent scene has a few spot lights placed inside the room.  These do not fully illuminate the room.  Even when rendered with the path-tracing integrator that allows light to reflect among objects in the scene, renderings that use just the spot lights look dark and dominated by grainy artifacts:
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-direct-spots-only%20%28Mitsuba%29.png]]
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/render/interior-small-path-spots-only%20%28Mitsuba%29.png]]
@@ -90,7 +90,7 @@ _Above, Mitsuba rendered the Interior scene with only spot lights inside the roo
 
 Blender solves this problem with ambient lights that light up the whole scene.  But RenderTooblox3 does not use ambient lights because they are unrealistic.
 
-Instead, I added large area lights to the scene, like picture windows.  These are outlined in orange in the Blender screenshot below:
+Instead, I added large area lights to the parent scene, like picture windows.  These are outlined in orange in the Blender screenshot below:
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/area-lights.png]]
 
@@ -110,7 +110,7 @@ Now the Blender scene was ready for RenderToolbox3.  I exported a Collada file w
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Interior/blender/export.png]]
 
 ##### Generate a Mappings File (Matlab)
-The Collada file scene contains many shapes and lights with uninformative names like `Cube.057` and `Lamp.009`.   It would have been tedious and error-prone to write a mappings file by hand that specified reflectance and emission spectra for all of these objects!
+The parent scene contains many shapes and lights with uninformative names like `Cube.057` and `Lamp.009`.   It would have been tedious and error-prone to write a mappings file by hand that specified reflectance and emission spectra for all of these objects!
 
 Instead, I used the RenderToolbox3 function `WriteDefaultMappingsFile()`.  It wrote a mappings file that contained a default material and spectrum for each object.
 ```
@@ -156,7 +156,7 @@ Note that the mesh names started out in Blender as `CameraLight` and `WallLight`
 The actual mappings used for the renderings on this page, with all my modifications, is `InteriorMappings.txt`.
 
 ##### Render (Matlab)
-The script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada file as described and modified above.  It renders the scene with PBRT and Mitsuba, with conditions that vary the image size, light transport integrator, and lighting.
+The executive script `MakeInterior.m` produced the renderings on this this page.  The script looks for an `interio.dae` Collada parent scene file as described and modified above.  It produces a family of renderer-native scene files and renderings with PBRT and Mitsuba, based on a conditions file that manipulates the  image size, light transport integrator, and lighting.
 
 The direct-lighting integrator was the quickest.  It produced clean images but did not allow realistic reflections among objects.  This resulted in lots of shadows, and shadows with sharp edges.  The path-tracing integrator took a lot longer but produced images that look lighter and more natural.  Generally, the path-tracing integrator forces a tradeoff between long rendering times and noisy image artifacts.
 
