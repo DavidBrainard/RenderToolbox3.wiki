@@ -1,4 +1,4 @@
-The RadianceTest scene tests renderer outputs for consistency with physical radiance units.  It varies things like light intensity, distance between light and target, and distance between target and camera, and checks for expected changes in output magnitude.
+The RadianceTest recipe tests renderer outputs for consistency with physical principles.  It varies things like light intensity, distance between light and target, and distance between target and camera, and checks for expected changes in output magnitude.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RadianceTest/RadianceTest%20%28PBRT%29.png]]
 
@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a point light with unit intensity at all wavelengths, shining on the surface of a square reflector.  The vector connecting the point light to the center of the reflector is normal to the reflector's surface.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle.  The vector connecting the center of the camera to the center of the reflector makes a 45 degree angle with the reflector's surface normal.
+The parent scene contains a point light with unit intensity at all wavelengths, shining on the surface of a square reflector.  The vector connecting the point light to the center of the reflector is normal to the reflector's surface.  The reflector has a matte material with perfect reflectance at all wavelengths.  A camera views the reflector from "above" and at an angle.  The vector connecting the center of the camera to the center of the reflector makes a 45 degree angle with the reflector's surface normal.
 
 The scene has 8 conditions that affect how much light should reach the reflector and the camera:
  * The "reference" condition establishes a baseline for comparison, with several parameters set to "usual" values:
@@ -29,13 +29,13 @@ The scene has 8 conditions that affect how much light should reach the reflector
 For PBRT and Mitsuba, the results of all conditions are consistent with physical expectations for point lights, area lights, diffuse reflectors, and pinhole cameras.
 
 #### Rendering
-The script `MakeRadianceTest.m` produced the images above.  It is located at here:
+The executive script `MakeRadianceTest.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/RadianceTest/MakeRadianceTest.m
 ```
 
 #### Figure
-The script `MakeRadianceTestFigure.m` produces a summary of results from the  RadianceTest conditions.
+The executive script `MakeRadianceTestFigure.m` produces a figure with a summary of results from the  RadianceTest conditions.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RadianceTest/RadianceTestFigure.png]]
 
