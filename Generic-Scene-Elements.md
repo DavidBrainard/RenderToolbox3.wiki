@@ -1,4 +1,4 @@
-RenderToolbox3 defines a few "Generic Scene Elements" that can be used with both PBRT and Mitsuba.  Generic scene elements make it easier to specify things like the camera, lights, and materials, because they can be specified once, instead of once per renderer.
+RenderToolbox3 defines a few "Generic Scene Elements" that can be specified in mappings files and applied to  with both PBRT and Mitsuba.  Generic scene elements make it easier to specify things like the camera, lights, and materials, because they can be specified once, instead of once per renderer.
 
 Generic scene elements must be specified in the [mappings file](Mappings File Format), inside `Generic` blocks.  They must use [scene target](Mappings Syntax) syntax.
 
