@@ -1,8 +1,8 @@
-The Dragon example scene contains a dragon model in the corner of a room, illuminated with 2 area lights.  The ColorChecker version of the scene uses 24 sampled spectra to render the dragon in 24 colors.  The final 4x6 montage of 24 dragons resembles a standard ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) chart.
+The ColorChecker Dragon parent scene contains a dragon model in the corner of a room, illuminated with 2 area lights.  The scene is manipulated with 24 multi-spectral reflectnaces to produce a family of 24 renderer-native scene files and renderings.  The renderings are processed to make a 4x6 sRGB montage of 24 dragons, which resembles a standard ["Color Checker"](http://www.babelcolor.com/main_level/ColorChecker.htm) chart.
 
 This wiki page assumes you are already somewhat familiar with Blender.  See [[Getting Started]] for some Blender basics.
 
-The scene file and example code are located in the RenderToolbox3 repository at:
+The complete rendering recipe is located in the RenderToolbox3 repository at:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Dragon/
 ```
@@ -16,35 +16,53 @@ _Above, PBRT rendered the Dragon scene, 24 times, with the dragon's color as a v
 _Above, Mitsuba rendered the Dragon scene, 24 times, with the dragon's color as a variable._
 
 #### Files
-The ColorChecker Dragon uses 4 files:
-* `Dragon.dae` is the Collada scene file with camera, lights, dragon, floor, walls, and default materials.
-* `MakeDragonColorChecker.m` is the Matlab script that generates renderings and the final montage.
-* `DragonColorCheckerMappings.txt` introduces new materials and sampled spectra to the scene.
+The ColorChecker Dragon recipe uses 4 files:
+* `Dragon.dae` is the Collada parent scene file with camera, lights, dragon, floor, walls, and default materials.
+* `MakeDragonColorChecker.m` is the executive script that generates renderings and the final montage.
+* `DragonColorCheckerMappings.txt` introduces new materials and multi-spectral reflectances to the scene.
 * `DragonColorCheckerConditions.txt` lists 24 sampled spectra, for 24 the renderings.
 
 Read more below, about how each file contributes to the final montage.
 
-**Note**: the `Dragon/` folder contains other files as well, which can render the Dragon scene in different ways.
+**Note**: the `Dragon/` folder contains several other Dragon recipes that use the same Collada parent scene file.  See [[Dragon]].
 
 #### Dragon.dae
-`Dragon.dae` is the Collada scene file that is the basis for the ColorChecker Dragon renderings and montage.  You can view the scene with a modeling application like Blender.
+`Dragon.dae` is the Collada parent scene file that is the basis for the ColorChecker Dragon family of renderings and montage.
 
-In Blender, try creating a new empty scene.  You might need to delete a few objects that Blender adds by default.  Then try clicking **File** -> **import** -> **COLLADA (.dae)**, and choosing `Dragon.dae`.  You should be able to explore the scene and each scene object.
+You can view the parent scene with a modeling application like Blender:
+  * Create a new empty scene.
+  * You might need to delete a few objects that Blender adds by default.
+  * Clicking **File** -> **import** -> **COLLADA (.dae)**, and choose `Dragon.dae`.
+
+You should be able to explore the parent scene and each scene object.
 
 #### MakeDragonColorChecker.m
-`MakeDragonColorChecker.m` is the top-level Matlab script that renders the scene.  It chooses input and output files, sets renderer options, invokes PBRT and Mitsuba, and assembles multi-spectral renderings from each renderer into a final sRGB montage.
+`MakeDragonColorChecker.m` is the executive script that renders the scene.  It binds together the COLLADA parent scene file with a conditions file and a manipulations file and invokes RenderToolbox3 utilities that create a family of renderer-native scene files and renderings, and a final sRGB montage.
 
-Here is the full text, with comments:
+Here is the full executive script, with comments:
 ```
 %% Render the Dragon scene with 24 ColorChecker colors.
-clear;
-clc;
 
 %% Choose example files, make sure they're on the Matlab path.
 AddWorkingPath(mfilename('fullpath'));
-sceneFile = 'Dragon.dae';
+parentSceneFile = 'Dragon.dae';
 conditionsFile = 'DragonColorCheckerConditions.txt';
 mappingsFile = 'DragonColorCheckerMappings.txt';
+
+%% Choose batch renderer options.
+% which colors to use, [] means all
+hints.whichConditions = [];
+
+% pixel size of each rendering
+hints.imageWidth = 150;
+hints.imageHeight = 120;
+hints.outputSubfolder = mfilename();
+
+%% Move to temp folder before creating new files.
+originalFolder = pwd();
+tempFolder = GetOutputPath('tempFolder', hints);
+AddWorkingPath(tempFolder);
+cd(tempFolder);
 
 %% Make a fresh conditions file.
 % choose spectrum file names and output image names
@@ -61,15 +79,6 @@ varNames = {'imageName', 'dragonColor'};
 varValues = cat(2, imageNames, fileNames);
 WriteConditionsFile(conditionsFile, varNames, varValues);
 
-%% Choose batch renderer options.
-
-% which colors to use, [] means all
-hints.whichConditions = [];
-
-% pixel size of each rendering
-hints.imageWidth = 150;
-hints.imageHeight = 120;
-
 %% Render with Mitsuba and PBRT.
 
 % how to convert multi-spectral images to sRGB
@@ -83,26 +92,28 @@ for renderer = {'Mitsuba', 'PBRT'}
     hints.renderer = renderer{1};
     
     % make 24 multi-spectral renderings, saved in .mat files
-    sceneFiles = MakeSceneFiles(sceneFile, conditionsFile, mappingsFile, hints);
-    outFiles = BatchRender(sceneFiles, hints);
+    nativeSceneFiles = MakeSceneFiles(parentSceneFile, conditionsFile, mappingsFile, hints);
+    radianceDataFiles = BatchRender(nativeSceneFiles, hints);
     
     % condense multi-spectral renderings into one sRGB montage
     montageName = sprintf('%s (%s)', 'DragonColorChecker', hints.renderer);
     montageFile = [montageName '.png'];
     [SRGBMontage, XYZMontage] = ...
-        MakeMontage(outFiles, montageFile, toneMapFactor, isScaleGamma, hints);
+        MakeMontage(radianceDataFiles, montageFile, toneMapFactor, isScaleGamma, hints);
     
     % display the sRGB montage
     ShowXYZAndSRGB([], SRGBMontage, montageName);
 end
+
+cd(originalFolder);
 ```
 
 #### DragonColorCheckerMappings.txt
-`DragonColorCheckerMappings.txt` is the mappings file, which modifies the scene with things that Collada doesn't know about.
+`DragonColorCheckerMappings.txt` is the mappings file, which modifies the parent scene with things that Collada doesn't know about.
 
-It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing any default materials from Collada.  It converts 2 mesh objects in the Collada scene into area lights that shine with a daylight spectrum
+It swaps the handedness of the scene camera, so that Collada, PBRT, and Mitsuba cameras all agree.  It specifies matte material for the floor, walls, and dragon, replacing any default materials from Collada.  It converts 2 mesh objects in the Collada scene into area lights that shine with a daylight spectrum.
 
-**Note**: some spectra are specified in `.spd` spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75 (other intensities will be interpolated).
+**Note**: some spectra are specified in spd-spectrum files.  These can be found in the RenderToolbox3 `RenderData/` subfolder.  Other spectra are specified as lists of wavelength:intensity pairs.  For example, `300:0.75 800:0.75` specifies that the intensity at 300nm and 800nm should be 0.75 (other intensities will be interpolated between these endpoints).
 
 The parenthetical text `(dragonColor)` refers to the conditions file, below.  `dragonColor` is a variable that gets replaced with a different value for each rendering condition.  In this case, it gets replaced with a different sampled spectrum, for each of 24 different conditions.
 
@@ -145,16 +156,16 @@ For the ColorChecker Dragon, contains a list of 24 `.spd` spectrum files.  These
 
 Here is the full text:
 ```
-imageName	        dragonColor	
-macbethDragon-1         mccBabel-1.spd	
-macbethDragon-2	        mccBabel-2.spd	
-macbethDragon-3	        mccBabel-3.spd	
-macbethDragon-4	        mccBabel-4.spd	
-macbethDragon-5	        mccBabel-5.spd	
-macbethDragon-6	        mccBabel-6.spd	
-macbethDragon-7	        mccBabel-7.spd	
-macbethDragon-8	        mccBabel-8.spd	
-macbethDragon-9	        mccBabel-9.spd	
+imageName	dragonColor	
+macbethDragon-1	mccBabel-1.spd	
+macbethDragon-2	mccBabel-2.spd	
+macbethDragon-3	mccBabel-3.spd	
+macbethDragon-4	mccBabel-4.spd	
+macbethDragon-5	mccBabel-5.spd	
+macbethDragon-6	mccBabel-6.spd	
+macbethDragon-7	mccBabel-7.spd	
+macbethDragon-8	mccBabel-8.spd	
+macbethDragon-9	mccBabel-9.spd	
 macbethDragon-10	mccBabel-10.spd	
 macbethDragon-11	mccBabel-11.spd	
 macbethDragon-12	mccBabel-12.spd	
