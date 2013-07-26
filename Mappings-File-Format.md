@@ -1,9 +1,9 @@
-The "mappings file" is the central point of control for RenderToolbox3.  It connects the Collada scene file, the [conditions file](Conditions File Format), and the renderer [adjustments file](Adjustments Files) and allows these files to exchange values.  It also allows the user to introduce new values, including values that are renderer-specific.
+The RenderToolbox3 "mappings file" connects the Collada parent scene file, the [conditions file](Conditions File Format), and the renderer-specific [adjustments file](Adjustments Files) and allows these files to exchange values.  It also allows the user to introduce new values, including values that are renderer-specific.
 
 The mappings file contains multiple "mappings", which are lines of text, described on the [mappings](Mappings Syntax) page.
 
 ## Layout
-The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A mapping is a single line of text that modifies part of the scene.  A block gathers up one or more related mappings.
+The mappings file should be a plain text file with **mappings** laid out in **blocks**.  A mapping is a single line of text that modifies a scene element or specifies a renderer behavior.  A block gathers up one or more related mappings.
 
 A simple mappings file might look like this:
 ```
@@ -43,7 +43,7 @@ red.spd
 gold.spd
 orange.spd
 ```
-The conditions file specifies 3 values for `dragonColor`, so the scene would be rendered 3 times.  Each time, a different value would be substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
+The conditions file specifies 3 values for `dragonColor`.  The result would be a family of 3 renderer-native scene files and renderings, each with a different value substituted into the mapping, in place of the parenthetical text `(dragonColor)`.
 
 See [[Conditions File Format]] for more about conditions files.
 
