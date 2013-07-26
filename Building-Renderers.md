@@ -1,6 +1,6 @@
-RenderToolbox3 uses sampled spectra instead of RGB colors.  This improves rendering accuracy, but requires the renderers to be built from source with a few modifications.
+RenderToolbox3 requires renderers that render in multi-spectral fashion (that is, on a wavelength-by-wavelength basis) .  This improves rendering accuracy, but requires the renderers to be built from source with a few modifications.
 
-If you use OS X 10.6 or higher, you should be able to use pre-built renderers.  Here is [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and here is [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip).
+If you use OS X 10.6 or higher, you might be able to use renderers pre-built by the RenderToolbox3 team.  Here is [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and here is [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip).
 
 Below, you can read an overview of building each renderer from source.
 
