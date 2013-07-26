@@ -1,16 +1,8 @@
-RenderToolbox3 uses adjustments files to supplement Collada scene files.  Together, the adjustments file and the Collada scene file make a complete 3D scene, suitable for physically-based rendering.
+RenderToolbox3 uses adjustments files during conversion of Collada parent scene files to renderer-native scene files.  First, a Collada file is converted to a default renderer-native scene file.  Then, elements from the adjustments file modify or replace elements of the default renderer-native scene file.  Adjustments files and renderer-native scene files must use the same XML file format.
 
-Collada files are designed to be portable and compatible with many applications.  Thus, they contain the kinds of scene elements that applications tend to agree on, like cameras, lights, polygon meshes, and RGB colors.
+Collada parent scene files and default renderer-native scene files contain elements that are portable across applications, like cameras, lights, polygon meshes, and RGB colors.  Adjustments files may introduce scene elements that are phyiscally-based or renderer-specific, like light transport **sample generators** and **integrators**, **multi-spectral** reflectances and illuminant spectra.
 
-In contrast, adjustments files are designed to work with individual renderers.  Thus, they can contain renderer-specific scene elements, like light transport **sample generators** and **integrators**, and **sampled spectra**.
-
-Before rendering, RenderToolbox3 merges the Collada scene file and adjustments file to make one renderer-specific scene file.  The merging involves:
-* converting the Collada scene file to renderer-specific format
-* supplementing the scene with new elements from the adjustments file
-* replacing elements of the scene with elements from the adjustments file
-* modifying elements of the scene with values from the adjustments file
-
-Usually you won't need to write your own adjustments file.  RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and you can specify additional renderer-specific adjustments in the [Mappings File](Mappings File Format).
+Usually you won't need to write your own adjustments file.  RenderTooblox3 has default adjustments files for PBRT and Mitsuba, and supplements these with elements that you specify in the [conditions file](Conditions File Format) and [mappings file](Mappings File Format).
 
 Read on to learn about how adjustments work, behind the scenes.
 
@@ -25,7 +17,7 @@ The `RenderData/` sub-folder of RenderToolbox3 contains default adjustments file
 Two supplementary scene elements are light transport **sample generators** and **integrators**.  Both PBRT and Mitsuba use these scene elements, although they define them with different syntax.
 
 ##### PBRT
-Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a custom schema expected by the RenderToolbox3 `ColladaToPBRT()` converter.
+Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustments.xml`.  The adjustments file uses a custom RenderToolbox3 PBRT-XML format.
 ```
 <Sampler id="sampler" type="lowdiscrepancy">
     <parameter name="pixelsamples" type="integer">8</parameter>
@@ -35,7 +27,7 @@ Here is an excerpt from the default PBRT adjustments file, `PBRTDefaultAdjustmen
 ```
 These adjustments specify a default **sample generator** and **integrator**.
 
-The `ColladaToPBRT()` converter would include these scene elements along with scene elements from a Collada scene file.  The result would be a PBRT scene file that contained the specified sample generator and integreator, as in this excerpt:
+The `ColladaToPBRT()` converter would include these scene elements along with scene elements from a Collada parent scene file.  The result would be a PBRT scene file that contained the specified sample generator and integreator, as in this excerpt:
 ```
 # Sampler
 Sampler "lowdiscrepancy" 
@@ -46,7 +38,7 @@ SurfaceIntegrator "directlighting"
 ```
 
 ##### Mitsuba
-Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments file is XML-based, and uses a Mistuba schema that is very similar to Mitsuba scene files.
+Here is an excerpt from the default Mitsuba adjustments file, `MitsubaDefaultAdjustments.xml`.  The adjustments uses Mistuba's own XML format.
 ```
 <sampler id="Camera-camera_sampler" type="ldsampler">
     <integer name="sampleCount" value="8"/>
@@ -73,10 +65,10 @@ Mitsuba's scene converter would include these scene elements along with scene el
 </integrator>
 ```
 
-#### Replacing and Modifying: Adjustments in the Mappings File
-The [mappings file](Mappings File Format) can specify scene adjustments to be added to the adjustments file.  The examples below use the mappings file to introduce a new material and **sampled spectra** to a scene.
+#### Replacing and Modifying: Manipulations in the Mappings File
+The [mappings file](Mappings File Format) can specify scene manipulations to be applied to the adjustments file.  The examples below use the mappings file to introduce a new material and **multi-spectral** reflectances and illuminant spectra to a scene.
 
-Consider a Collada scene file that contains a dragon model and a distant sun light.  The scene could be converted to PBRT or Mitsuba without any adjustments, but the dragon would use a boring default material type, and the material and light would use simple RGB colors.
+Consider a Collada parent scene file that contains a dragon model and a distant sun light.  The scene could be converted to PBRT or Mitsuba without any manipulations, but the dragon would use a boring default material type, and the material and light would use simple RGB colors.
 
 The examples below show how adjustments can replace the default material with a renderer-specific material, and modify an existing light to use a sampled spectrum.
 
@@ -97,7 +89,7 @@ LightSource "distant"
 ```
 The material has the `id` "DragonMaterial-material", and it has the default type `uber`.  The light has the `id` "Sun-light".  Both scene elements use `rgb` colors.
 
-The following mappings adjust the scene with a replacement material of the PBRT type `plastic`.  They also adjust the scene to use **sampled spectra** for the plastic reflectance and the light emission:
+The following mappings adjust the scene with a replacement material of the PBRT type `plastic`.  They also adjust the scene to use a **multi-spectral** reflectance for the plastic reflectance and a **multi-spectral** spectrum for the light:
 ```
 % PBRT-style plastic
 PBRT {
@@ -115,7 +107,7 @@ Generic {
 ```
 These adjustments use [Scene Target](Mappings Syntax) syntax.
 
-Using these adjustments, the PBRT scene file would contain the replacement plastic material and **sampled spectra**:
+Using these adjustments, the PBRT scene file would contain the replacement plastic material and light spectrum:
 ```
 # material DragonMaterial-material
 MakeNamedMaterial "DragonMaterial-material" 
@@ -130,7 +122,7 @@ LightSource "distant"
   "point from" [0 0 0] 
   "point to" [0 0 -1] 
 ```
-The plastic material and the light use sampled spectra specified in `.spd` files.
+The plastic material and the light use sampled spectra specified in spd-files.
 
 ##### Mitsuba
 Without any adjustments, the dragon scene would be converted to a Mitsuba scene file with default material and RGB colors:
@@ -145,7 +137,7 @@ Without any adjustments, the dragon scene would be converted to a Mitsuba scene 
 ```
 The material has the `id` "DragonMaterial-material", and it has the default type `diffuse`.  The light has the `id` "Sun-light".  Both scene elements use `rgb` colors.
 
-The following mappings adjust the scene with a replacement material of the Mitsuba type `plastic`.  They also adjust the scene to use **sampled spectra** for the plastic reflectance and the light emission:
+The following mappings adjust the scene with a replacement material of the Mitsuba type `plastic`.  They also adjust the scene to use a **multi-spectral** reflectnace for the plastic reflectance and a **multi-spectral** light emission spectrum:
 ```
 Mitsuba {
     DragonMaterial-material:bsdf:roughplastic
@@ -159,9 +151,9 @@ Generic {
     Sun-light:intensity.spectrum = D65.spd
 }
 ```
-Again, these adjustments use [Scene Target](Mappings Syntax) syntax.
+Again, these manipulations use [Scene Target](Mappings Syntax) syntax.
 
-Using these adjustments, the Mitsuba scene file would contain the replacement plastic material and **sampled spectra**:
+Using these manipulations, the Mitsuba scene file would contain the replacement plastic material and light spectrum:
 ```
 <bsdf id="DragonMaterial-material" type="roughplastic">
     <float name="alpha" value="0.1"/>
@@ -173,4 +165,4 @@ Using these adjustments, the Mitsuba scene file would contain the replacement pl
     <spectrum filename="D65.spd" name="irradiance"/>
 </emitter>
 ```
-Again, the plastic material and the light use sampled spectra specified in `.spd` files.
+Again, the plastic material and the light use sampled spectra specified in spd-files.
