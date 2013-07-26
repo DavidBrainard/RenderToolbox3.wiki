@@ -1,6 +1,6 @@
-The Dice example scene shows 4 6-sided dice in mid-roll.  It uses a 6-sided die model made in Blender (version 2.63), and wraps the model in a texture defined in an OpenEXR image file.
+The Dice recipe renders four 6-sided dice in mid-roll.  The 6-sided die model was made with Blender version 2.63, based on some Blender tutorials.  The recipe and wraps the dice in a bitmap texture defined in an OpenEXR image file.
 
-This page outlines how the scene was created, and includes links to relevant Blender tutorials.  It should apply to other RenderToolbox3 scenes that use textures.  In particular, it shows how to define and export UV texture coordinates with Blender.
+This page outlines how the scene was created, and includes links to relevant Blender tutorials.  It shows how to define and export UV texture coordinates with Blender.  This should apply to other RenderToolbox3 recipes that use textures.  
 
 This wiki page assumes you are already somewhat familiar with Blender and RenderToolbox3.  See [[Getting Started]] for some Blender basics.  See [[MaterialSphere Example Scene]] and [[ColorChecker Dragon Example Scene]] for more about RenderToolbox3.
 
@@ -16,7 +16,7 @@ _Above, Mitsuba rendered the Dice scene with the direct-lighting integrator._
 #### Modeling the Die (Blender)
 The Dice scene began with a model of a 6-sided die.  This video tutorial, ["How to Create a Dice Cube using Blender"](http://youtu.be/ssz9gcP0Ggg), was pretty easy to follow.  The video refers to Blender version 2.5, but it agrees well with version 2.63.
 
-The tutorial shows how to create a die with rounded edges that look good in Blender.  These rely on a Blender feature called "Subsurf modifier".  In order to export the rounded edges, you must _apply_ the modifier to the die's mesh data.  You can do this by clicking on the "Apply" button in the Subsurf dialog, as discussed in this [Blender forum](http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d).
+The tutorial shows how to create a cube-shaped die with rounded edges that look good in Blender.  These rely on a Blender feature called "Subsurf modifier".  In order to export the rounded edges, you must _apply_ the modifier to the die's mesh data.  You can do this by clicking on the "Apply" button in the Subsurf dialog, as discussed in this [Blender forum](http://www.blender.org/forum/viewtopic.php?p=70226&sid=03e5b18ccdbba955ec7fda8e9359048d).
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Subsurf%20dialog.png]]
 
@@ -48,7 +48,7 @@ Although it came from the rough-edged die, it will still work with the rounded d
 The renderings above used a similar UV layout image, with red circles and blue squares drawn in.
 
 #### Collada Export (Blender)
-You can copy and modify the die to produce a fun scene.  This scene also contains a floor, a sun light, and a point light.  When you have a scene you like, you can export a Collada file for use with RenderToolbox3:
+You can copy and modify the die to produce a fun parent scene.  In this parent scene, the die is copied, translated, and rotated four times, to evoke tumbling dice.  This parent scene also contains a floor, a sun light, and a point light.  When you have a parent scene you like, you can export a Collada file for use with RenderToolbox3:
 
 **File** -> **Export** -> **COLLADA (.dae)**
 
@@ -57,7 +57,7 @@ RenderToolbox3 defines a generic mappings syntax for assigning texture images to
 
 The first step is to define a new texture based on an image file.  OpenEXR images should work for both PBRT and Mitsuba.  The next step is to assign the texture to a target material, in this case the material of the dice.  All the hard work of wrapping the image around the dice is handled by the renderers, based on the UV coordinates created in Blener.
 
-This excerpt from `DiceMappings.txt` demonstrates the RenderToolbox3 generic syntax for working with textures:
+This excerpt from the mappings file, `DiceMappings.txt`, demonstrates the RenderToolbox3 generic syntax for working with textures:
 ```
 % specify the reflectance bitmap for the dice
 Generic {
