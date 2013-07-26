@@ -1,6 +1,6 @@
-RenderToolbox3 uses sampled spectra instead of RGB colors. This improves rendering accuracy, but requires a little bookkeeping to keep track of spectrum bands.
+RenderToolbox3 uses renderers that render in multi-spectra (wavelength-by-wavelength) fashion. This improves rendering accuracy and allows users to specify multi-spectral reflectances and illuminant spectra, but requires a little bookkeeping to keep track of spectrum bands.
 
-This page describes spectrum bands as seen from renderers and RenderToolbox3.
+This page describes spectrum bands as seen from renderers, RenderToolbox3, and the Psychophysics toolbox.
 
 #### Renderers
 The renderers PBRT and Mitsuba must be [built from source](Building Renderers) in order to use sampled spectra.  We have pre-built versions of [PBRT](http://color.psych.upenn.edu/rtb/downloads/pbrt.zip), and [Mitsuba](http://color.psych.upenn.edu/rtb/downloads/Mitsuba.zip) which sample the spectrum with 31 bands, in the range 395-705nm.  These should work with OS X 10.6.
