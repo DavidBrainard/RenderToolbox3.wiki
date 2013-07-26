@@ -156,16 +156,16 @@ For the ColorChecker Dragon, contains a list of 24 `.spd` spectrum files.  These
 
 Here is the full text:
 ```
-imageName	dragonColor	
-macbethDragon-1	mccBabel-1.spd	
-macbethDragon-2	mccBabel-2.spd	
-macbethDragon-3	mccBabel-3.spd	
-macbethDragon-4	mccBabel-4.spd	
-macbethDragon-5	mccBabel-5.spd	
-macbethDragon-6	mccBabel-6.spd	
-macbethDragon-7	mccBabel-7.spd	
-macbethDragon-8	mccBabel-8.spd	
-macbethDragon-9	mccBabel-9.spd	
+imageName		dragonColor	
+macbethDragon-1		mccBabel-1.spd	
+macbethDragon-2		mccBabel-2.spd	
+macbethDragon-3		mccBabel-3.spd	
+macbethDragon-4		mccBabel-4.spd	
+macbethDragon-5		mccBabel-5.spd	
+macbethDragon-6		mccBabel-6.spd	
+macbethDragon-7		mccBabel-7.spd	
+macbethDragon-8		mccBabel-8.spd	
+macbethDragon-9		mccBabel-9.spd	
 macbethDragon-10	mccBabel-10.spd	
 macbethDragon-11	mccBabel-11.spd	
 macbethDragon-12	mccBabel-12.spd	
