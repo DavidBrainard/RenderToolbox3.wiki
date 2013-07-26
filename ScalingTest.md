@@ -1,4 +1,4 @@
-The ScalingTest scene tests which rendering parameters affect the absolute magnitude of renderer outputs.  It varies things like camera lens radius and exposure time, and the number of light samples and image pixels used to create output images.
+The ScalingTest recipe probes which rendering parameters affect the absolute magnitude of renderer outputs.  It varies things like camera lens radius and exposure time, and the number of light samples and image pixels used to create output images.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/ScalingTest/ScalingTest%20%28PBRT%29.png]]
 
@@ -9,7 +9,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a sphere with matte material and green-looking reflectance, illuminated by a point light with uniform intensity across the spectrum.  The camera views the sphere from "below" the point light, so that the light, camera and sphere are not collinear.
+The parent scene contains a sphere illuminated by a point light.  The camera views the sphere from "below" the point light, so that the light, camera and sphere are not collinear.  The sphere is manipulated to use a matte material and green-looking reflectance.  The point light is manipulated to emit uniform intensity across the spectrum.  
 
 The scene has 6 conditions that might affect the absolute values of the pixel spectrum components that the renderers write into their output image files:
  * The "reference" condition establishes a baseline for comparison, with several parameters set to "usual" values:
@@ -31,13 +31,13 @@ For PBRT, 2 conditions affected output magnitude.  In the "2xSamples" condition,
 For Mitsuba, none of the conditions affected the absolute magnitude of output image pixels.  It seems that Mitsuba normalizes its output for changes in number of light samples and width of image reconstruction filter, where PBRT does not.
 
 #### Rendering
-The script `MakeScalingTest.m` produced the images above.  It is located at here:
+The executive script `MakeScalingTest.m` produced the images above.  It is located at here:
 ```
 (path-to-RenderToolbox3)/ExampleScenes/ScalingTest/MakeScalingTest.m
 ```
 
 #### Figure
-The script `MakeScalingTestFigure.m` produces a summary of results from the  ScalingTest conditions.
+The executive script `MakeScalingTestFigure.m` produces a figure with a summary of results from the  ScalingTest conditions.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/ScalingTest/ScalingTestFigure.png]]
 
