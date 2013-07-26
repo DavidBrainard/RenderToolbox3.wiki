@@ -1,17 +1,17 @@
 RenderToolbox3 needs to know where to find input files and where to put output files.  Here are the conventions for input files and the preferences you can set for output files.
 
 ### Input Files
-Input files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know!
+Input files include Collada parent scene files, and conditions files, mappings files, executive scripts, and auxiliary files like multi-spectral reflectance and illuminant data files, and bitmap texture images.  All of these files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know!
 
 Read on for some details that apply to different kinds of input file.
 
 ##### Function Arguments
-Functions like `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` take input files as arguments.  These include Collada scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
+RenderToolbox3 utilities like `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` take input files as arguments.  These include Collada parent scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
 
 Here are sample invokations of `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` with different kinds of input files:
 ```
 % plain file name
-myColladaScene = 'coolScene.dae';
+myColladaParentScene = 'coolScene.dae';
 
 % relative path
 myMappingsFile = 'mappingsStuff/coolScene/coolMappings.txt';
@@ -20,13 +20,13 @@ myMappingsFile = 'mappingsStuff/coolScene/coolMappings.txt';
 myConditionsFile = '/users/my-user-name/conditions-lists/coolConditions.txt';
 
 % render and make a montage
-sceneFiles = MakeSceneFiles(myColladaScene, myConditionsFile, myMappingsFile);
-outputFiles = BatchRender(sceneFiles);
-MakeMontage(outputFiles, 'myCoolMontage.png');
+rendererNativeFiles = MakeSceneFiles(myColladaParentScene, myConditionsFile, myMappingsFile);
+radianceDataFiles = BatchRender(rendererNativeFiles);
+MakeMontage(radianceDataFiles, 'myCoolMontage.png');
 ```
 
 ##### Indirect References
-Mappings files and conditions files may in turn refer to other files, like spectrum ".spd" files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in `which()` function.
+Mappings files and conditions files may in turn refer to other files, like multi-spectral data spd-files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in `which()` function.
 
 For example, a mappings file might refer to the spectrum file called `D65.spd`:
 ```
@@ -52,7 +52,7 @@ end
 Throughout the current rendering, RenderToolbox3 would use the absolute path name in place of the plain file name.  This would allow renderers to locate arbitrary files, even though the renderers don't know about the Matlab path.
 
 ##### Current Folder Automatically Added to the Path
-The `which()` function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, `BatchRender()` temporarily adds the current folder to the path.  The result would be similar to this code:
+The `which()` function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, `MakeSceneFiles()` temporarily adds the current folder to the path.  The result would be similar to this code:
 ```
 AddWorkingPath(pwd());
 ```
@@ -101,7 +101,7 @@ setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
 setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
 ```
 
-It's a good idea for all these folders to be different because you might want archive, delete them, or overwrite at different times separately.
+It's a good idea for all these folders to be different because you might want archive, delete them, or overwrite them separately or at different times.
 
 ##### Hints instead of `setpref()`
 Using `setpref()` as above will change the output folders for all subsequent renderings.  You can use a "hints" struct to pick the output folders for just the current rendering.  For example:
@@ -123,3 +123,41 @@ hints = GetDefaultHints()
 ```
 
 When you pass a hints struct to `MakeSceneFiles()`, `BatchRender()`, or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any subsequent renderings.
+
+##### Output Subfolders #####
+RenderToolbox3 can automatically append a subfolder to any of the output folders above.  This is useful for grouping related outputs, such as outputs that were generated by the same executive script.
+
+You can chose the default ouptut subfolder name using setpref():
+```
+setpref('RenderToolbox3', 'outputSubfolder', 'my-ouput-name');
+```
+
+You can also choose the ouput subfodler for a single recipe using a `hints` struct:
+```
+hints.outputSubfolder = 'my-ouput-name';
+```
+
+Setting the `ouputSubfolder` to the empty string `''` causes RenderToolbox3 not to append any subfolder to the output subfolders above.
+
+You can access full output folder names, including any `outputSubfolder`, using the `GetOutputPath()` utility:
+```
+hints.outputSubfolder = 'my-ouput-name';
+disp(GetOutputPath('tempFolder', hints));
+disp(GetOutputPath('outputDataFolder', hints));
+disp(GetOutputPath('outputImageFolder', hints));
+
+hints.outputSubfolder = 'another-ouput-name';
+disp(GetOutputPath('tempFolder', hints));
+disp(GetOutputPath('outputDataFolder', hints));
+disp(GetOutputPath('outputImageFolder', hints));
+```
+This would result in
+```
+/Users/my-user-name/Documents/MATLAB/render-toolbox/temp/my-ouput-name
+/Users/my-user-name/Documents/MATLAB/render-toolbox/data/my-ouput-name
+/Users/my-user-name/Documents/MATLAB/render-toolbox/images/my-ouput-name
+/Users/my-user-name/Documents/MATLAB/render-toolbox/temp/another-ouput-name
+/Users/my-user-name/Documents/MATLAB/render-toolbox/data/another-ouput-name
+/Users/my-user-name/Documents/MATLAB/render-toolbox/images/another-ouput-name
+```
+This example uses a `hints` struct to specify the temporary `outputSubfolder`.  `hints` may also be omitted, in which case `GetOutputPath()` will use the value from `setpref('RenderToolbox3', 'outputSubfolder')`.
