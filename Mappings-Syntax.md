@@ -1,6 +1,6 @@
-A "mapping" is a line of text that associates a value with part of a 3D scene.  Mappings can modify values in the Collada scene file, or in the [adjustments file](Adjustments Files) for the current renderer.  Modifying the adjustments file allows users to specify scene elements that Collada doesn't know about, like sampled spectra and area lights.
+A "mapping" is a line of text that specifies a manipulation to be applied to a scene element, or a renderer behavior.  Mappings can modify values in the Collada scene file, or in the [adjustments file](Adjustments Files) for the current renderer.  Modifying the adjustments file allows users to specify scene elements that Collada doesn't know about, like sampled spectra and area lights.
 
-Combined with a [conditions file](Conditions File Format), mappings can cause one scene to be rendered with multiple variants. 
+Combined with a [conditions file](Conditions File Format), mappings can allow a single parent scene to be converted into a family of related renderer-native scene files and renderings.
 
 Mappings must be specified in a [mappings file](Mappings File Format).
 
