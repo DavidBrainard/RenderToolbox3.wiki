@@ -72,4 +72,4 @@ Generic {
 }
 ```
 
-The last step is to render the image!  The script `MakeDice.m` produced the renderings at the top of this page.
+The last step is to render the image!  The executive script `MakeDice.m` produced the renderings at the top of this page.
