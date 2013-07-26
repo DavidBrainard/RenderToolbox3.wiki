@@ -1,4 +1,4 @@
-The SimpleSphere scene compares outputs from 3 different renderers: PBRT, Mitsuba, and the [Sphere Renderer Toolbox](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).  The Sphere Renderer Toolbox tests some rendering principles with a simple implementation, so it is able to validate the outputs from relatively complex renderers.
+The SimpleSphere recipe compares outputs from 3 different renderers: PBRT, Mitsuba, and the [Sphere Renderer Toolbox](https://github.com/DavidBrainard/SphereRendererToolbox/wiki).  The Sphere Renderer Toolbox tests some rendering principles with a simple implementation, so it is able to validate the outputs from relatively complex renderers.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphere%20%28PBRT%29.png]]
 
@@ -13,18 +13,21 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The scene contains a sphere made of the Ward material, with orange-looking diffuse reflectance and uniform specular reflectance.  A point light illuminates the sphere, using the CIE D65 "daylight" spectrum.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
+The parent scene contains a sphere illuminated by a point light.  The camera views the sphere under orthographic projection.  The camera is located "below" and to the "left" of the point light, so that the light, camera, and sphere are not collinear.
 
-Each renderer rendered the scene once.  By visual inspection, the renderings are all similar.
+The sphere is manipulated to use the Ward material, with orange-looking diffuse reflectance and uniform specular reflectance.   The point light is manipulated to use the CIE D65 "daylight" spectrum.  
+
+Each renderer renders the scene once.  By visual inspection, the renderings are all similar.
 
 #### Rendering
-The scripts `MakeMatlabSimpleSphere.m` and `MakeSimpleSphere.m` produced the images above.  They are located at here:
+The executive scripts `MakeMatlabSimpleSphere.m` and `MakeSimpleSphere.m` produced the images above.  They are located at here:
 ```
+(path-to-RenderToolbox3)/ExampleScenes/SimpleSphere/MakeMatlabSimpleSphere.m
 (path-to-RenderToolbox3)/ExampleScenes/SimpleSphere/MakeSimpleSphere.m
 ```
 
 #### Figure
-The script `MakeSimpleSphereFigure.m` produces a summary of results from the SimpleSphere renderings.
+The executive script `MakeSimpleSphereFigure.m` produces figure with a summary of results from the SimpleSphere renderings.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/SimpleSphere/SimpleSphereFigure.png]]
 
