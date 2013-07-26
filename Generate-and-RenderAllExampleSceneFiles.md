@@ -1,8 +1,8 @@
-`GenerateAllExampleSceneFiles.m` and `RenderAllExampleSceneFiles.m` are templates for separating scene file generation from rendering, using existing scripts that don't "know about" the separation.
+`GenerateAllExampleSceneFiles.m` and `RenderAllExampleSceneFiles.m` are templates for separating scene file generation from rendering, using existing executive scripts that don't "know about" the separation.
 
-For example, most of the rendering scripts in the RenderToolbox3 `ExampleScenes/` folder don't attempt to separate scene file generation from rendering--they invoke `MakeSceneFiles()`, then immediately invoke `BatchRender()`.
+For example, most of the excutivescripts in the RenderToolbox3 `ExampleScenes/` folder don't attempt to separate scene file generation from rendering--they invoke `MakeSceneFiles()`, then immediately invoke `BatchRender()`.
 
-Nevertheless, the two steps can be separated using global RenderToolbox3 preferences and invoking the rendering scripts twice: once to generate scene files and do a "dry run" instead of rendering, then a second time to reuse the generated scene files and actually render them.
+Nevertheless, the two steps can be separated using RenderToolbox3 preferences and invoking the rendering scripts twice: once to generate scene files and do a "dry run" instead of rendering, then a second time to reuse the generated scene files and actually render them.
 
 Separating scene file generation from rendering can be useful, even when both steps occur on the same system.  For example, on some computing clusters, computation "worker" nodes are unable to generate Mitsuba scene files because they don't have access to OpenGL.  To make use of such clusters, scene files must be generated from a special node that has OpenGL.  Then the generated scene files can be rendered using multiple worker nodes.
 
@@ -12,9 +12,9 @@ Separating scene file generation from rendering can be useful, even when both st
 ```
 
 #### GenerateAllExampleSceneFiles
-`GenerateAllExampleSceneFiles.m` is a template for generating scene files, but not rendering them, using existing scripts.  The scene files will be created in the RenderToolbox3 "temp" folder, which can be specified with `setpref('RenderToolbox3', 'tempFolder', myTempFolder)`, or with a `hints` struct passed to the `MakeSceneFiles()` function.
+`GenerateAllExampleSceneFiles.m` is a template for generating scene files, but not rendering them, using existing executive scripts.  The scene files will be created in the RenderToolbox3 "temp" folder, which can be specified with `setpref('RenderToolbox3', 'tempFolder', myTempFolder)`, or with a `hints` struct passed to the `MakeSceneFiles()` function.
 
-By default, `GenerateAllExampleSceneFiles.m` invokes a list of example scene rendering scripts located in the RenderToolbox3 `ExampleScenes` subfolder.  It would be possible to invoke any custom rendering scripts, instead.
+By default, `GenerateAllExampleSceneFiles.m` invokes a list of example scene executive scripts located in the RenderToolbox3 `ExampleScenes` subfolder.  It would be possible to invoke any custom rendering scripts, instead.
 
 Here is the full text, with comments:
 ```
