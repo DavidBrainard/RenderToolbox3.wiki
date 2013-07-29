@@ -14,9 +14,9 @@ Read on for some details and tips about creating each tag.
 ### v2.0-reference-data
 `v2.0-reference-data`, captures the state of the RenderToolbox3 reference renderings in the[ RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData) repository.
 
-It's a good idea to make this tag first, because generating reference renderings gives you a chance to review the renderings and verify that your release is working properly.
+It's a good idea to make this tag first, because generating reference renderings gives you a chance to review the renderings and verify that your release is working properly.  It's possible to generate reference renderings from any machine.  Here, I assume you're using the Rhino computer cluster that the RenderToolbox3 team has access to.
 
-This can take hours.  However, some shell scripts can make it relatively easy.
+Reference renderings can take hours.  However, some shell scripts on Rhino can make the process relatively easy.
 
 #### epic-scene-test.sh
 The `epic-scene-test.sh` script will generate reference renderings in two steps.
