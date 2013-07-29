@@ -27,7 +27,7 @@ First, the script will invoke Matlab on the Rhino head node in order to create r
 /home2/brainard/render-toolbox-3/epic-scene-test/images
 ```
 
-Now that the renderings are generated, you should compare them to the existing reference renderings and make sure that nothing has changed in a majorly bad way.  You can access the previous set of reference data from GitHub:
+Once the renderings are generated, you should compare them to the existing reference renderings and make sure that nothing has changed in a majorly bad way.  You can access the previous set of reference data from GitHub:
 ```
 git clone git@github.com:DavidBrainard/RenderToolbox3-ReferenceData.git
 ```
