@@ -32,3 +32,6 @@ Here is some low-level function documentation:
 
 Here is a little bit about the RenderToolbox3 team:
  * [[About Us]]
+
+Here are some tips for making RenderToolbox3 releases (for RenderToolbox3 team members):
+ * [[Making Releases]]
