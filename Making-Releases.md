@@ -4,10 +4,10 @@ You must be a RenderToolbox3 team member in order to make a release.  This means
 
 ### Overview
 Let's assume that you've already set goals for your release using the GitHub [issue Tracker](https://github.com/DavidBrainard/RenderToolbox3/issues) and that you've reached them all, and now you're ready to make a new release that captures the state of the code and documentation with the name `v2.0`.  You should create the following repository tags:
-  *  `v2.0-reference-data`, for the RenderToolbox3-ReferenceData repository master branch
-  *  `v2.0`, for the RenderToolbox3 main repository master branch
-  *  `v2.0-docs`, for the RenderToolbox3 main repository gh-pages branch
-  *  `v2.0-wiki`, for the RenderToolbox3 GitHub wiki repository master branch
+  *  `v2.0-reference-data`, for the RenderToolbox3-ReferenceData repository `master` branch
+  *  `v2.0`, for the RenderToolbox3 main repository `master` branch
+  *  `v2.0-docs`, for the RenderToolbox3 main repository `gh-pages` branch
+  *  `v2.0-wiki`, for the RenderToolbox3 GitHub wiki repository `master` branch
 
 Read on for some details and tips about creating each tag.
 
@@ -50,9 +50,9 @@ Running this script is a destructive operation!  It will remove the previous set
 
 ### v2.0, v2.0-docs, and v2.0-wiki
 The remaining tags capture the state of the main RenderToolbox3 GitHub project:
-  * `v2.0`, captures the state of the RenderToolbox3 code in the main repository `master` branch.
-  * `v2.0-docs`, captures the state of the RenderToolbox3 HTML function reference main repository `gh-pages` branch.
-  * `v2.0-wiki`, captures the state of the RenderToolbox3 wiki documentation in the RenderToolbox3 GitHub wiki repository.
+  * `v2.0` captures the state of the RenderToolbox3 code in the main repository `master` branch.
+  * `v2.0-docs` captures the state of the RenderToolbox3 HTML function reference main repository `gh-pages` branch.
+  * `v2.0-wiki` captures the state of the RenderToolbox3 wiki documentation in the wiki repository `master` branch
 
 The `create-release-tags.sh` shell script can create all of these tags automatically.  This script can be run from any machine, and is part of the RenderToolbox3 source code:
 ```
