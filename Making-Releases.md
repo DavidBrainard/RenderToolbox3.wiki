@@ -31,7 +31,7 @@ Once the renderings are generated, you should compare them to the existing refer
 ```
 git clone git@github.com:DavidBrainard/RenderToolbox3-ReferenceData.git
 ```
-You can compare your new renderings to the previous set of reference data data using the `CompareAllExampleScenes()` function.
+You can compare your new renderings to the previous set of reference renderings using the `CompareAllExampleScenes()` function.
 
 #### replace-gitub-reference-data.sh
 Once you're satisfied that your release is producing correct renderings, you can replace the previous set of reference data with your new reference data.  We usually keep just one set of reference data at a time, because the data sets are quite large.  It would be cumbersome to have to clone a git repository that contained several sets of old and new reference data.
