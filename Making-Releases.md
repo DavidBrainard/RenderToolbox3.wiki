@@ -3,7 +3,7 @@ This page is for RenderToolbox3 team members who want to make RenderToolbox3 rel
 You must be a RenderToolbox3 team member in order to make a release.  This means you mush have permission to push changes to the RenderToolbox3 repositories.  This also means you must have access to the "Rhino" computing cluster that RenderToolbox3 team uses for generating reference data.
 
 ### Overview
-Let's assume that you've already set goals for your release using the GitHub [issue Tracker](https://github.com/DavidBrainard/RenderToolbox3/issues) and now you're ready to make a new release that captures the state of the code and documentation with the name `v2.0`.  You should create the following repository tags:
+Let's assume that you've already set goals for your release using the GitHub [issue Tracker](https://github.com/DavidBrainard/RenderToolbox3/issues) and that you've reached them all, and now you're ready to make a new release that captures the state of the code and documentation with the name `v2.0`.  You should create the following repository tags:
   *  `v2.0-reference-data`, for the RenderToolbox3-ReferenceData repository master branch
   *  `v2.0`, for the RenderToolbox3 main repository master branch
   *  `v2.0-docs`, for the RenderToolbox3 main repository gh-pages branch
