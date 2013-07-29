@@ -72,7 +72,7 @@ Then it will regenerate the HTML function reference docs based on code comments 
 Finally, the script will create a `v2.0-wiki` tag in the RenderToolbox3 GitHub wiki repository.  This repository is separate from the main RenderToolbox3 code repository.  The script does not update the wiki at all, it just creates a tag to go along with the other release tags.  If you need to update the wiki for your release, you should do so before running `create-release-tags.sh`.
 
 ### Fixing Mistakes
-If you make a mistake, or you need to include new changes in your release, it should be save to re-create any of the tags above.
+If you make a mistake, or you need to include new changes in your release, You can re-create any of the tags above.
 
 `epic-scene-test.sh` and `replace-gitub-reference-data.sh` always replace old outputs with new outputs, so it should not matter how many times you re-execute them.
 
