@@ -65,7 +65,7 @@ WORKING_FOLDER="/Users/myUserName/RenderToolbox3-release-temp"
 ```
 You might also need to change other constants defined near the top of the script.
 
-The script will create a new `v2.0` for the RenderToolbox3 master branch.
+The script will create a new `v2.0` tag for the RenderToolbox3 master branch.
 
 Then it will regenerate the HTML function reference based on code comments that are in the `master` branch, using [Doxygen](http://www.stack.nl/~dimitri/doxygen/).  It will store the fresh HTML docs in the `gh-pages` branch and create a `v2.0-docs` tag.  The `gh-pages` branch is a special GitHub branch that allows docs to be served on the web.  See [the result](http://davidbrainard.github.io/RenderToolbox3/docs/html/index.html).
 
