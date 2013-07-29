@@ -67,7 +67,7 @@ You might also need to change other constants defined near the top of the script
 
 The script will create a new `v2.0` tag for the RenderToolbox3 master branch.
 
-Then it will regenerate the HTML function reference based on code comments that are in the `master` branch, using [Doxygen](http://www.stack.nl/~dimitri/doxygen/).  It will store the fresh HTML docs in the `gh-pages` branch and create a `v2.0-docs` tag.  The `gh-pages` branch is a special GitHub branch that allows docs to be served on the web.  See [the result](http://davidbrainard.github.io/RenderToolbox3/docs/html/index.html).
+Then it will regenerate the HTML function reference docs based on code comments that are in the `master` branch, using [Doxygen](http://www.stack.nl/~dimitri/doxygen/).  It will store the fresh HTML docs in the `gh-pages` branch and create a `v2.0-docs` tag.  The `gh-pages` branch is a special GitHub branch that allows docs to be served on the web.  See [the result](http://davidbrainard.github.io/RenderToolbox3/docs/html/index.html).
 
 Finally, the script will create a `v2.0-wiki` tag in the RenderToolbox3 GitHub wiki repository.  This repository is separate from the main RenderToolbox3 code repository.  The script does not update the wiki at all, it just creates a tag to go along with the other release tags.  If you need to update the wiki for your release, you should do so before running `create-release-tags.sh`.
 
