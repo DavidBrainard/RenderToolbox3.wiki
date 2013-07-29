@@ -16,6 +16,38 @@ Read on for some details and tips about creating each tag.
 
 It's a good idea to make this tag first, because generating reference renderings gives you a chance to review the renderings and verify that your release is working properly.
 
+This can take hours.  However, some shell scripts can make it relatively easy.
+
+#### epic-scene-test.sh
+The `epic-scene-test.sh` script will generate reference renderings in two steps.
+First, the script will invoke Matlab on the Rhino head node in order to create renderer-native scene files.  This must be done on the head node because the Mitsuba Collada importer requires OpenGL.  Then, the script will render all of the renderer-native scene files using the Rhino worker nodes.  It will store the outputs at
+```
+/home2/brainard/render-toolbox-3/epic-scene-test/temp
+/home2/brainard/render-toolbox-3/epic-scene-test/data
+/home2/brainard/render-toolbox-3/epic-scene-test/images
+```
+
+Now that the renderings are generated, you should compare them to the existing reference renderings and make sure that nothing has changed in a majorly bad way.  You can access the previous set of reference data from GitHub:
+```
+git clone git@github.com:DavidBrainard/RenderToolbox3-ReferenceData.git
+```
+You can compare your new renderings to the previous set of reference data data using the `CompareAllExampleScenes()` function.
+
+#### replace-gitub-reference-data.sh
+Once you're satisfied that your release is producing correct renderings, you can replace the previous set of reference data with your new reference data.  We usually keep just one set of reference data at a time, because the data sets are quite large.  It would be cumbersome to have to clone a git repository that contained several sets of old and new reference data.
+
+The `replace-gitub-reference-data.sh` script will replace the reference data in the RenderToolbox3-ReferenceData repository:
+```
+/home2/brainard/render-toolbox-3/epic-scene-test/replace-gitub-reference-data.sh
+```
+Before you run this script, you should edit it to specify the name of your RenderToolbox3 release:
+```
+RTB_VERSION="v2.0"
+```
+You might also need to change other constants defined near the top of the script.
+
+Running this script is a destructive operation!  It will remove the previous set of reference data in favor of your new data.  Once the reference data are replaced, the script will create the `v2.0-reference-data` tag in the RenderToolbox3-ReferenceData repository.
+
 ### v2.0
 `v2.0`, captures the state of the RenderToolbox3 code in the main RenderToolbox3 repository.
 
