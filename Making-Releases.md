@@ -11,16 +11,16 @@ Let's assume that you've already set goals for your release using the GitHub [is
 
 Read on for some details and tips about creating each tag.
 
-### `v2.0-reference-data`
+### v2.0-reference-data
 `v2.0-reference-data`, captures the state of the RenderToolbox3 reference renderings in the[ RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData) repository.
 
 It's a good idea to make this tag first, because generating reference renderings gives you a chance to review the renderings and verify that your release is working properly.
 
-### `v2.0`
+### v2.0
 `v2.0`, captures the state of the RenderToolbox3 code in the main RenderToolbox3 repository.
 
-### `v2.0-docs`
+### v2.0-docs
 `v2.0-docs`, captures the state of the RenderToolbox3 HTML documentation that is generated from [Doxygen](http://www.stack.nl/~dimitri/doxygen/) comments in the RenderToolbox3 code, in the main RenderToolbox3 repository.
 
-### `v2.0-wiki`
+### v2.0-wiki
 `v2.0-wiki`, captures the state of the RenderToolbox3 wiki documentation that is hosted at GitHub, in the GitHub wiki repository.
