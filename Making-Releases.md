@@ -78,4 +78,4 @@ If you make a mistake, or you need to include new changes in your release, it sh
 
 `create-release-tags.sh` forces tags to be updated, so even if you've already created a tag like `v2.0`, you can re-execute the script to have the tag updated to reflect new changes.
 
-You should only re-execute scripts for small changes, like silly bug fixes or typos.  If you make any larger changes, you should consider making new tags, as well.  Tags like `v2.1` or `v2.0.1` probably won't hurt anyone.
+You should only re-execute scripts for small changes, like silly bug fixes or typos.  If you make any larger changes, you should capture them with a new release.  Release names like `v2.1` and `v2.0.1` come cheap and won't hurt anyone.
