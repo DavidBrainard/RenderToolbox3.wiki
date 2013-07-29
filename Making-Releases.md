@@ -57,7 +57,7 @@ The remaining tags capture the state of the main RenderToolbox3 GitHub project:
 The `create-release-tags.sh` shell script can create all of these tags automatically.  This script can be run from any machine, and is part of the RenderToolbox3 source code:
 ```
 Utilities/create-release-tags.sh
-``` 
+```
 Before you run this script, you should edit it to specify the name of your RenderToolbox3 release and a working folder where it can clone repositories:
 ```
 RTB_VERSION="v2.0"
