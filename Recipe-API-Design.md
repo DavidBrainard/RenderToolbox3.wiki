@@ -10,7 +10,7 @@ A RenderToolbox3 recipe is a set of files that makes up a complete set of render
  - the executive script
  - any auxiliary files like spectrum definitions and textures
 
-Presently, it is up to users to manage these files separately and to combine them into a cohesive set of rendering instructions.  The Recipe API would provide data structures and utility functions that make it easy to create, execute, and archive a recipe as an intuitive unit.
+As of RenderToolbox3 1.1, it is up to users to manage these files separately and to combine them into a cohesive set of rendering instructions.  The Recipe API would provide data structures and utility functions that make it easy to create, execute, and archive a recipe as an intuitive unit.
 
 ### Recipe Data Struct
 The Recipe API should be centered around a Recipe Struct, which would contain references to individual recipe files and other useful data.
@@ -20,6 +20,7 @@ Several basic data fields would be required when creating a Recipe Struct.  Many
  - parentSceneFile
  - conditionsFile
  - mappingsFile
+ - auxiliaryFiles
  - hints
  - versionInfo
  - executiveScriptUserData
@@ -33,12 +34,20 @@ The Recipe Struct should also contain derived data fields and rendering data tha
  - montages (cell array of images, as from MakeMontage())
  - errorData (array of errors or exceptions from the most recent Recipe API function)
 
-It should be easy to create a new recipe and start configuring it.  The simplest recipe would be a struct with all the expected fields, and none of them filled in.  It should also be easy to supply several raw fields when making a new recipe.  RenderToolbox3 version info should be filled in automatically when the recipe is created.  If conditionsFile or mappingsFile is provided, it should be parsed right away the results should be added to the appropriate derived field.  If hints is not provided, default hints should be added to the hints field.
-recipe = NewRecipe(executiveScript, parentSceneFile, conditionsFile, mappingsFile, hints)
+### Creating a Recipe
+It should be easy to create a new recipe from scratch and start configuring it.  The simplest recipe would be a struct with all the expected fields, and none of them filled in.  It should also be easy to supply several basic data fields when making a new recipe.
+ - recipe = NewRecipe(executiveScript, parentSceneFile, conditionsFile, mappingsFile, hints)
 
-The recipe API should have functions to archive an entire recipe to disk, and also unarchive it back.  It could even zip the recipe using Matlab’s zip().  The zip archive would contain a mat-file that contains the recipe struct.  By default, the struct would be saved with only raw fields, and derived fields cleared out.  The user could choose to also save derived fields.  It would also contain copies of other files that are referenced from the recipe struct.  The archived recipe struct would have its file references changed to point to the copies in the archive.
-zipFileName = ArchiveRecipe(recipe, zipFileName, saveDerivedData)
-recipe = UnarchiveRecipe(zipFileName)
+RenderToolbox3 versionInfo should be filled in automatically when the recipe is created.  If conditionsFile or mappingsFile is provided, it should be parsed right away the results should be added to the appropriate derived data field.  If hints is provided, it should be added to the hints field.  If not, GetDefaultHints() hints should be added to the hints field.
+
+### Archiving a Recipe
+The recipe API should have functions to archive an entire recipe to disk, and also unarchive it from disk.  The archive should contain all files and data necessary for rendering the recipe.  It should be possible to archive a recipe on one machine, send it to another machine, and immediately render there recipe on the new machine.
+
+The archive itself should be a single file, created with using Matlab’s zip().  The zip archive should contain a mat-file that contains the Recipe Struct itself.  The zip archive should also contain copies of any recipe files and auxiliary files referenced from the Recipe Struct.  The archived Recipe Struct should have its file references changed so that they point to file copies in the archive, not to original files on the local machine.
+
+By default, the Recipe Struct should be saved with only basic data fields, and derived fields should be cleared out.  There should be an option to also include derived data fields in the archive:
+ - zipFileName = ArchiveRecipe(recipe, zipFileName, saveDerivedData)
+ - recipe = UnarchiveRecipe(zipFileName)
 
 Once a user has a recipe, it should be easy to invoke recipe utilities.  These would fill in derived fields of the recipe.  A utility like renderRecipe() would have preconditions, like parsing the conditions file, parsing the mappings file, and generating native scene files.  Recipe utilities should check for preconditions and attempt to satisfy any preconditions automatically.  Recipe utilities should attempt to save errors and catch exceptions, and add them to the recipe’s errorData field, and print warnings, instead of crashing.  This should facilitate debugging for large unattended batch jobs. 
 recipe = ReadRecipeMappings(recipe)
