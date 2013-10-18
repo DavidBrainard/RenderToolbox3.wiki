@@ -32,7 +32,7 @@ The Recipe Struct should also contain derived data fields and rendering data tha
  - renderings (cell array of renderings, as from BatchRender())
  - images (cell array of images, as from MakeSensorImages())
  - montages (cell array of images, as from MakeMontage())
- - errorData (array of errors or exceptions from the most recent Recipe API function)
+ - errorData (cell array of errors or exceptions from Recipe API functions)
 
 ### Creating a Recipe
 It should be easy to create a new recipe from scratch and start configuring it.  The simplest recipe would be a struct with all the expected fields, and none of them filled in.  It should also be easy to supply several basic data fields when making a new recipe.
@@ -49,24 +49,35 @@ By default, the Recipe Struct should be saved with only basic data fields, and d
  - zipFileName = ArchiveRecipe(recipe, zipFileName, saveDerivedData)
  - recipe = UnarchiveRecipe(zipFileName)
 
-Once a user has a recipe, it should be easy to invoke recipe utilities.  These would fill in derived fields of the recipe.  A utility like renderRecipe() would have preconditions, like parsing the conditions file, parsing the mappings file, and generating native scene files.  Recipe utilities should check for preconditions and attempt to satisfy any preconditions automatically.  Recipe utilities should attempt to save errors and catch exceptions, and add them to the recipe’s errorData field, and print warnings, instead of crashing.  This should facilitate debugging for large unattended batch jobs. 
-recipe = ReadRecipeMappings(recipe)
-recipe = ReadRecipeConditions(recipe)
-recipe = MakeRecipeSceneFiles(recipe)
-recipe = RenderRecipe(recipe)
-recipe = MakeRecipeMontage(recipe, etc.)
-recipe = MakeRecipeSensorImages(recipe, etc.)
+### Recipe API Utilities
+Once a user has a new or unarchived recipe, it should be easy to execute the recipe and invoke other Recipe API utilities.  Generally, these utilities would process data in the recipe and fill in derived data fields of the Recipe Struct.
 
-An additional top-level recipe utility would invoke the recipe’s executive script.  This would be the expected way to execute most recipes.  The executive script would be written by users, and might want to refer to the recipe’s executiveScriptUserData, which would be supplied by users.  The executive script could invoke RenderToolbox3 utilites in the “old” style, or invoke the recipe utilities above.
-recipe = ExecuteRecipe(recipe)
+Some utilities would depend on other utilities.  For example, a utility like MakeRecipeSceneFiles(), would require that ReadRecipeMappings() and ReadRecipeConditions() had already been invoked.  Recipe API utilities should check for known preconditions and attempt to satisfy them automatically by invoking other Recipe API utilities.
 
-During analysis, it should be convenient to work from recipe that was recently executed, or a recipe with derived data that was recently unarchived.  Analysis scripts would have easy access to derived fields like mappings and conditions.
+Each Recipe API utility should attempt to trap errors and exceptions, save them, and append them to the Recipe Struct's errorData cell array.  Recipe API utilities should also attempt to print warnings instead of throwing errors or crashing.  This style of error handling should facilitate debugging for large, unattended batch jobs. 
 
-There should be a utility for getting numerical rendering data out of a recipe.  It should be possible to get all data, or a subset of data by index or image name.  The data should be a struct array that contains metadata and multi-spectral data, as saved by BatchRender.
-data = getRecipeRenderingData(recipe, indexesOrImageNames)
+Here are several Recipe API utilities that we would want:
+ - recipe = ReadRecipeMappings(recipe) -- invoke ParseMappings() and save results in the Recipe Struct
+ - recipe = ReadRecipeConditions(recipe) -- invoke ParseConditions() and save results in the Recipe Struct
+ - recipe = MakeRecipeSceneFiles(recipe) -- invoke MakeSceneFiles() and save results in the Recipe Struct
+ - recipe = RenderRecipe(recipe)  -- invoke BatchRender() and save results in the Recipe Struct
+ - recipe = MakeRecipeMontage(recipe, etc.)  -- invoke MakeMontage() and save results in the Recipe Struct
+ - recipe = MakeRecipeSensorImages(recipe, etc.)  -- invoke MakeSensorImages() and save results in the Recipe Struct 
 
-There may be additional utilities for getting data out of a recipe that I haven’t thought through yet.
-images = getRecipeImageData(recipe, etc.)
-montages = getRecipeMontageData(recipe, etc.)
+### Executing a Whole Recipe
+An additional top-level Recipe API utility would invoke the recipe’s executive script.  This would be the expected entry point for executing recipes.  The executive script would be written by users, and might refer to the Recipe Struct's executiveScriptUserData, which would also be supplied by users.  The user's executive script could invoke "old style" RenderToolbox3 utilities like BatchRender(), and/or invoke the newer Recipe API utilities.  The ExecuteRecipe utility would not have any preconditions to satisfy.  It would attempt to trap and save errors and exceptions: 
+ - recipe = ExecuteRecipe(recipe)
 
-This would be a significant new feature.  I think it would take a week to write, test, and document.
+### Using a Recipe for Analysis
+Analysis scripts should have easy access to the basic and derived data fields of a recipe.
+
+There a few Recipe API utilities should dig out numerical data rendering and image data from a recipe.  By default these return a cell array of data from all conditions.  It should also be possible to dig out data for a subset of conditions, as specified by an array of condition indices, or a cell array of condition names.
+
+In the case of condition names, the utilities should examine the Recipe Struct conditions field in order to match condition names to conditions indices, then return data using those indices.  If the Recipe Struct hints specifies a custom value for whichConditions, it may be necessary to modify indices using the custom condition numbers in whichConditions.
+
+Here are some Recipe API analysis utilities that we would want:
+ - [data, metadata] = getRecipeRenderingData(recipe, indexesOrImageNames) -- data should be a cell array of numeric matrices that contains a rendered radiance image.  metadata should be a cell array of structs of metadata, which BatchRender() saved along with the radiance image.
+ - images = getRecipeImageData(recipe, indexesOrImageNames) -- images should be a cell array of numeric image matrices
+ - montages = getRecipeImageData(recipe, indexesOrImageNames) -- montages should be a cell array of numeric montage image matrices
+
+It's likely that we will discover additional analysis utilities that we want to add to the Recipe API.
