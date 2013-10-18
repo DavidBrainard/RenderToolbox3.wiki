@@ -27,6 +27,7 @@ These pages have details about files and syntax used in RenderToolbox3:
 * [[Scene DOM Paths]]
 * [[Generic Scene Elements]]
 * [[Advice for Area Lights]]
+* [[Renderer Plugin API]]
 
 Here is some low-level function documentation:
  * [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
