@@ -13,7 +13,7 @@ RenderToolbox3 does't support `<extra>` elements because this would introduce a 
 In short, Blender and Collada don't support area lights in a way that's general, or that can take full advantage of renderers like PBRT and Mitsuba.
 
 ### One Solution
-Once solution is to model area lights as a regular mesh objects.  Mesh objects survive the Collada export process, and contain all the shape, position, and orientation data needed for area lights.  Then in the RenderToolbox3 mappings file, you can _bless_ chosen mesh objects area lights, specify their illuminant spectra, and let PBRT or Mitsuba render them in full area light splendor.
+Once solution is to model area lights as a regular mesh objects.  Mesh objects survive the Collada export process, and contain all the shape, position, and orientation data needed for area lights.  Then in the RenderToolbox3 mappings file, you can _bless_ chosen mesh objects as area lights, specify their illuminant spectra, and let PBRT or Mitsuba render them in full area light splendor.
 
 The [[Dragon]] example scene provides an example of this solution.  The Dragon parent scene specifies a square mesh and a disk mesh, as shown in this Blender screenshot:
 
