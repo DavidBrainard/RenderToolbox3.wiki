@@ -31,7 +31,7 @@ _Above, PBRT rendered the scene._
 _Above, Mitsuba rendered the scene._
 
 #### Remodeled Variant
-MaterialSphereRemodeled is a variant of the MaterialSphere recipe that uses a [remodeler plugin](Remodeler Plugin API).  The plugin modifies the vertex positions and normals of the sphere model.
+MaterialSphereRemodeled is a variant of the MaterialSphere recipe that uses a [remodeler plugin](Remodeler Plugin API).  The plugin modifies the vertex positions and normals of the sphere model, on the fly, in Matlab.
 
 The executive script `MakeMaterialSphereRemodeled.m` produces the variant images below.
 
