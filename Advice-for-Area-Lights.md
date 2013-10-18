@@ -21,7 +21,7 @@ The [[Dragon]] example scene provides an example of this solution.  The Dragon p
 
 Note that the shape object for each light has the same name as its underlying mesh object (`LightX` -> `LightX`, and `LightY` -> `LightY`).  This makes it easier to work with the meshes in the mappings file.
 
-Then in the `DragonMappings.txt`, the mesh objects are blessed as area lights and given illuminant spectra:
+Then in `DragonMappings.txt`, the mesh objects are blessed as area lights and given illuminant spectra:
 ```
 Generic {
     % make area lights with daylight spectrum
