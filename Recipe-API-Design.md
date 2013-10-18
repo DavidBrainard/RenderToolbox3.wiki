@@ -10,10 +10,12 @@ A RenderToolbox3 recipe is a set of files that makes up a complete set of render
  - the executive script
  - any auxiliary files like spectrum definitions and textures
 
-Presently, it is up to users to manage these files separately and to combine them into a cohesive set of rendering instructions.  The Recipe API would provide data structures and utility functions that make it easy to create, execute, and archive a recipe as a unit.
+Presently, it is up to users to manage these files separately and to combine them into a cohesive set of rendering instructions.  The Recipe API would provide data structures and utility functions that make it easy to create, execute, and archive a recipe as an intuitive unit.
 
 ### Recipe Data Struct
-The Recipe API should be centered around a Recipe Struct, which would contain references to individual recipe files and other useful data.  Roughly, the fields of the Recipe Struct would correspond to variables used in example scene executive scripts:
+The Recipe API should be centered around a Recipe Struct, which would contain references to individual recipe files and other useful data.
+
+Several basic data fields would be required when creating a Recipe Struct.  Many of these fileds correspond to variables that are declared at the top of a typical example scene executive script:
  - executiveScriptFile
  - parentSceneFile
  - conditionsFile
@@ -22,14 +24,14 @@ The Recipe API should be centered around a Recipe Struct, which would contain re
  - versionInfo
  - executiveScriptUserData
 
-The recipe struct should also expose derived recipe and rendering data in a convenient way.  These could be parsed versions of recipe files, rendering results, etc.
-conditions (name-value paris)
-mappings (as mappings objects)
-nativeSceneFiles (array latest outputs from MakeSceneFiles())
-renderings (array of latest outputs from BatchRender())
-images (array of latest outputs from MakeSensorImages())
-montages ((array of latest outputs from MakeMontage())
-errorData (array of errors or exceptions)
+The Recipe Struct should also contain derived data fields and rendering data that are generated from the basic data fields above.  Including derived data fields would provide convenient access to these fields and allow field data to persist across various functions.  Some of these would be the results of parsing individual recipe files.  Others would be actual rendering results:
+ - conditions (name-value pairs, as from ParseConditions())
+ - mappings (struct of mappings objects, as from ParseMappings())
+ - nativeScenes (cell array of scene descriptions, as from MakeSceneFiles())
+ - renderings (cell array of renderings, as from BatchRender())
+ - images (cell array of images, as from MakeSensorImages())
+ - montages (cell array of images, as from MakeMontage())
+ - errorData (array of errors or exceptions from the most recent Recipe API function)
 
 It should be easy to create a new recipe and start configuring it.  The simplest recipe would be a struct with all the expected fields, and none of them filled in.  It should also be easy to supply several raw fields when making a new recipe.  RenderToolbox3 version info should be filled in automatically when the recipe is created.  If conditionsFile or mappingsFile is provided, it should be parsed right away the results should be added to the appropriate derived field.  If hints is not provided, default hints should be added to the hints field.
 recipe = NewRecipe(executiveScript, parentSceneFile, conditionsFile, mappingsFile, hints)
