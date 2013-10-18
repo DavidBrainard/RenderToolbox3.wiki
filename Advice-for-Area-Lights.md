@@ -6,21 +6,42 @@ But you _can_ render arbitrary area lights in RenderToolbox3.  This page gives s
 There two main reasons why it's hard to work with area lights:
  - As of Collada 1.5, Collada does not have native support for area lights (see [Collada 1.5 schema](http://www.khronos.org/files/collada_schema_1_5), and [Collada 1.4 schema reference card](http://www.khronos.org/files/collada_reference_card_1_4.pdf)).  
  - As of Blender 2.6, area lights can only have flat square or rectangular shapes (see [Blender docs](http://wiki.blender.org/index.php/Doc:2.6/Manual/Lighting/Lamps/Area)).  But renderers like PBRT and Mitsuba can use area lights with arbitrary 3D shapes.
- - As of Blender 2.6, Blender's Collada exporter exports area lights as point lights, and stores the area-related data inside custom <extra> elements.
+ - As of Blender 2.6, Blender's Collada exporter down-converts area lights to point lights, and stores the area-light-related data inside custom <extra> elements.
 
 RenderToolbox3 does't support <extra> elements because this would introduce a dependency on Blender, as opposed to the Collada standard itself. Also, even if RenderToolbox3 did support Blender's <extra> elements, it could not control whether a particular renderer, like Mitsuba, supports <extra> elements.
 
 In short, Blender and Collada don't support area lights in a way that's general, or that can take full advantage of renderers like PBRT and Mitsuba.
 
 ### One Solution
-Once solution is to model area lights as a regular mesh objects, since there is no problem specifying an arbitrary mesh in Blender and having it exported via Collada.  Then in the RenderToolbox3 mappings file, you can "bless" the mesh objects area light, specify their illuminant spectra, and let PBRT or Mitsuba render the area lights in full splendor.
+Once solution is to model area lights as a regular mesh objects, since there is no problem specifying an arbitrary mesh in Blender and having it exported via Collada.  Then in the RenderToolbox3 mappings file, you can _bless_ the mesh objects area light, specify their illuminant spectra, and let PBRT or Mitsuba render the area lights in full splendor.
 
 The [[Dragon]] example scene provides an example of this solution.  The Dragon parent scene specifies a square mesh and a disk mesh, as shown in this Blender screenshot:
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon-area-light.png]]
 
-Note that the shape objects for each light has the same name as its underlying mesh data (`LightX` -> `LightX`, and `LightY` -> `LightY`).  This makes it easier to work with the meshes in the mappings file.
+Note that the shape object for each light has the same name as its underlying mesh object (`LightX` -> `LightX`, and `LightY` -> `LightY`).  This makes it easier to work with the meshes in the mappings file.
 
+Then in the `DragonMappings.txt`, the mesh objects are blessed as area lights and given illuminant spectra:
+```
+Generic {
+    % make area lights with daylight spectrum
+    LightX-mesh:light:area
+    LightX-mesh:intensity.spectrum = D65.spd
+    LightY-mesh:light:area
+    LightY-mesh:intensity.spectrum = D65.spd
+}
+```
 
+Finally, these generic mappings are converted to renderer-native mappings for Mitsuba or PBRT.  This conversion is performed in the ApplyMappings and ImportCollada function of each renderer. 
+
+The final results is a dragon with nice, soft area lighting:
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon%20%28Mitsuba%29.png]]
+
+**Note**: in this example, both area lights are planar.  But they could have been arbitrary 3D meshes because PBRT and Mitsuba can treat any shape as an area light.
 
 ### A Possible Alternative
+An alternative approach could have been to model area lights in Blender, let them get exported to Collada as point lights, then bless them with geometry in the mappings file.  This would be similar to the solution above.  The above solution turns out to be easier for a couple of reasons:
+ - Modeling a mesh gives you full control over the light's shape, position and orientation, and guarantees that this information will be preserved in the Collada export.  Modeling area lights constrains the shapes that the light may have, and there's no guarantee that an area light will retain its orientation after Blender down-converts it to a point light.
+ - It only takes two lines in the mappings file to bless a mesh as an areal light and specify its illuminant spectrum.  Indeed, for spectral rendering, it's likely that you would want to specify a multi-spectral intensity for your light anyway, so the blessing only adds one additional line.
+In contrast, it might take many lines, or a completely new mechanism, to bless a point light with arbitrary geometry.
