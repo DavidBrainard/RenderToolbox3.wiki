@@ -3,7 +3,7 @@ As of version 1.1, RenderToolbox3 invokes renderers using a Renderer Plugin API.
 Currently, RenderToolbox3 defines plugins for three renderers:
  - PBRT -- this plugin provides the same PBRT functionality that RenderToolbox3 had before version 1.1
  - Mitsuba -- this plugin provides the same Mitsuba functionality that RenderToolbox3 had before version 1.1
- - SampleRenderer -- this plugin provides no rendering functionality, but it can be used as a placeholder for a real renderer.  It will print statements whenever parts of the Renderer Plugin API are invoked.  It can serve as a template for writing new renderer plugins.  It contains detailed documentation for how the Renderer Plugin API should work.
+ - SampleRenderer -- this plugin provides no rendering functionality, but it can be used as a placeholder for a real renderer.  It will print statements whenever parts of the Renderer Plugin API are invoked.  It can serve as a template for writing new renderer plugins.  It contains detailed documentation for how the Renderer Plugin API works.
 
 ### Overview of a Plugin
 A renderer plugin is really just a set of five functions.  Each function name must conform to a specific pattern, which allows RenderToolbox3 to locate and invoke the function when needed.  For example, the function `RTB_ImportCollada_Mitsuba()` is part of the Mitsuba renderer plugin.  RenderToolbox3 invokes this function whenever it's time to import a Collada scene into Mitsuba's native scene file file format.
