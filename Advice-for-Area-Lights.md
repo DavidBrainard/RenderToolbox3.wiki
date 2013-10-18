@@ -8,7 +8,7 @@ There are few reasons why it's hard to work with area lights:
  - As of Blender 2.6, area lights can only have square or rectangular planar shapes (see [Blender docs](http://wiki.blender.org/index.php/Doc:2.6/Manual/Lighting/Lamps/Area)).  But renderers like PBRT and Mitsuba can render area lights with arbitrary 3D shapes.
  - As of Blender 2.6, Blender's Collada exporter down-converts area lights to point lights, and stores the area-light-related data inside custom <extra> elements.
 
-RenderToolbox3 does't support <extra> elements because this would introduce a dependency on Blender, as opposed to the Collada standard itself. Also, even if RenderToolbox3 did support Blender's <extra> elements, it could not control whether a particular renderer, like Mitsuba, supports <extra> elements.
+RenderToolbox3 does't support `<extra>` elements because this would introduce a dependency on Blender, as opposed to the Collada standard itself. Also, even if RenderToolbox3 did support Blender's `<extra>` elements, it could not control whether a particular renderer, like Mitsuba, supports `<extra>` elements.
 
 In short, Blender and Collada don't support area lights in a way that's general, or that can take full advantage of renderers like PBRT and Mitsuba.
 
