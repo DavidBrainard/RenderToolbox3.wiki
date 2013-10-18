@@ -12,7 +12,7 @@ Each of the three functions in a remodeler gets applied at a different time duri
  - **BeforeCondition** functions are invoked once per condition, just before mappings are applied to the Collada parent scene for the current condition.  Changes made to the Collada parent scene will affect only the scene file for the current condition.
  - **AfterCondition** functions are invoked once per condition, just after mappings are applied to the Collada parent scene for the current condition.  Changes made to the Collada parent scene will affect only the scene file for the current condition.
 
-The **After Condition** function has the "final say" about a Collada parent scene file, before the Collada is converted to a renderer native scene file by a renderer's [Render][Renderer Plugin API] function. 
+The **After Condition** function has the "final say" about a Collada parent scene file, before the Collada is converted to a renderer native scene file by a renderer's [Render](Renderer Plugin API) function. 
 
 ### Plugin Details
 Please see the code and documentation of the SampleRemodeler for details about the precise syntax and behavior of Remodeler Plugin API functions.  The code can be found in the RenderToolbox3 source code at `(path-to-RenderToolbox3)/ExampleScenes/MaterialSphere`.  The documentation can be found in the RenderToolbox3 [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/modules.html).
