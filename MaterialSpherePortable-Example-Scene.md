@@ -98,6 +98,8 @@ for renderer = {'Mitsuba', 'PBRT'}
 end
 
 cd(originalFolder);
+```
+
 Note the section labeled `Create scene files for Mistuba and PBRT`.  This code produces a family of 3 renderer-native scene files.  It copies these files to a custom folder called `outputFolder`.  It also copies several auxiliary files to the same folder, such as geometry files created by the renderer Collada importers, spectrum files that define sphere surface reflctances, and an image file used to create a bump map on the surface of the sphere.  These auxiliary files may be located anywhere on the Matlab path on the local machine, which we might call "machine A".  The new scene files will refer to these files using only their names, with no machine-specific path information.
 
 All of the recipe files and auxiliary files in the `outputFolder` could be copied to a new machine, which we might call "machine B".
