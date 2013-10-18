@@ -4,7 +4,7 @@ But you _can_ render arbitrary area lights in RenderToolbox3.  This page gives s
 
 ### The Problem
 There are few reasons why it's hard to work with area lights:
- - As of Collada 1.5, Collada does not have native support for area lights (see [Collada 1.5 schema](http://www.khronos.org/files/collada_schema_1_5), and [Collada 1.4 schema reference card](http://www.khronos.org/files/collada_reference_card_1_4.pdf)).  
+ - As of Collada 1.5, Collada does not have native support for area lights (see [Collada 1.5 schema](http://www.khronos.org/files/collada_schema_1_5).  Also see [Collada 1.4 schema reference card](http://www.khronos.org/files/collada_reference_card_1_4.pdf), which is similar and easier to read).  
  - As of Blender 2.6, area lights can only have flat square or rectangular shapes (see [Blender docs](http://wiki.blender.org/index.php/Doc:2.6/Manual/Lighting/Lamps/Area)).  But renderers like PBRT and Mitsuba can use area lights with arbitrary 3D shapes.
  - As of Blender 2.6, Blender's Collada exporter down-converts area lights to point lights, and stores the area-light-related data inside custom <extra> elements.
 
