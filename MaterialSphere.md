@@ -29,3 +29,16 @@ _Above, PBRT rendered the scene._
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphereBumps%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
+
+#### Remodeled Variant
+MaterialSphereRemodeled is a variant of the MaterialSphere recipe that uses a [remodeler plugin](Remodeler Plugin API).  The plugin modifies the vertex positions and normals of the sphere model.
+
+The executive script `MakeMaterialSphereRemodeled.m` produces the variant images below.
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphereRemodeled%20%28PBRT%29.png]]
+
+_Above, PBRT rendered the scene._
+
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/MaterialSphere/MaterialSphereRemodeled%20%28Mitsuba%29.png]]
+
+_Above, Mitsuba rendered the scene._
