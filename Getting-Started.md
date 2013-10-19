@@ -4,6 +4,8 @@ Once you have RenderToolbox3 installed successfully, a sensible next step is to 
 
 You can also get started with Blender itself, the modeling application of choice for RenderToolbox3.  (And indeed, the only modeling application that we have tested with.)
 
+If you have questions, you can try searching the RenderToolbox3 [discussion forum](https://groups.google.com/forum/?hl=en#!forum/rendertoolbox3-discussion). 
+
 #### Example Scenes
 There are some example scenes in the RenderToolbox3 `ExampleScenes/` folder.  These in particular should be good introductions to RenderToolbox3:
 * [[CoordinatesTest]] is test pattern for verifying spatial transformations and coordinate system agreement.  It contains 6 unique shapes, aligned with the coordinate axes.  It renders as a plain Collada scene, without any conditions of mappings.
