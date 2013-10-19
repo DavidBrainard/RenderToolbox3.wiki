@@ -21,6 +21,6 @@ Please see the code and documentation of the SampleRenderer for details about th
 ### New Plugins
 You can write plugins for your own renderer.  Hopefully, the existing plugins for the SampleRenderer, PBRT, and Mitsuba will provide helpful templates and working examples from which you can generalize.
 
-Each of your plugin functions must have a name that matches a specific pattern (see the [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/modules.html)).  Each function must also accept specific inputs and return specific outputs.  That's the contract of the Renderer Plugin API.
+Each of your plugin functions must have a name that matches a specific pattern (see the [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___renderer_plugins.html)).  Each function must also accept specific inputs and return specific outputs.  That's the contract of the Renderer Plugin API.
 
 But internally, your plugin can do anything you want.
