@@ -16,7 +16,7 @@ Each of the five functions in a renderer plugin deals with a specific part of th
  - **DataToRadiance** functions must accept a rendering produced by the **Render** function and convert the rendered data to units of physical radiance.
 
 ### Plugin Details
-Please see the code and documentation of the SampleRenderer for details about the precise syntax and behavior of Renderer Plugin API functions.  The code can be found in the RenderToolbox3 source code at `(path-to-RenderToolbox3)/RendererPlugins/SampleRenderer`.  The documentation can be found in the RenderToolbox3 [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/modules.html).
+Please see the code and documentation of the SampleRenderer for details about the precise syntax and behavior of Renderer Plugin API functions.  The code can be found in the RenderToolbox3 source code at `(path-to-RenderToolbox3)/RendererPlugins/SampleRenderer`.  The documentation can be found in the RenderToolbox3 [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___renderer_plugins.html).
 
 ### New Plugins
 You can write plugins for your own renderer.  Hopefully, the existing plugins for the SampleRenderer, PBRT, and Mitsuba will provide helpful templates and working examples from which you can generalize.
