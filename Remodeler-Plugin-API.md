@@ -15,11 +15,11 @@ Each of the three functions in a remodeler gets applied at a different time duri
 The **After Condition** function has the "final say" about a Collada parent scene file, before the Collada is converted to a renderer native scene file by a renderer's [Render](Renderer Plugin API) function. 
 
 ### Plugin Details
-Please see the code and documentation of the SampleRemodeler for details about the precise syntax and behavior of Remodeler Plugin API functions.  The code can be found in the RenderToolbox3 source code at `(path-to-RenderToolbox3)/ExampleScenes/MaterialSphere`.  The documentation can be found in the RenderToolbox3 [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/modules.html).
+Please see the code and documentation of the SampleRemodeler for details about the precise syntax and behavior of Remodeler Plugin API functions.  The code can be found in the RenderToolbox3 source code at `(path-to-RenderToolbox3)/ExampleScenes/MaterialSphere`.  The documentation can be found in the RenderToolbox3 [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___remodeler_plugins.html).
 
 ### New Plugins
 You can write your own remodelers.  Hopefully, the existing SampleRemodeler and MaterialSphere remodeler will provide helpful templates and working examples from which you can generalize.
 
-Each of your remodeler plugin functions must have a name that matches a specific pattern (see the [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/modules.html)).  Each function must also accept specific inputs and return specific outputs.  That's the contract of the Renderer Plugin API.
+Each of your remodeler plugin functions must have a name that matches a specific pattern (see the [function reference](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___remodeler_plugins.html)).  Each function must also accept specific inputs and return specific outputs.  That's the contract of the Renderer Plugin API.
 
 But internally, your remodeler can do anything you want.  You can rotate objects, delete lights, add textures, or whatever.  Since remodeler functions work with Collada XML documents, you should get to know the RenderToolbox3 [[Scene DOM Paths]] and [Scene DOM utilities](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___scene_d_o_m.html).  You should also get to know the [Collada](http://www.khronos.org/collada/) file format.  This [reference card](COLLADA 1.4 Schema Reference Card) for the Collada 1.4 schema is useful.
