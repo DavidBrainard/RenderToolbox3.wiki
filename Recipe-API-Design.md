@@ -71,7 +71,7 @@ An additional top-level Recipe API utility would invoke the recipe’s executive
 ### Using a Recipe for Analysis
 Analysis scripts should have easy access to the basic and derived data fields of a recipe.
 
-There a few Recipe API utilities should dig out numerical data rendering and image data from a recipe.  By default these return a cell array of data from all conditions.  It should also be possible to dig out data for a subset of conditions, as specified by an array of condition indices, or a cell array of condition names.
+A few Recipe API utilities should dig out numerical data rendering and image data from a recipe.  By default these return a cell array of data from all conditions.  It should also be possible to dig out data for a subset of conditions, as specified by an array of condition indices, or a cell array of condition names.
 
 In the case of condition names, the utilities should examine the Recipe Struct conditions field in order to match condition names to conditions indices, then return data using those indices.  If the Recipe Struct hints specifies a custom value for whichConditions, it may be necessary to modify indices using the custom condition numbers in whichConditions.
 
