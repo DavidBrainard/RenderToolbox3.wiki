@@ -1,6 +1,6 @@
 It can be cumbersome to render area lights using Blender, Collada, and RenderToolbox3.  For example, if you create an area light in Blender, export your scene to Collada, and render it using RenderToolbox3, the area light will show up as a point light.
 
-But you _can_ render arbitrary area lights in RenderToolbox3.  This page gives some advice about how.
+But you _can_ render arbitrary area lights using RenderToolbox3.  This page gives some advice about how.
 
 ### The Problem
 There are few reasons why it's hard to work with area lights:
@@ -19,9 +19,11 @@ The [[Dragon]] example scene provides an example of this solution.  The Dragon p
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon-area-light.png]]
 
-Note that the shape object for each light has the same name as its underlying mesh object (`LightX` -> `LightX`, and `LightY` -> `LightY`).  This makes it easier to work with the meshes in the mappings file.
+Note that mesh objects in Blender are made of two parts: the mesh object itself, and an underlying mesh _data_ object.  These can have different names.  In the screenshot above, they have been renamed by the user to have the same name.  For example, the mesh object `LightX` has an underlying mesh data object also named `LightX`.  This makes it easier to match up a mesh object with its underlying mesh data object after you export your scene from Blender.
 
-Then in `DragonMappings.txt`, the mesh objects are blessed as area lights and given illuminant spectra:
+In the mappings file, when blessing a mesh object as an area light, you must use the name of the underlying mesh data object, plus the suffix `-mesh`.  The suffix comes from Blender's Collada export process.  So to bless the mesh object `LightX`, you would take the name of the underlying mesh data object, also `LightX`, and add the suffix to get `LightX-mesh`.
+
+In `DragonMappings.txt`, `LightX` and `LightY` are both blessed as area lights and given illuminant spectra:
 ```
 Generic {
     % make area lights with daylight spectrum
