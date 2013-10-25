@@ -44,6 +44,6 @@ The final results is a dragon with nice, soft area lighting:
 
 ### A Possible Alternative
 An alternative approach could have been to model area lights in Blender, let them get exported to Collada as point lights, then bless them with geometry in the mappings file.  This would be similar to the solution above.  The above solution turns out to be easier for a couple of reasons:
- - Modeling a mesh gives you full control over object shape, position and orientation, and guarantees that this information will be preserved in the Collada export.  Modeling area lights constrains the objects to planar shapes.  Also, there's no guarantee that an area light will retain its orientation after Blender down-converts it to a point light (a point has no orientation).
- - It only takes two lines in the mappings file to bless a mesh as an area light and specify its illuminant spectrum.  Indeed, for spectral rendering, it's likely that you would want to specify a multi-spectral spectrum for your light anyway.  The blessing only adds one additional line.
-In contrast, it might take many lines, or a completely new mechanism, to bless a point light with new arbitrary geometry.
+ - Modeling a mesh gives you full control over object shape, position and orientation, and guarantees that this information will be preserved in the Collada export.  Modeling an area light would constrain an object to a planar shape.  Also, there's no guarantee that an area light will retain its orientation after Blender down-converts it to a point light (a point has no orientation).
+ - It only takes two lines in the mappings file to bless a mesh as an area light and specify its illuminant spectrum.  Indeed, for multi-spectral rendering, it's likely that you would want to specify multi-spectral illumination for your light anyway.  So the blessing only adds one additional line.
+In contrast, it might take many lines, or a completely new mechanism, to bless a point light with arbitrary geometry.
