@@ -19,7 +19,7 @@ The [[Dragon]] example scene provides an example of this solution.  The Dragon p
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/Dragon-area-light.png]]
 
-Note that mesh objects in Blender are made of two parts: the mesh object itself, and an underlying mesh _data_ object.  These can have different names.  In the screenshot above, they have been renamed by the user to have the same name.  For example, the selected mesh object `LightY` has an underlying mesh data object also named `LightY`.  Renaming objects like this makes it easier to match up a mesh object with its underlying mesh data object after you export your scene from Blender.
+Mesh objects in Blender are made of two parts: the mesh object itself, and an underlying mesh _data_ object.  These can have different names.  In the screenshot above, they have been renamed by the user to have the same name.  For example, the selected mesh object `LightY` has an underlying mesh data object also named `LightY`.  Renaming objects like this makes it easier to match up a mesh object with its underlying mesh data object after you export your scene from Blender.
 
 In the mappings file, when blessing a mesh object as an area light, you must use the name of the underlying mesh data object, plus the suffix `-mesh`.  This suffix comes from Blender's Collada export process.  So to bless the mesh object `LightY`, you would take the name of the underlying mesh data object, also `LightY`, and add the suffix to get `LightY-mesh`.
 
