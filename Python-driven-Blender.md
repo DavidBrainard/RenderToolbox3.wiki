@@ -1,1 +1,2 @@
-Test
+Final step: rendering the image
+
