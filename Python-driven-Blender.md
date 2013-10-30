@@ -20,9 +20,9 @@ then hit the `Run Script` button. You should see `Hello from the Blender-Python 
 
 We will now proceed with the procedural generation of a scene using the Blender-Python API (`bpy`) module. To ease this process, we have created a Python module (called `SceneUtilsV1.py`) which contain methods for generating, configuring and positioning various scene components. Using this module the user can experience the power of procedurally-generated scenes without having to first learn the intricacies of the `bpy` module. More experienced users are welcome to modify and extend the supplied module to fit their needs. 
 
-Download the `SceneUtilsV1.py' module. In the following, it is assumed that the `SceneUtilsV1.py` module exists at `/Users/Shared/PythonDrivenBlender/Toolboxes`. It is also assumed that an empty directory named `ColladaExports` exists at `/Users/Shared/PythonDrivenBlender`.
+Download the `SceneUtilsV1.py' module. In the following, it is assumed that the `SceneUtilsV1.py` module exists at `/Users/Shared/PythonDrivenBlender/Toolboxes`. It is also assumed that an empty directory named `ColladaExports` exists at `/Users/Shared/PythonDrivenBlender`. Let's begin.
 
-In the Text Editor, create a new Text Block and type the following:
+_**Step 1: Importing the necessary modules.**_ In the Text Editor, create a new Text Block and type the following:
 ```
 # Import the Blender-Python API module
 import bpy
@@ -49,8 +49,23 @@ imp.reload(SceneUtilsV1);
 print('All ok with the imports')
 ```
 
-Hit **Text->Save as** and save this file as `SceneTutorial.py`. Then hit the `Run Script` button. Check the terminal. If all the paths have been set up correctly you should see `All ok with the imports`. If you see an Error: message, check your paths.
+Hit Text->Save as and save this file as `SceneTutorial.py`. Then hit the `Run Script` button. Check the terminal. If all the paths have been set up correctly you should see `All ok with the imports`. If you see an Error: message, check your paths.
 
+Step 2: Initializing the scene.
+
+In the Text Editor, create a new Text Block and type the following:
+```
+# Initialize a sceneManager
+    params = { 'name'               : sceneParams['sceneName'],  # name of new scene
+               'erasePreviousScene' : True,                      # erase old scene
+               'sceneWidthInPixels' : 1024,                      # 1920 pixels along the horizontal-dimension
+               'sceneHeightInPixels': 768,                       # 1200 pixels along the vertical-dimension
+               'sceneUnitScale'     : 1.0/100.0,                 # set unit scale to 1.0 cm
+               'sceneGridSpacing'   : 10.0/100.0,                # set the spacing between grid lines to 10 cm
+               'sceneGridLinesNum'  : 20,                        # display 20 grid lines
+              };
+
+    scene = SceneUtilsV1.sceneManager(params);
 
 
 
