@@ -10,3 +10,7 @@ To craft a scene using Python scripts, it is imperative to start Blender from wi
 Next, go to Finder and double click on the `startBlender.command` icon. Blender should launch together with a Terminal.app.
 
 In Blender, click on the Screen Layout button (button to the right of Help) in the Information viewport, and select the `Scripting` mode. This will open the following viewports: `Text Editor`, `Python Console` and `3D View`. 
+
+In the `Text Editor` viewport, click on `Text` -> `Create Text Block` (or alternatively, press Control+N).
+This will create an empty document.
+
