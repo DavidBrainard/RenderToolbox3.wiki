@@ -335,6 +335,7 @@ params = { 'name'    : 'The cylinder',
 # Add the cylinder (outer shell)
 theCylinder = scene.addCylinder(params);
 
+deltaHeight     = 1.4;
 cylinderWidth  *= 0.85;
 cylinderHeight -= deltaHeight;
 # Generate dictionary with properties of the cylinder core 
