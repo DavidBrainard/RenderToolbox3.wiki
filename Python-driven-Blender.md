@@ -149,7 +149,7 @@ darkCheckMaterialType = scene.generateMaterialType(params);
 
 
 # 5. The light check material
-params = { 'name'              : 'lightCheckMaterial',
+params = { 'name'              : 'lightCheckMaterial',       # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.7,
            'diffuse_color'     : Vector((0.55, 0.55, 0.40)),
@@ -164,3 +164,39 @@ checkBoardMaterialsList = [lightCheckMaterialType, darkCheckMaterialType];
 ```
 
 Save the text and hit the `Run Script` button. The above code block, generates a bunch of different materials for the various scene components. Check the Terminal. There should be no error messages and no other  additional messages. Also there should be no changes in the 3D viewport.
+
+_**Step 4:Adding a lamp.**_
+
+In the Text Editor viewport, add the following:
+```
+# Generate an area lamp model
+params = {'name'           : 'areaLampModel',    
+          'color'          : Vector((1,1,1)),    # white color
+          'fallOffDistance': 120,                # distance at which intensity falls to 0.5 
+          'width1'         : 20,                 # width of the area lamp
+          'width2'         : 15                  # height of the area lamp
+         }
+brightLight100 = scene.generateAreaLampType(params);
+ 
+# Position of lamp
+leftAreaLampPosition = Vector((
+                            -56,      # horizontal position (x-coord)
+                             56,      # depth position (y-coord)
+                             16       # elevation (z-coord)
+                           ));
+# Point at which the lamp is directed to
+leftAreaLampLooksAt = Vector((
+                            -71,          # horizontal position (x-coord)
+                             71,          # depth position (y-coord)
+                             20           # elevation (z-coord)
+                           ));
+# Generate dictionary containing the lamp name and model, its location and direction
+params = { 'name'     : 'leftAreaLamp',   # tag with which RenderToolbox3 can access this lamp
+           'model'    : brightLight100, 
+           'showName' : True, 
+           'location' : leftAreaLampPosition, 
+           'lookAt'   : leftAreaLampLooksAt
+         };
+# Add the lamp to the scene
+leftAreaLamp = scene.addLampObject(params);
+```
