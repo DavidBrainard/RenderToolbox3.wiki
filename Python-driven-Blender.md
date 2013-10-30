@@ -230,7 +230,6 @@ frontAreaLamp = scene.addLampObject(params);
 ```
 The above code block adds a second instance of the same lamp object. Save the text and hit the `Run Script` button. Note that the second lamp object is placed in the front region of the  scene and that it is also pointing away from the center of the scene, as seen by the dotted yellow line.
 
-
 _**Step 6: Adding a camera.**_
 
 In the Text Editor viewport, add the following:
@@ -249,7 +248,7 @@ cameraType = scene.generateCameraType(params);
 cameraHorizPosition = -57;
 cameraDepthPosition = -74;
 cameraElevation     = 45;
-params = { 'name'       : 'Camera', 
+params = { 'name'       : 'Camera',                  # tag with which RenderToolbox3 can access this camera object
            'cameraType' : cameraType,
            'location'   : Vector((cameraHorizPosition, cameraDepthPosition, cameraElevation)),     
            'lookAt'     : Vector((-13,-17,10)),
@@ -258,3 +257,65 @@ params = { 'name'       : 'Camera',
 # Add an instance of this camera model       
 mainCamera = scene.addCameraObject(params);
 ```
+The above code block generates a camera model with a desired clipping range and field of view, and adds an instance of this camera object to the scene. Save the text and hit the Run Script button. The camera object is inserted to the scene. The black line indicates the clipping range of the camera.
+
+_**Step 7: Generating the checkerboard.**_
+
+In the Text Editor viewport, add the following:
+```
+# Define the checkerboard geometry
+boardThickness    = 2.5;
+boardHalfWidth    = 14;
+tilesAlongEachDim = 4;        
+boardIsDimpled    = True;
+
+# Compute checker size
+N                 = floor(tilesAlongEachDim/2);
+deltaX            = boardHalfWidth/N;
+deltaY            = deltaX;
+
+# Generate dictionary with tile parameters
+tileParams = { 'name'     : '',
+               'scaling'  : Vector((deltaX/2, deltaY/2, boardThickness/2)),
+               'rotation' : Vector((0,0,0)), 
+               'location' : Vector((0,0,0)),
+               'material' : checkBoardMaterialsList[0]
+             };
+                  
+# Add the checks of the checkerboard
+for ix in list(range(-N,N+1)):
+    for iy in list(range(-N,N+1)): 
+        tileParams['name']     = 'floorTileAt({0:1d},{1:2d})'.format(ix,iy);
+        tileParams['location'] =  Vector((ix*deltaX, iy*deltaY, boardThickness*0.5));
+        tileParams['material'] =  checkBoardMaterialsList[(ix+iy)%2];
+        theTile = scene.addCube(tileParams);
+```
+The above code block generates a number of cube objects, tiles them, and assigns an alternating material to each tile.  Save the text and hit the Run Script button. The checkerboard is inserted to the scene. 
+
+_**Step 7a: Dimpling the checkerboard (optional).**_
+
+In the Text Editor viewport, add the following:
+```
+```
+# Modify the checks if the checkerboard is dimpled
+if boardIsDimpled:
+   # Generate dictionary with sphere parameters
+   sphereParams = { 'name'     : 'theSphere',
+                    'scaling'  : Vector((1.0, 1.0, 1.0))*deltaX/2, 
+                    'location' : Vector((0,0,0)),
+                    'material' : checkBoardMaterialsList[0],
+                  };
+   indentation = 0.09;
+
+   for ix in list(range(-N,N+1)):
+       for iy in list(range(-N,N+1)):
+           # Retrieve the tileObject that is to be dimpled
+           tileObjectName     = 'floorTileAt({0:1d},{1:2d})'.format(ix,iy);
+           theTile            = bpy.data.objects[tileObjectName];
+           # Generate the sphere object that is to be used to bore out material from the tile
+           theSphere          = scene.addSphere(sphereParams);
+           theSphere.location = theTile.location + Vector((0,0,deltaX/2*(1-indentation)));
+           # Do the carving
+           scene.boreOut(theTile, theSphere, True);
+```
+The above code block dimples the checkers of the checkerboard if it so specified. This is done by generating a sphere object, positioning it over each checker, and carving out the volume that is common between the checker and the sphere.
