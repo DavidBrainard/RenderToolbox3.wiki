@@ -349,3 +349,6 @@ theCylinderCore = scene.addCylinder(params);
 # Carve the cylinder core from the external shell
 scene.boreOut(theCylinder, theCylinderCore, True);
 ```
+
+The rendered scene:
+[[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
