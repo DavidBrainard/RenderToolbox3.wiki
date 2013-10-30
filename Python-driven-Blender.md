@@ -162,3 +162,5 @@ lightCheckMaterialType = scene.generateMaterialType(params);
 
 checkBoardMaterialsList = [lightCheckMaterialType, darkCheckMaterialType];
 ```
+
+Save the text and hit the `Run Script` button. The above code block, generates a bunch of different materials for the various scene components. Check the Terminal. There should be no error messages and no other  additional messages. Also there should be no changes in the 3D viewport.
