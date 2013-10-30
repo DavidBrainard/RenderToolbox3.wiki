@@ -200,3 +200,31 @@ params = { 'name'     : 'leftAreaLamp',   # tag with which RenderToolbox3 can ac
 # Add the lamp to the scene
 leftAreaLamp = scene.addLampObject(params);
 ```
+The above code block, generates an area lamp model with a desired size, intensity drop-off, and color, and adds an instance of this lamp to the scene. The lamp is added at a specified location and is directed at a specified direction. Save the text and hit the Run Script button.  Note that a lamp has been added to the scene at the desired location.
+
+_**Step 5:Adding a second lamp.**_
+
+In the Text Editor viewport, add the following:
+```
+# Position of lamp
+frontAreaLampPosition = Vector((
+                              0,      # horizontal position (x-coord)
+                            -50,      # depth position (y-coord)
+                             50       # elevation (z-coord)
+                             ));
+# Point at which the lamp is directed to
+frontAreaLampLooksAt = Vector((
+                              0,      # horizontal position (x-coord)
+                            -90,      # depth position (y-coord)
+                             90       # elevation (z-coord)
+                             ));
+# Generate dictionary containing the lamp name and model, its location and direction
+params = { 'name'     : 'frontAreaLamp',      # tag with which RenderToolbox3 can access this lamp object
+           'model'    : brightLight100, 
+           'showName' : True, 
+           'location' : frontAreaLampPosition, 
+           'lookAt'   : frontAreaLampLooksAt
+          };
+# Add the lamp to the scene
+frontAreaLamp = scene.addLampObject(params);
+```
