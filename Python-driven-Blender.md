@@ -24,7 +24,7 @@ Download the `SceneUtilsV1.py' module. In the following, it is assumed that the 
 
 In the Text Editor, create a new Text Block and type the following:
 ```
-# Import the Blender-Python API
+# Import the Blender-Python API module
 import bpy
 # Import necessary system modules
 import sys
@@ -46,8 +46,10 @@ import SceneUtilsV1;
 imp.reload(SceneUtilsV1);
 
 # Notify user that all is good so far.
-print('All ok with imports')
+print('All ok with the imports')
 ```
+
+Hit **Text->Save as** and save this file as `SceneTutorial.py`. Then hit the `Run Script` button. Check the terminal. If all the paths have been set up correctly you should see `All ok with the imports`. If you see an Error: message, check your paths.
 
 
 
