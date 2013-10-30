@@ -319,6 +319,9 @@ if boardIsDimpled:
 ```
 The above code block dimples the checkers of the checkerboard if it so specified. This is done by generating a sphere object, positioning it over each checker, and carving out the volume that is common between the checker and the sphere.
 
+_**Step 8: Adding a hollow cylinder.**_
+
+In the Text Editor viewport, add the following:
 ```
 # Add the cylinder (outer shell)
 cylinderWidth  = 6.2;
