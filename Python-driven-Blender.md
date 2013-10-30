@@ -4,5 +4,4 @@
 #!/bin/sh
 /Applications/Blender/blender.app/Contents/MacOS/blender
 ```
-
-In Finder, double click on `startBlender.command`. Blender should launch together with a Terminal.app.
+  2. In Finder, double click on `startBlender.command`. Blender should launch together with a Terminal.app.
