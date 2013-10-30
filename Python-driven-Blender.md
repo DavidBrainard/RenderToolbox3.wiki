@@ -296,7 +296,6 @@ _**Step 7a: Dimpling the checkerboard (optional).**_
 
 In the Text Editor viewport, add the following:
 ```
-```
 # Modify the checks if the checkerboard is dimpled
 if boardIsDimpled:
    # Generate dictionary with sphere parameters
@@ -319,3 +318,31 @@ if boardIsDimpled:
            scene.boreOut(theTile, theSphere, True);
 ```
 The above code block dimples the checkers of the checkerboard if it so specified. This is done by generating a sphere object, positioning it over each checker, and carving out the volume that is common between the checker and the sphere.
+
+```
+# Add the cylinder (outer shell)
+cylinderWidth  = 6.2;
+cylinderHeight = 11;
+params = { 'name'    : 'The cylinder',
+               'scaling' : Vector((cylinderWidth, cylinderWidth, cylinderHeight)),
+               'rotation': Vector((0,0,0)), 
+               'location': Vector((-9.4, 9.4, cylinderHeight/2+boardThickness)),
+               'material': cylinderMaterialType,
+             }; 
+theCylinder = scene.addCylinder(params);
+
+cylinderWidth  *= 0.85;
+cylinderHeight -= deltaHeight;
+# Generate dictionary with properties of the cylinder core 
+params = { 'name'     : 'The cylinder core',
+           'scaling'  : Vector((cylinderWidth, cylinderWidth, cylinderHeight)),
+           'rotation' : Vector((0,0,0)), 
+           'location' : Vector((-9.4, 9.4, cylinderHeight/2 + deltaHeight+boardThickness)),
+           'material' : cylinderMaterialType,
+         }; 
+# Generate the cylinder core
+theCylinderCore = scene.addCylinder(params);
+
+# Carve the cylinder core from the external shell
+scene.boreOut(theCylinder, theCylinderCore, True);
+```
