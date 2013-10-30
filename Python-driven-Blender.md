@@ -165,7 +165,7 @@ checkBoardMaterialsList = [lightCheckMaterialType, darkCheckMaterialType];
 
 Save the text and hit the `Run Script` button. The above code block, generates a bunch of different materials for the various scene components. Check the Terminal. There should be no error messages and no other  additional messages. Also there should be no changes in the 3D viewport.
 
-_**Step 4:Adding a lamp.**_
+_**Step 4: Adding a lamp.**_
 
 In the Text Editor viewport, add the following:
 ```
@@ -200,7 +200,7 @@ params = { 'name'     : 'leftAreaLamp',   # tag with which RenderToolbox3 can ac
 # Add the lamp to the scene
 leftAreaLamp = scene.addLampObject(params);
 ```
-The above code block, generates an area lamp model with a desired size, intensity drop-off, and color, and adds an instance of this lamp to the scene. The lamp is added at a specified location and is directed at a specified direction. Save the text and hit the Run Script button.  Note that a lamp has been added to the scene at the desired location.
+The above code block, generates an area lamp model with a desired size, intensity drop-off, and color and adds an instance of this lamp object. Save the text and hit the Run Script button. Note that the lamp object is placed near the rear-left region of the  scene and that it is pointing away from the center of the scene, as seen by the dotted yellow line.
 
 _**Step 5:Adding a second lamp.**_
 
@@ -218,7 +218,7 @@ frontAreaLampLooksAt = Vector((
                             -90,      # depth position (y-coord)
                              90       # elevation (z-coord)
                              ));
-# Generate dictionary containing the lamp name and model, its location and direction
+# Generate dictionary containing properties of the second lamp.
 params = { 'name'     : 'frontAreaLamp',      # tag with which RenderToolbox3 can access this lamp object
            'model'    : brightLight100, 
            'showName' : True, 
@@ -227,4 +227,34 @@ params = { 'name'     : 'frontAreaLamp',      # tag with which RenderToolbox3 ca
           };
 # Add the lamp to the scene
 frontAreaLamp = scene.addLampObject(params);
+```
+The above code block adds a second instance of the same lamp object. Save the text and hit the `Run Script` button. Note that the second lamp object is placed in the front region of the  scene and that it is also pointing away from the center of the scene, as seen by the dotted yellow line.
+
+
+_**Step 6: Adding a camera.**_
+
+In the Text Editor viewport, add the following:
+```
+nearClipDistance = 0.1;   
+farClipDistance  = 300;
+# Generate dictionary containing our camera specs.
+params = {'clipRange'            : Vector((nearClipDistance ,  farClipDistance)),  # clipping range (depth)
+          'fieldOfViewInDegrees' : 36,                                             # horizontal FOV
+          'drawSize'             : 2,                                              # camera wireframe size
+         };
+# Generate camera model
+cameraType = scene.generateCameraType(params);
+ 
+# Generate dictionary containing our camera's name and model, its location and direction.
+cameraHorizPosition = -57;
+cameraDepthPosition = -74;
+cameraElevation     = 45;
+params = { 'name'       : 'Camera', 
+           'cameraType' : cameraType,
+           'location'   : Vector((cameraHorizPosition, cameraDepthPosition, cameraElevation)),     
+           'lookAt'     : Vector((-13,-17,10)),
+           'showName'   : True,
+          };   
+# Add an instance of this camera model       
+mainCamera = scene.addCameraObject(params);
 ```
