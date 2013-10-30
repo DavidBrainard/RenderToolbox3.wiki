@@ -1,1 +1,8 @@
+This scene is an example of scene in which the 3D modeling was done procedurally using the Blender-Python API.
+
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
+
+_Above, Mitsuba rendered the scene._
+
+#### Description
+A tutorial on procedurally-generating scenes using our custom Blender-Python module can be found here.
