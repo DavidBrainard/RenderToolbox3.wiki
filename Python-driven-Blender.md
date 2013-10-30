@@ -405,5 +405,8 @@ params = { 'floorName'             : 'floor',
 scene.addRoom(params);
 ```
 
-The rendered scene:
+The rendered scene model is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
+
+The RenderToolbox-3 rendered scene (Mitsuba) is shown below.
+[[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
