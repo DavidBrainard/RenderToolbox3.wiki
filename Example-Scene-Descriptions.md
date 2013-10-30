@@ -16,4 +16,4 @@ Here you can find descriptions of each parent scene.  Each parent scene is part 
  * [[SimpleSquare]]
  * [[SpectralIllusion]]
  * [[TableSphere]]
- * [[PythonDriveScene]]
+ * [[PythonGeneratedScene]]
