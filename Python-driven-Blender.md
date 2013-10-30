@@ -99,8 +99,8 @@ _**Step 3: Generating materials for different scene components.**_
 In the Text Editor viewport, add the following:
 ```
 # Generate the materials
-# 1. The cylinder material
-params = { 'name'              : 'cylinderMaterial',
+# 1. Generate dictionary with specs for the cylinder material. These can be changed in RenderToolbox3.
+params = { 'name'              : 'cylinderMaterial',           # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.5,
            'diffuse_color'     : Vector((0.0, 1.0, 0.0)),
@@ -111,8 +111,8 @@ params = { 'name'              : 'cylinderMaterial',
          }; 
 cylinderMaterialType = scene.generateMaterialType(params);
 
-# 2. The room material
-params = { 'name'              : 'roomMaterial',
+# 2. Generate dictionary with specs for the room (walls) material. These can be changed in RenderToolbox3.
+params = { 'name'              : 'roomMaterial',              # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.5,
            'diffuse_color'     : Vector((0.6, 0.6, 0.6)),
@@ -123,8 +123,8 @@ params = { 'name'              : 'roomMaterial',
          }; 
 roomMaterialType = scene.generateMaterialType(params);
 
-# 3. The cloth material
-params = { 'name'              : 'clothMaterial',
+# 3. Generate dictionary with specs for the cloth material. These can be changed in RenderToolbox3.
+params = { 'name'              : 'clothMaterial',            # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.5,
            'diffuse_color'     : Vector((0.7, 0.0, 0.1)),
@@ -135,8 +135,8 @@ params = { 'name'              : 'clothMaterial',
          }; 
 clothMaterialType = scene.generateMaterialType(params);
 
-# 4. The dark check material
-params = { 'name'              : 'darkCheckMaterial',
+# 4. Generate dictionary with specs for the dark check material. These can be changed in RenderToolbox3.
+params = { 'name'              : 'darkCheckMaterial',        # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.1,
            'diffuse_color'     : Vector((0.5, 0.5, 0.5)),
@@ -147,8 +147,7 @@ params = { 'name'              : 'darkCheckMaterial',
          }; 
 darkCheckMaterialType = scene.generateMaterialType(params);
 
-
-# 5. The light check material
+# 5. Generate dictionary with specs for the light check material. These can be changed in RenderToolbox3.
 params = { 'name'              : 'lightCheckMaterial',       # tag with which RenderToolbox3 can access this material
            'diffuse_shader'    : 'LAMBERT',
            'diffuse_intensity' : 0.7,
@@ -160,6 +159,7 @@ params = { 'name'              : 'lightCheckMaterial',       # tag with which Re
          }; 
 lightCheckMaterialType = scene.generateMaterialType(params);
 
+# Generate list of materials
 checkBoardMaterialsList = [lightCheckMaterialType, darkCheckMaterialType];
 ```
 
