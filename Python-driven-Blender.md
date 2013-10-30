@@ -406,4 +406,4 @@ scene.addRoom(params);
 ```
 
 The rendered scene:
-[[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
+[[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
