@@ -405,7 +405,7 @@ params = { 'floorName'             : 'floor',
 scene.addRoom(params);
 ```
 
-_**Model and rendered scene **_
+_**Step 10: Adding the enclosing room .**_
 
 The rendered scene model is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
