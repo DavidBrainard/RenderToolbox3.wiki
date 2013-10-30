@@ -12,5 +12,10 @@ Next, go to Finder and double click on the `startBlender.command` icon. Blender 
 In Blender, click on the Screen Layout button (button to the right of Help) in the Information viewport, and select the `Scripting` mode. This will open the following viewports: `Text Editor`, `Python Console` and `3D View`. 
 
 In the `Text Editor` viewport, click on `Text` -> `Create Text Block` (or alternatively, press Control+N).
-This will create an empty document.
+This will create an empty document. Enter the following print command,
+```
+print('Hello from the Blender-Python API !');
+```
+then hit the `Run Script` button. You should see `Hello from the Blender-Python API !` in the Terminal that launched with Blender.
+
 
