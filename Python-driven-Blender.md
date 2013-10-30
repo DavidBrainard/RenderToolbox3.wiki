@@ -410,5 +410,7 @@ _**Generated 3D model and rendered scene.**_
 The rendered scene model is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
 
-The RenderToolbox-3 rendered scene (Mitsuba) is shown below.
+The RenderToolbox-3 rendered scene (Mitsuba) is shown below. The Mappings and conditions file can be found 
+[here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-blender-scene)here. 
+
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
