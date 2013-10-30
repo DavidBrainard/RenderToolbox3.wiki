@@ -406,6 +406,7 @@ scene.addRoom(params);
 ```
 
 _**Model and rendered scene **_
+
 The rendered scene model is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
 
