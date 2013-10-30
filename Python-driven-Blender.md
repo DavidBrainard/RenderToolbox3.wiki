@@ -24,7 +24,7 @@ Download the `SceneUtilsV1.py` module. In the following, it is assumed that the 
 
 _**Step 1: Importing the necessary modules.**_
 
-In the Text Editor, create a new Text Block and type the following:
+In the Text Editor viewport, create a new Text Block and type the following:
 ```
 # Import the Blender-Python API module
 import bpy
@@ -54,9 +54,9 @@ print('All ok with the imports')
 Hit Text->Save as and save this file as `SceneTutorial.py`. Then hit the `Run Script` button. Check the terminal. If all the paths have been set up correctly you should see `All ok with the imports`. If you see an Error: message, check your paths.
 
 
-_**Step 1: Initializing the scene.**_
+_**Step 2: Initializing the scene.**_
 
-In the Text Editor, add the following:
+In the Text Editor viewport, add the following:
 ```
 # Generate a dictionary with various scene initialization parameters
 params = { 'name'               : 'CheckerShadowScene',  # name of new scene
@@ -73,3 +73,72 @@ scene = SceneUtilsV1.sceneManager(params);
 Save the code. Before re-running the script, note that the 3D view contains Blender's stock scene. Now hit the `Run Script` button. Note that the 3D viewport is now empty, only displaying a 20x20 spatial grid. 
 
 The above code block, instantiates a ``sceneManager`` object. The ``sceneManager`` class is defined in the ``SceneUtilsV1`` module, and contains several utility methods for managing a Blender scene. This particular initialization, asks to erase all components of the previous scene, sets the size of the rendered image to 1024x768 (this can be changed in RenderToolbox3), specifies a metric coordinate system in which units are 1 cm, and sets a 20x20 display grid with a 10 cm line separation.  
+
+_**Step 3: Generating materials for different scene components.**_
+
+In the Text Editor viewport, add the following:
+```
+# Generate the materials
+# 1. The cylinder material
+params = { 'name'              : 'cylinderMaterial',
+           'diffuse_shader'    : 'LAMBERT',
+           'diffuse_intensity' : 0.5,
+           'diffuse_color'     : Vector((0.0, 1.0, 0.0)),
+           'specular_shader'   : 'WARDISO',
+           'specular_intensity': 0.1,
+           'specular_color'    : Vector((0.0, 1.0, 0.0)),
+           'alpha'             : 1.0
+         }; 
+cylinderMaterialType = scene.generateMaterialType(params);
+
+# 2. The room material
+params = { 'name'              : 'roomMaterial',
+           'diffuse_shader'    : 'LAMBERT',
+           'diffuse_intensity' : 0.5,
+           'diffuse_color'     : Vector((0.6, 0.6, 0.6)),
+           'specular_shader'   : 'WARDISO',
+           'specular_intensity': 0.0,
+           'specular_color'    : Vector((1.0, 1.0, 1.0)),
+           'alpha'             : 1.0
+         }; 
+roomMaterialType = scene.generateMaterialType(params);
+
+# 3. The cloth material
+params = { 'name'              : 'clothMaterial',
+           'diffuse_shader'    : 'LAMBERT',
+           'diffuse_intensity' : 0.5,
+           'diffuse_color'     : Vector((0.7, 0.0, 0.1)),
+           'specular_shader'   : 'WARDISO',
+           'specular_intensity': 0.0,
+           'specular_color'    : Vector((0.7, 0.0, 0.1)),
+           'alpha'             : 1.0
+         }; 
+clothMaterialType = scene.generateMaterialType(params);
+
+# 4. The dark check material
+params = { 'name'              : 'darkCheckMaterial',
+           'diffuse_shader'    : 'LAMBERT',
+           'diffuse_intensity' : 0.1,
+           'diffuse_color'     : Vector((0.5, 0.5, 0.5)),
+           'specular_shader'   : 'WARDISO',
+           'specular_intensity': 0.0,
+           'specular_color'    : Vector((0.5, 0.5, 0.5)),
+           'alpha'             : 1.0
+         }; 
+darkCheckMaterialType = scene.generateMaterialType(params);
+
+
+# 5. The light check material
+params = { 'name'              : 'lightCheckMaterial',
+           'diffuse_shader'    : 'LAMBERT',
+           'diffuse_intensity' : 0.7,
+           'diffuse_color'     : Vector((0.55, 0.55, 0.40)),
+           'specular_shader'   : 'WARDISO',
+           'specular_intensity': 0.0,
+           'specular_color'    : Vector((0.5, 0.5, 0.5)),
+           'alpha'             : 1.0
+         }; 
+lightCheckMaterialType = scene.generateMaterialType(params);
+
+checkBoardMaterialsList = [lightCheckMaterialType, darkCheckMaterialType];
+```
