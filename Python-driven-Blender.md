@@ -170,7 +170,7 @@ _**Step 4:Adding a lamp.**_
 In the Text Editor viewport, add the following:
 ```
 # Generate an area lamp model
-params = {'name'           : 'areaLampModel',    
+params = {'name'           : 'areaLampModel',    # tag with which RenderToolbox3 can access this lamp model
           'color'          : Vector((1,1,1)),    # white color
           'fallOffDistance': 120,                # distance at which intensity falls to 0.5 
           'width1'         : 20,                 # width of the area lamp
@@ -191,7 +191,7 @@ leftAreaLampLooksAt = Vector((
                              20           # elevation (z-coord)
                            ));
 # Generate dictionary containing the lamp name and model, its location and direction
-params = { 'name'     : 'leftAreaLamp',   # tag with which RenderToolbox3 can access this lamp
+params = { 'name'     : 'leftAreaLamp',   # tag with which RenderToolbox3 can access this lamp object
            'model'    : brightLight100, 
            'showName' : True, 
            'location' : leftAreaLampPosition, 
