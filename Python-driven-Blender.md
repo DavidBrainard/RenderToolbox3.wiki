@@ -410,7 +410,7 @@ scene.addRoom(params);
 
 _**Generated 3D model and rendered scene.**_
 
-The rendered scene model is shown in the figure below.
+The generated scene model (outside and inside views) is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
 
 The RenderToolbox-3 rendered scene (Mitsuba) is shown below. 
