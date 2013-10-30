@@ -55,6 +55,7 @@ Hit Text->Save as and save this file as `SceneTutorial.py`. Then hit the `Run Sc
 
 
 _**Step 1: Initializing the scene.**_
+
 In the Text Editor, add the following:
 ```
 # Generate a dictionary with various scene initialization parameters
