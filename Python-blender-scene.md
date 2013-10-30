@@ -1,4 +1,4 @@
-This scene is an example of scene in which the 3D modeling was done procedurally using the Blender-Python API.
+This is an example of a scene in which the 3D modeling was done procedurally using the Blender-Python API.
 
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
 
