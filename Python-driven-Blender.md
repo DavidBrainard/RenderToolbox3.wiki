@@ -18,12 +18,36 @@ print('Hello from the Blender-Python API !');
 ```
 then hit the `Run Script` button. You should see `Hello from the Blender-Python API !` in the Terminal that launched with Blender. Great!
 
-We will not proceed with generating a scene procedurally by calling methods of the Blender-Python API (`bpy` module). To ease this process, we have created a Python module (called `SceneUtilsV1.py`) for generating and positioning various scene components. Using this module the user can experience the power of procedurally-generated scenes without having to first learn the intricacies of the `bpy` module. More experienced users are welcome to modify and extend the supplied module to fit their needs. 
+We will now proceed with the procedural generation of a scene using the Blender-Python API (`bpy`) module. To ease this process, we have created a Python module (called `SceneUtilsV1.py`) which contain methods for generating, configuring and positioning various scene components. Using this module the user can experience the power of procedurally-generated scenes without having to first learn the intricacies of the `bpy` module. More experienced users are welcome to modify and extend the supplied module to fit their needs. 
 
-Download the `SceneUtilsV1.py' module. In the following example, it is assumed that the `SceneUtilsV1.py` module exists at `/Users/Shared/PythonDrivenBlender/Toolboxes`. It is also assumed that an empty directory named `ColladaExports` exists at `/Users/Shared/PythonDrivenBlender`.
+Download the `SceneUtilsV1.py' module. In the following, it is assumed that the `SceneUtilsV1.py` module exists at `/Users/Shared/PythonDrivenBlender/Toolboxes`. It is also assumed that an empty directory named `ColladaExports` exists at `/Users/Shared/PythonDrivenBlender`.
 
+In the Text Editor, create a new Text Block and type the following:
+```
+# Import the Blender-Python API
+import bpy
+# Import necessary system modules
+import sys
+import imp
+# Import necessary math functions from the math and mathutils modules
+from math import pi, floor
+from mathutils import Vector
 
+# Set the root, toolboxes, and exports directories
+rootDirectory    = '/Users/Shared/PythonDrivenBlender';  
+toolboxDirectory = '{}/Toolboxes'.format(rootDirectory);
+exportsDirectory = '{}/ColladaExports'.format(rootDirectory);
 
+# Append the toolboxDirectory to the Blender scripts path
+sys.path.append(toolboxDirectory);
+ 
+# Import our custom scene toolbox module
+import SceneUtilsV1;
+imp.reload(SceneUtilsV1);
+
+# Notify user that all is good so far.
+print('All ok with imports')
+```
 
 
 
