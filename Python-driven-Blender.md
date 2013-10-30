@@ -405,6 +405,9 @@ params = { 'floorName'             : 'floor',
 scene.addRoom(params);
 ```
 
+***
+
+
 _**Generated 3D model and rendered scene.**_
 
 The rendered scene model is shown in the figure below.
