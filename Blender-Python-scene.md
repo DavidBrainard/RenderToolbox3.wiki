@@ -1,4 +1,5 @@
 The Blender-Python scene depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth and two area lights. There are two versions of the scene, one in which the checkerboard is dimpled, and one in which it is not. 
+
 Here is what the dimpled checkerboard version looks like (Mitsuba rendering):
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
 
