@@ -405,6 +405,16 @@ params = { 'floorName'             : 'floor',
 scene.addRoom(params);
 ```
 
+_**Step 11: Exporting to collada file .**_
+
+In the Text Editor viewport, add the following:
+```
+scene.exportToColladaFile('exportsDirectory');
+```
+
+Save the text and hit the Run Script button. A collada file with a `.dae` extension will be generated in the `exportsDirectory`.
+
+
 ***
 
 
