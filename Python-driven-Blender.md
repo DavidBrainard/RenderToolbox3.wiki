@@ -408,10 +408,18 @@ scene.addRoom(params);
 ***
 
 
-_**Generated 3D model and rendered scene.**_
+_**Generated 3D model**_
 
 The generated scene model (outside and inside views) is shown in the figure below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
+
+_**Rendered scene (non-dimpled checkerboard).**_
+
+The RenderToolbox-3 rendered scene (Mitsuba) is shown below. 
+
+[[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowNoDimples.png]]
+
+_**Rendered scene (dimpled checkerboard).**_
 
 The RenderToolbox-3 rendered scene (Mitsuba) is shown below. 
 
