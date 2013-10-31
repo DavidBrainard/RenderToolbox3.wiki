@@ -61,8 +61,8 @@ In the Text Editor viewport, add the following:
 # Generate a dictionary with various scene initialization parameters
 params = { 'name'               : 'CheckerShadowScene',  # name of new scene
            'erasePreviousScene' : True,                  # erase existing scene
-           'sceneWidthInPixels' : 1024,                  # 1920 pixels along the horizontal-dimension
-           'sceneHeightInPixels': 768,                   # 1200 pixels along the vertical-dimension
+           'sceneWidthInPixels' : 1024,                  # 1024 pixels along the horizontal-dimension
+           'sceneHeightInPixels': 768,                   # 768 pixels along the vertical-dimension
            'sceneUnitScale'     : 1.0/100.0,             # set unit scale to 1.0 cm
            'sceneGridSpacing'   : 10.0/100.0,            # set the spacing between grid lines to 10 cm
            'sceneGridLinesNum'  : 20,                    # display 20 grid lines
