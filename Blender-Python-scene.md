@@ -1,5 +1,4 @@
-The Blender-Python scene This is an example of a scene in which the 3D modeling was done procedurally using the Blender-Python API (version 2.68a). A tutorial on how to create this scene procedurally using calls to our custom Blender-Python module can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
-
+The Blender-Python depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth and a couple of area lights. There are two versions, one in which the checkerboard is dimpled and one in which it is not. The entire scene is generated procedurally via a Python scripts that calls to methods of the Blender-Python API (version 2.68a) and methods of our custom Blender-Python module. A detailed description of how to recreate the geometry of this scene can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
 
 Here is what the scene looks like, as rendered with Mitsuba:
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
