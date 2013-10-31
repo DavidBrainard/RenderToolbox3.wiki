@@ -8,7 +8,7 @@ And here is what the non-dimpled checkerboard version looks like (Mitsuba render
 
 
 #### Modeling the scene (Blender-Python code)
-The entire scene is generated procedurally via a Python script that calls methods of the Blender-Python API (version 2.68a) and methods of our custom Blender-Python module. A detailed description of how to recreate the geometry of this scene can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
+The entire scene is generated procedurally via a Python script that calls methods of the Blender-Python API (version 2.68a) and methods of our custom Blender-Python module, found in `BlenderPythonSceneUtils/SceneUtilsV1.py`. A detailed description of how to recreate the geometry of this scene can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
 
 #### Rendering (RenderToolbox3)
 
