@@ -420,7 +420,7 @@ Save the text and hit the Run Script button. A collada file with a `.dae` extens
 
 _**Generated 3D model**_
 
-The generated scene model (outside and inside views) is shown in the figure below.
+When finished, the generated scene model displayed in Blender's 3D viewport should look like the one shown in panel (a) below. If you zoom in, the internal scene should look like the one shown in the panel (b) below.
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/GeneratedSceneModel.png]]
 
 _**Rendered scene (non-dimpled checkerboard).**_
