@@ -16,4 +16,4 @@ Here you can find descriptions of each parent scene.  Each parent scene is part 
  * [[SimpleSquare]]
  * [[SpectralIllusion]]
  * [[TableSphere]]
- * [[Python-Blender Scene]]
+ * [[Blender-Python Scene]]
