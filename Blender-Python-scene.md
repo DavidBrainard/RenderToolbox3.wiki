@@ -1,4 +1,4 @@
-The Blender-Python scene depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth and two area lights. There are two versions of the scene, one in which the checkerboard is dimpled, and one in which it is not. 
+The Blender-Python scene depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth, two area lights and a room enclosure. The left area light is responsible for the shadow casted by the cylinder on the checkerboard, whereas the front area light provides uniform more-or-less scene illumination. There are two versions of the scene, one with a dimpled checkerboard, and one with a flat surface checkerboard. 
 
 Here is what the dimpled checkerboard version looks like (Mitsuba rendering):
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
@@ -8,7 +8,7 @@ And here is what the non-dimpled checkerboard version looks like (Mitsuba render
 
 
 #### Modeling the scene (Blender-Python code)
-The entire scene is generated procedurally via a Python script, located in `ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowScene.py`, which calls methods of the Blender-Python API (version 2.68a) and methods of our custom Blender-Python module, located in `BlenderPythonSceneUtils/SceneUtilsV1.py`. A detailed description of how to build this scene one step at a time can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
+The entire scene geometry is generated procedurally via a Python script, located in `ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowScene.py`. This script calls methods of our custom Blender-Python module, located in `BlenderPythonSceneUtils/SceneUtilsV1.py`, for generating the basic scene elements. The `SceneUtilsV1.py` provides a higher-level interface to the native Blender-Python module (`bpy.py'), that ships with Blender, and is based on Blender version 2.68a. A detailed description of how to build this scene one step at a time can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
 
 #### Rendering (RenderToolbox3)
 
