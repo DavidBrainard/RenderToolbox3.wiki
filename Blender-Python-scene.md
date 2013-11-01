@@ -13,7 +13,20 @@ And here is what the non-dimpled checkerboard version looks like (Mitsuba render
 
 
 #### Geometric scene modeling (Blender-Python code)
-The scene geometry is generated procedurally via a Python script, located in `ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowScene.py`. This script calls methods of our custom Blender-Python module, located in `BlenderPythonSceneUtils/SceneUtilsV1.py`, for generating the basic scene elements. The `SceneUtilsV1.py` provides a higher-level interface to the native Blender-Python module (bpy.py), which ships with Blender (version 2.68a). A detailed description of how to interactively script this scene can be found [here](https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
+The scene geometry is generated procedurally via a Python script, located in `ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowScene.py`. This script calls methods of our custom Blender-Python module, located in `BlenderPythonSceneUtils/SceneUtilsV1.py`, for generating the basic scene elements. The `SceneUtilsV1.py` provides a higher-level interface to the native Blender-Python module (bpy.py), which ships with Blender (version 2.68a). 
+
+To generate this scene, open Blender, open a TextEditor viewport, and type the following:
+```
+path = '/Users/Shared/Matlab/Toolboxes/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene';
+sceneName = 'CheckerShadowScene.py';
+filename = '{}/{}'.format(path,sceneName);
+exec(compile(open(filename).read(), filename, 'exec'));
+```
+Then hit the `Run Script` button.
+
+
+Alternatively, you can interactively build the scene one component at a time, by running parts of the script as described [here] (https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender).
+
 
 #### Rendering (RenderToolbox3)
 
