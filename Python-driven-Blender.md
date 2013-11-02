@@ -18,7 +18,7 @@ print('Hello from the Blender-Python API !');
 ```
 then hit the `Run Script` button. You should see `Hello from the Blender-Python API !` in the Terminal that launched with Blender. Great!
 
-We will now proceed with the procedural generation of a scene using the Blender-Python API (`bpy`) module. To ease this process, we have created a Python module (called `SceneUtilsV1.py`) which contain methods for generating, configuring and positioning various scene components. Using this module the user can experience the power of procedurally-generated scenes without having to first learn the intricacies of the `bpy` module. More experienced users are welcome to modify and extend the supplied module to fit their needs. 
+We will now proceed with the procedural generation of a scene using the Blender-Python API (`bpy.py`) module. To ease this process, we have created a Python module (called `SceneUtilsV1.py`) which contain methods for generating, configuring, and positioning various scene components. Using this module the user can experience the power of procedurally-generated scenes without having to first learn the intricacies of the low-level `bpy.py` module. More experienced users are welcome to modify and extend the supplied module to fit their needs. 
 
 Download the `SceneUtilsV1.py` module. In the following, it is assumed that the `SceneUtilsV1.py` module exists at `/Users/Shared/PythonDrivenBlender/Toolboxes`. It is also assumed that an empty directory named `ColladaExports` exists at `/Users/Shared/PythonDrivenBlender`. Let's begin.
 
