@@ -14,7 +14,7 @@ And here is what the non-dimpled checkerboard version looks like (Mitsuba render
 
 
 #### Geometric scene modeling (Blender-Python code)
-The scene geometry is generated procedurally via a Python script, `CheckerShadowScene.py`, located in `(path-to-RenderToolbox3)/ExampleScenes/BlenderPythonGeneratedScene/`. This script calls methods of our custom Blender-Python module, `SceneUtilsV1.py`, located in `(path-to-RenderToolbox3)/BlenderPythonSceneUtils/. The `SceneUtilsV1.py` provides a high-level interface for generating a number of scene elements. Its methods interact with Blender's 3D modeling engine via the `bpy.py` module which ships with Blender (version 2.68a).
+The scene geometry is generated procedurally via a Python script, `CheckerShadowScene.py`, located in `(path-to-RenderToolbox3)/ExampleScenes/BlenderPythonGeneratedScene/`. This script calls methods of our custom Blender-Python module, `SceneUtilsV1.py`, located in `(path-to-RenderToolbox3)/BlenderPythonSceneUtils/`. The `SceneUtilsV1.py` provides a high-level interface for generating a number of scene elements. Its methods interact directly with Blender's 3D modeling engine via the `bpy.py` module which ships with Blender (version 2.68a).
 
 To generate this scene, open Blender, open a TextEditor viewport, and type the following:
 ```
