@@ -3,7 +3,7 @@ The Blender-Python scene is special in that its geometry is defined procedurally
 * A family of scenes varying in one or more geometric aspect(s) can be generated automatically.
 * Use of the complicated Blender GUI can be kept at a bare minimum, or even eliminated.
 
-The scene depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth, two area lights and a room enclosure. The left area light is responsible for the shadow casted by the cylinder on the checkerboard, whereas the front area light provides uniform more-or-less scene illumination. There are two versions of the scene, one with a dimpled checkerboard, and one with a flat surface checkerboard. 
+The Blender-Python scene depicts a version of the checker-shadow illusion. It consists of a checkerboard, a cylinder, a table cloth, two area lights and a room enclosure. The left area light is responsible for the shadow casted by the cylinder on the checkerboard, whereas the front area light provides uniform more-or-less scene illumination. There are two versions of the scene, one with a dimpled checkerboard, and one with a flat surface checkerboard. 
 
 Here is what the dimpled checkerboard version looks like (Mitsuba rendering):
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene/CheckerShadowDimples.png]]
