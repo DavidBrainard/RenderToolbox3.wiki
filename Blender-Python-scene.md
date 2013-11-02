@@ -18,7 +18,7 @@ The scene geometry is generated procedurally via a Python script, `CheckerShadow
 
 To generate this scene, launch Blender from a terminal as described [here] (https://github.com/DavidBrainard/RenderToolbox3/wiki/Python-driven-Blender). Then open a TextEditor viewport, and type the following:
 ```
-path = '/Users/Shared/Matlab/Toolboxes/RenderToolbox3/ExampleScenes/BlenderPythonGeneratedScene';
+path = '(path-to-RenderToolbox3)/ExampleScenes/BlenderPythonGeneratedScene';
 sceneName = 'CheckerShadowScene.py';
 filename = '{}/{}'.format(path,sceneName);
 exec(compile(open(filename).read(), filename, 'exec'));
