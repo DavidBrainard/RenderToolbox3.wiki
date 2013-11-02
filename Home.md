@@ -12,6 +12,7 @@ Here are some pages about example scenes:
 * [[Generate and RenderAllExampleSceneFiles]] (includes annotated RenderToolbox3 code)
 * [[Interior Example Scene]] (includes Blender tips)
 * [[Dice Example Scene]] (includes Blender tips and textures)
+* [[Blender-Python Scene]] (includes information on procedural generation of scene geometry)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
