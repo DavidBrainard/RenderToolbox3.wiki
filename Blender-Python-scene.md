@@ -1,5 +1,5 @@
 The Blender-Python scene is special in that its geometry is defined procedurally, instead of using Blender's GUI. Procedural generation of scene geometry offers several advantages: 
-* Arbitrarily complex geometric patterns can be generated (such as the table cloth in this scene). Such patterns would be very difficult if possible at all using Blender's GUI.
+* Arbitrarily complex geometric patterns can be generated, such as the table cloth in the scenes below. Such patterns would be very difficult if possible at all using Blender's GUI.
 * The geometric attributes of all scene components can be loaded from a text file. In such a case, the mappings file, the conditions file, and this geometry file form a complete parametric description of the stimulus.
 * A family of scenes varying in one or more geometric aspect(s) can be generated automatically.
 * Use of the complicated Blender GUI can be kept at a bare minimum, or even eliminated.
