@@ -3,6 +3,7 @@ Welcome to the RenderToolbox3 wiki!
 Here are some introductory pages:
 * [[Overview]] (with pictures, not details)
 * [[Getting Started]]
+* [Disucssion Forum](https://groups.google.com/forum/?hl=en#!forum/rendertoolbox3-discussion) (questions and answers)
 
 Here are some pages about example scenes:
 * [[Example Scene Descriptions]] (overview of all example scenes)
