@@ -6,13 +6,13 @@ Here are some introductory pages:
 
 Here are some pages about example scenes:
 * [[Example Scene Descriptions]] (overview of all example scenes)
-* [[ColorChecker Dragon Example Scene]] (includes annotated RenderToolbox3 code)
+* [[DragonColorChecker Example Scene]] (includes annotated RenderToolbox3 code)
 * [[MaterialSphere Example Scene]] (includes annotated RenderToolbox3 code)
 * [[MaterialSpherePortable Example Scene]] (includes annotated RenderTooolbox3 code)
-* [[Generate and RenderAllExampleSceneFiles]] (includes annotated RenderToolbox3 code)
+* [[GenerateAllExampleSceneFiles and RenderAllExampleSceneFiles]] (includes annotated RenderToolbox3 code)
 * [[Interior Example Scene]] (includes Blender tips)
 * [[Dice Example Scene]] (includes Blender tips and textures)
-* [[BlenderPythonGeneratedScene]] (includes information on procedural generation of scene geometry)
+* [[BlenderPython Example Scene]] (includes information on procedural generation of scene geometry)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
