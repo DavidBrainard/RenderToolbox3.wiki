@@ -7,7 +7,7 @@ _Above, Mitsuba rendered the scene._
 #### Description
 The parent scene itself is called "CheckerShadow", and models a checkerboard and a cylinder, which casts a shadow on the checkerboard.
 
-See [[BlenderPythonExampleScene]] for more about this particular scene.  See [[Python-driven-Blender]] for more about modeling with Blender and Python in general.
+See [[BlenderPython Example Scene]] for more about this particular scene.  See [[Python-driven-Blender]] for more about modeling with Blender and Python in general.
 
 #### Rendering
 The executive script `MakeCheckerShadowScene.m` produced the image above.  It is located at here:
