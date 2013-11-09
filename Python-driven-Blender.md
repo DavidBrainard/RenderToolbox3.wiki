@@ -436,4 +436,4 @@ The RenderToolbox-3 rendered scene (Mitsuba) is shown below.
 
 [[https://davidbrainard.github.com/RenderToolbox3/ExampleScenes/BlenderPython/CheckerShadowDimples.png]]
 
-For [[BlenderPython]] for more about rendering the scene with RenderToolbox3.
+See [[BlenderPython]] for more about rendering the scene with RenderToolbox3.
