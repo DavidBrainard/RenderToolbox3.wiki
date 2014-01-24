@@ -22,6 +22,7 @@ Black circles show the mean relative difference between corresponding pixel comp
 Red crosses show the max relative difference between components.  This indicates the single spectral component of a single pixel that was the "most different" between repeated renderings.  Often this component is has an relative difference close to 50%.  50% difference may be tolerable for single pixel components, as long as most pixel components have much smaller errors.  An analogy might be made to a speck of dust on an otherwise pristine photograph.  The worst relative error occurred for a pixel component in the reddish variant of the [[TableSphere]] scene.  As above, this may relate to ray sampling in the reflective region between the sphere and table.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/CompareAllExampleScenes-summary.png]]
+
 _Summary of the 26 "least repeatable" scenes._
 
 #### Examples of Repeated Pairs
@@ -30,11 +31,15 @@ _Summary of the 26 "least repeatable" scenes._
 Visual inspection of renderings provides another "metric" for rendering repeatability.  Here are three of the "least repeatable" renderings, selected from the summary above.  Generally, the first and second renderings look the same, and the difference images look empty or black.
 
 The "reddish" variant of the [[TableSphere]] scene as rendered by Mitsuba gave the worst overall correlation between first and seconds renderings.
+
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/mitsuba-reddish.png]]
+
 _Above, Mitsuba rendered the "reddish" variant of the [[TableSphere]] scene, twice._
 
 The "reddish" variant of the [[TableSphere]] scene as rendered by PBRT gave the worst relative error for a single pixel component, between first and second renderings.
+
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/pbrt-reddish.png]]
+
 _Above, PBRT rendered the "reddish" variant of the [[TableSphere]] scene, twice._
 
 This green-looking square from the [[SimpleSquare]] recipe was the "most repeatable" of the 26 examples summarized above.  The overall correlation between first and second renderings was close to 1.  The average relative error between pixel components was close to 0.  The maximum pixel component error was about 50%.
