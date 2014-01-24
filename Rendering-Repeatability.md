@@ -1,0 +1,6 @@
+Rendering algorithms used by PBRT and Mitsuba are stochastic because they sample light rays from an enormous space of possible light rays.  This means the output renderings will always contain some noise.  Usually we don't notice the noise.  If a rendering looks "good" then a repeat rendering of the same scene should also look "good", and the two renderings should look about the same.
+
+We rendered all of the RenderToolbox3 [Example Scenes](Example-Scene-Descriptions) twice and compared all the pairs of outputs.  
+
+#### Rendering Machine
+For this test, we Rendered all of the RenderToolbox3 example scenes twice, using the `TestAllExampleScenes()` utility function.  We used OS X 10.7.5 and Matlab R2012a.  We used RenderToolbox3 version 1.1 (specifically, [this commit](https://github.com/DavidBrainard/RenderToolbox3/commit/5d726845159ec45c9530e036a856cff79ba9329b)).  We used pbrt-v2-spectral (Specifically [this commit](https://github.com/ydnality/pbrt-v2-spectral/commit/cfc902021b29d641456c15576afd5c70b8109382). We used Mitsuba version 0.4.1.
