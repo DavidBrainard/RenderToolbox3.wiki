@@ -3,6 +3,7 @@ Rendering algorithms used by PBRT and Mitsuba are stochastic because they sample
 To check the repeatability of renderings, we rendered all of the RenderToolbox3 [Example Scenes](Example-Scene-Descriptions) twice and compared all the pairs of outputs.  To do this we used the utility functions `TestAllExampleScenes()` and `CompareAllExampleScenes()`.  Generally, each rendering and its repeated counterpart looked the same by visual inspection.  Using two some simple metrics, we found that pairs or renderings contained only small pixel differences.
 
 #### Summary
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatedRendering/CompareAllExampleScenes-summary.png]]
 
 #### Example Pairs
 
