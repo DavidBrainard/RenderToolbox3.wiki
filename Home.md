@@ -15,6 +15,7 @@ Here are some pages about example scenes:
 * [[Interior Example Scene]] (includes Blender tips)
 * [[Dice Example Scene]] (includes Blender tips and textures)
 * [[BlenderPython Example Scene]] (includes information on procedural generation of scene geometry)
+* [[Rendering Repeatability]] (what happens when you render the same scene twice?)
 
 These pages have details about installing RenderToolbox3:
 * [[Installing RenderToolbox3]]
