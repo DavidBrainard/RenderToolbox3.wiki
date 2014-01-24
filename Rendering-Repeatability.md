@@ -13,7 +13,7 @@ _Above, Mitsuba rendered the "reddish" variant of the [[TableSphere]] scene._
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/pbrt-reddish.png]]
 _Above, PBRT rendered the "reddish" variant of the [[TableSphere]] scene._
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/SimpleSquare-007.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/pbrt-SimpleSquare-007.png]]
 _Above, pbrt rendered the a green-looking square as part of the [[SimpleSquare]] recipe._
 
 #### Rendering Setup
