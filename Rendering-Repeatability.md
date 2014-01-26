@@ -36,7 +36,7 @@ The worst relative error occurred for a pixel component in the reddish variant o
 
 Visual inspection of these comparison figures provides an intuitive "metric" for rendering repeatability.  Here are three of the "least repeatable" renderings, selected from the summary above.  Generally, the first and second renderings look the same, and the difference images look empty or black.
 
-The "reddish" variant of the [[TableSphere]] scene as rendered by Mitsuba gave the worst overall correlation between first and seconds renderings.
+The "reddish" variant of the [[TableSphere]] scene as rendered by Mitsuba gave the worst overall correlation between first and second renderings.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/RepeatRendering/mitsuba-reddish.png]]
 
