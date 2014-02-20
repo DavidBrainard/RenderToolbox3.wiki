@@ -49,6 +49,7 @@ This puts `Die2` at the origin and undoes any rotation or scale.
 
 Now we are free to apply intuitive transformations "from scratch", without any unexpected interactions.  For example,
 
+```
 Collada fromScratch {
     % forget any 4x4 camera transformation from Blender
     Die2:matrix|sid=transform = 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1
@@ -57,6 +58,8 @@ Collada fromScratch {
     Die2:translate|sid=location = 4 -5 2
     Die2:rotate|sid=rotationZ = 0 0 1 20
 }
+```
+
 Translate `Die2` towards the camera by 4 x-units and -5 y-units.  Translate it up out of the floor by 2 z-units.  Rotate 20 degrees about the vertical axis, just enough to bring the face with one pip from its original unrotated direction directly towards the camera.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Dice - fromScratch (Mitsuba).png]]
