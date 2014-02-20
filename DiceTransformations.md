@@ -35,7 +35,7 @@ The results: the face with 1 pip is visible as we intended, but the translations
 
 To correct this, we would need to keep track of the transformed coordinate system that resulted from the exported 4x4 matrix, then think of different translations that we could apply in this coordinate system to have the intended effect.  This is certainly possible.  But it may be difficult to do on the fly and in your head.
 
-An alternative is to for get about the exported 4x4 matrix by converting it to the identity matrix:
+An alternative is to forget about the exported 4x4 matrix by converting it to the identity matrix:
 
 ```
 Collada identity {
