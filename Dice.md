@@ -23,3 +23,11 @@ The executive script `MakeDice.m` produced the images above.  It is located at h
 ```
 (path-to-RenderToolbox3)/ExampleScenes/Dice/MakeDice.m
 ```
+
+#### Transformations Variant
+DiceTransformations is a variant of the Dice recipe.  It produces a family of four renderer-native scene files and renderings, using a variety of spatial transformations on one of the dice.  These demonstrate interactions between spatial transformations that you might want to apply to an object with spatial transformations exported from the modeled, and one way to handle with the interactions.
+
+The executive script `MakeDiceTransformations.m` produces the family of scene files and renderings.
+
+Please see [DiceTransformations]  for renderings and explanation of spatial transformations.
+
