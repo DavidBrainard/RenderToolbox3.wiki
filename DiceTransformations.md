@@ -64,3 +64,9 @@ Translate `Die2` towards the camera by 4 x-units and -5 y-units.  Translate it u
 One disadvantage of this approach is that it made us start over.  We lost any clever or careful positioning for `Die2` that was done in Blender.  But it allowed us to take control of `Die2` without having to wrestle with transformations applied in coordinate systems that are them selves transformed.
 
 This approach should work no matter what Blender exports: if Blender exports separate translations and rotations, then our separate translations and rotations should just modify those.  If Blender exports a 4x4 matrix, then our separate transformations should effectively replace it.
+
+#### Full Example
+The executive script `MakeDiceTransformations.m` produced the images above.  It is located at here:
+```
+(path-to-RenderToolbox3)/ExampleScenes/Dice/MakeDiceTransformations.m
+```
