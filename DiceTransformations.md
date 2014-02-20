@@ -3,7 +3,7 @@ DiceTransformations is a variant of the [[Dice]] example scene.  It applies spat
 #### Separate Transformations vs Combined 4x4 Matrix 
 This example was motivated by a change in how Blender exports spatial transformations to Collada files.  Blender's old default behavior was to export separate translation, rotation, and scale transformations.  These were easy and intuitive to modify with the mappings file because values specified in the mappings file had the same effect as values typed into the Blender user interface.
 
-Around Blender version 2.69, Blender's default behavior changed to export one combined 4x4 transformation matrix instead of separate translation, rotation and scale.  The net effect is the same for separate transformations or 4x4 matrix, but the 4x4 matrix is harder to modify in the with the mappings file because the combined matrix obscures and confuses the individual transformations.
+Around Blender version 2.69, Blender's default behavior changed to export one combined 4x4 transformation matrix instead of separate translation, rotation and scale.  The net effect is the same for separate transformations or 4x4 matrix, but the 4x4 matrix is harder to modify with the mappings file because the combined matrix obscures and confuses the individual transformations.
 
 One way to get the old behavior is to choose the "TransRotLoc"  Transformation Type in Blender's [Export Collada Operator Presets](http://wiki.blender.org/index.php/Doc:2.6/Manual/Data_System/Files/Import/COLLADA).  The Operator Presets are accessible from Blender's Export Collada dialog when choosing the output file name.
 
