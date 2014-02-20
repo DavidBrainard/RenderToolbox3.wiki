@@ -29,5 +29,5 @@ DiceTransformations is a variant of the Dice recipe.  It produces a family of fo
 
 The executive script `MakeDiceTransformations.m` produces the family of scene files and renderings.
 
-Please see [DiceTransformations]  for renderings and explanation of spatial transformations.
+Please see [[DiceTransformations]]  for renderings and explanation of spatial transformations.
 
