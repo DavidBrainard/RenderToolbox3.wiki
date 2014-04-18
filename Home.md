@@ -6,7 +6,7 @@ Here are some introductory pages:
 * [[Tips]] (for using the software)
 * [Disucssion Forum](https://groups.google.com/forum/?hl=en#!forum/rendertoolbox3-discussion) (questions and answers)
 
-We are also please to have published a [methods paper](http://www.journalofvision.org/cgi/content/abstract/14/2/6) which describes the design and usage of RenderToolbox3:
+We are pleased to have published a [methods paper](http://www.journalofvision.org/cgi/content/abstract/14/2/6) which describes the design and usage of RenderToolbox3:
  * Heasly BS, Cottaris NP, Lichtman DP, Xiao B, Brainard DH, "RenderToolbox3: MATLAB tools that facilitate physically based stimulus rendering for vision research", J Vis. 2014 Feb 7, 14(2).
 
 Here are some pages about example scenes:
