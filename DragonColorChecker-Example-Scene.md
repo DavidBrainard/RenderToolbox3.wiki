@@ -41,10 +41,7 @@ You should be able to explore the parent scene and each scene object.
 
 Here is the full executive script, with comments:
 ```
-%% Render the Dragon scene with 24 ColorChecker colors.
-
 %% Choose example files, make sure they're on the Matlab path.
-AddWorkingPath(mfilename('fullpath'));
 parentSceneFile = 'Dragon.dae';
 conditionsFile = 'DragonColorCheckerConditions.txt';
 mappingsFile = 'DragonColorCheckerMappings.txt';
@@ -56,13 +53,11 @@ hints.whichConditions = [];
 % pixel size of each rendering
 hints.imageWidth = 150;
 hints.imageHeight = 120;
-hints.outputSubfolder = mfilename();
+hints.recipeName = mfilename();
+ChangeToWorkingFolder(hints);
 
-%% Move to temp folder before creating new files.
-originalFolder = pwd();
-tempFolder = GetOutputPath('tempFolder', hints);
-AddWorkingPath(tempFolder);
-cd(tempFolder);
+% capture and save renderer output, or display it live in Command Window
+hints.isCaptureCommandResults = true;
 
 %% Make a fresh conditions file.
 % choose spectrum file names and output image names
@@ -77,7 +72,9 @@ end
 % write file names and image names to a conditions file
 varNames = {'imageName', 'dragonColor'};
 varValues = cat(2, imageNames, fileNames);
-WriteConditionsFile(conditionsFile, varNames, varValues);
+conditionsFile = WriteConditionsFile( ...
+    fullfile(GetWorkingFolder('resources', false, hints), conditionsFile), ...
+    varNames, varValues);
 
 %% Render with Mitsuba and PBRT.
 
@@ -104,8 +101,6 @@ for renderer = {'Mitsuba', 'PBRT'}
     % display the sRGB montage
     ShowXYZAndSRGB([], SRGBMontage, montageName);
 end
-
-cd(originalFolder);
 ```
 
 #### DragonColorCheckerMappings.txt
