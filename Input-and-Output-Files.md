@@ -43,7 +43,7 @@ Mappings files and conditions files might refer to other files, like multi-spect
 See [`ResolveFilePath()`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html).
 
 ##### Plain File Names
-When you give a plain file name like `Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will write a relative path like `resources/Daylight.spd`.
+When you give a plain file name like `Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will write a relative path relative to the `workingFolder`, like `resources/Daylight.spd`.
 
 This is the best and easiest way to deal with resource files because it's easy for you and it keeps your recipes portable.
 
