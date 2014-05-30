@@ -1,4 +1,4 @@
-The MaterialSpherePortable recipe is a variation on the [[MaterialSphere Example Scene]] recipe.  It renders the scene in a way that separates scene file generation from rendering.  That way, scene files could be generated on one machine, then rendered on a different machine.  This might be useful if, for example, one machine is convenient to work with, while another machine is fast and powerful.
+The MaterialSpherePortable recipe is a variation on the [[MaterialSphere Example Scene]] recipe.  It uses the [[Recipe API]] to separate scene file generation from rendering.  That way, scene files could be generated on one machine, then rendered on a different machine.
 
 The complete recipe is located in the RenderToolbox3 repository at:
 ```
@@ -12,13 +12,23 @@ Like MaterialSphere, MaterialSpherePortable uses 4 basic files:
 * `MaterialSphereBumpsMappings.txt` introduces custom materials and a bump map to the basic MaterialSphere scene.
 * `MaterialSphereConditions.txt` lists 3 image names and 3 mappings groups, for the 3 renderings.
 
-Most of these files behave the same way as they do in the original MaterialSphere scene.  Read below for how `MakeMaterialSpherePortable.m` separates scene file generation from rendering.  In particular, `MakeMaterialSpherePortable.m` must deal with auxiliary files like spectrum data spd-files and bitmap texture image files, that the 4 basic files refer to.
+Most of these files behave the same way as they do in the original MaterialSphere scene.
 
 #### MakeMaterialSpherePortable.m
-`MakeMaterialSpherePortable.m` is the executive script that binds together the Collada parent scene file, conditions file, and mappings file, and invokes RenderToolbox3 utilities to produce a family of renderer-native scene files and renderings.  Although all of these steps appear in one file, the scene file generation and rendering could be performed on separate machines.
+`MakeMaterialSpherePortable.m` uses the Recipe API to bind together the Collada parent scene file, conditions file, and mappings file.  In the `Top Half`, it generates renderer-native scene files and packs them up into a zip file archive.
+
+In the `Bottom Half`, it unpacks the zip archive then continues where the top half left off.  The Recipe API functions detect the pre-generated scene files and proceed to render them and produce an sRGB montage.
 
 Here is the full text, with comments:
 ```
+%%% RenderToolbox3 Copyright (c) 2012-2013 The RenderToolbox3 Team.
+%%% About Us://github.com/DavidBrainard/RenderToolbox3/wiki/About-Us
+%%% RenderToolbox3 is released under the MIT License.  See LICENSE.txt.
+%
+%% Render MaterialSphere in a portable fashion using the Recipe API
+
+%% Top Half.
+
 %% Choose inputs for a new recipe.
 % replace this config script with your own config script
 configScript = 'RenderToolbox3ConfigurationTemplate';
@@ -70,6 +80,7 @@ PackUpRecipe(recipe, archiveName, {'temp'});
 scenesFolder = GetWorkingFolder('', false, hints);
 rmdir(scenesFolder, 's');
 
+%% Bottom Half.
 
 %% Un-pack and render in a new location -- could be on another computer.
 % locate the packed-up recipe
@@ -92,8 +103,6 @@ recipe.input.configureScript = configureScript;
 recipe = ExecuteRecipe(recipe);
 ```
 
-Note the section labeled `Create scene files for Mistuba and PBRT`.  This code produces a family of 3 renderer-native scene files.  It copies these files to a custom folder called `outFolder`.  It also copies several auxiliary files to the same folder, such as geometry files created by the renderer ImportCollada functions, spectrum files that define sphere surface reflectances, and an image file used to create a bump map on the surface of the sphere.  These auxiliary files may be located anywhere on the Matlab path on the local machine, which we might call "machine A".  This section also creates a "pack" of scene file descriptions as returned from `MakeSceneFiles()`.
+All of the code in the `Top Half` could be rendered on one machine, for example a workstation that's convenient to work with and debug interactively.  The result of the top half is a zip archive that contains all of the input files that went into the recipe, as well as pre-generated renderer-native scene files.  Once the recipe and scene files have been safely they are no longer needed by the `Top Half`, so they are deleted.
 
-All of the scene and auxiliary files in the `outFolder` could be copied to a new machine, which we might call "machine B".
-
-Machine B could execute the next section of code, labeled `Render with Mitsuba and PBRT`.  This code picks out the "pack" of scene descriptions saved in the specified `outFolder`, which would have been copied from "machine A".  These scene descriptions refer to the auxiliary geometry, spectrum, and image files that were copied in the same folder.  In order for the renderers to locate these files during rendering, the executive script changes directory to the copied `outFolder`.  It also sets `hints.isAbsoluteResourcePaths` to false  so that "machine B" can ignore any machine-specific file paths from "machine A".  That way, "machine B" could render the scene files and produce montages similar to the original [[MaterialSphere Example Scene]] montages.
+All of the code in the `Bottom Hald` could be run on the same machine, or another machine like a remote high-power computing cluster.  The bottom half starts with the same zip archive that the `Top Half` produced.  It unpacks the archive and finds everything it needs inside in order to make renderings and produce an sRGB montage of three bumpy spheres.
