@@ -21,7 +21,6 @@ We are pleased to have published a [methods paper](http://www.journalofvision.or
 | [[DragonColorChecker Example Scene]] | includes annotated RenderToolbox3 code |
 | [[MaterialSphere Example Scene]] | includes annotated RenderToolbox3 code |
 | [[MaterialSpherePortable Example Scene]] | includes annotated RenderToolbox3 code |
-| [[GenerateAllExampleSceneFiles and RenderAllExampleSceneFiles]] | includes annotated RenderToolbox3 code |
 | [[Interior Example Scene]] | includes Blender tips |
 | [[Dice Example Scene]] | includes Blender tips and textures |
 | [[BlenderPython Example Scene]] | includes information on procedural generation of scene geometry |
