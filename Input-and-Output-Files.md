@@ -1,7 +1,37 @@
-RenderToolbox3 needs to know where to find input files and where to put output files.  Here are the conventions for input files and the preferences you can set for output files.
+RenderToolbox3 needs to know where to find input resources and where to put output files.  Here are the conventions for input files and the preferences you can set for output files.
+
+### Recipe Working Folder
+RenderToolbox3 keeps track of the your current recipe's `workingFolder`.  This is usually inside a big folder where you want to put "RenderToolbox3 stuff", plus a subfolder for the specific recipe you're working on.
+
+You can specify your big working folder and recipe subfolder using RenderToolbox3 `hints`.  See [`GetDefaultHints()`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___batch_renderer.html).
+
+For example, you might set the big working folder to `/users/myName/projects/render-toolbox`.  And you might be working on a recipe named `red-dragon`.  You would specify the hints like this:
+```
+hints.workingFolder = '/users/myName/projects/render-toolbox';
+hints.recipeName = 'red-dragon';
+```
+
+This would cause RenderToolbox3 to look for resources and to put output files withing the recipe `workingFolder`
+```
+/users/myName/projects/render-toolbox/red-dragon
+```
+
+You don't have to specify the big `hints.workingFolder` every time.  You can set a default working folder like so:
+```
+setpref('RenderToolbox3', 'workingFolder', '/users/myName/projects/render-toolbox');
+```
+You should do this in your locally modified version of `RenderToolbox3ConfigurationTemplate.m`.
 
 ### Input Files
-Input files include Collada parent scene files, and conditions files, mappings files, executive scripts, and auxiliary files like multi-spectral reflectance and illuminant data files, and bitmap texture images.  All of these files should be located on the Matlab path, or in the current Matlab folder.  This might be all you need to know!
+Input files include Collada parent scene files, and conditions files, mappings files, executive scripts, and auxiliary files like multi-spectral reflectance and illuminant data files, and bitmap texture images.
+
+You should put all of these files in one of two places:
+  * The `workingFolder` for the recipe you're working or
+  * The Matlab path
+
+RenderToolbox3 will look in the `workingFolder` first, then the Matlab path.
+
+
 
 Read on for some details that apply to different kinds of input file.
 
