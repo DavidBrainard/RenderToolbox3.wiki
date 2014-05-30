@@ -22,38 +22,20 @@ setpref('RenderToolbox3', 'workingFolder', '/users/myName/projects/render-toolbo
 ```
 You should do this in your locally modified version of `RenderToolbox3ConfigurationTemplate.m`.
 
-### Input Files
-Input files include Collada parent scene files, and conditions files, mappings files, executive scripts, and auxiliary files like multi-spectral reflectance and illuminant data files, and bitmap texture images.
+### Named Subfolders
+RenderToolbox3 defines some named subfolders within each recipe `workingFolder`.  These keep all of your various input and output files organized in sensible groups.  These folders are:
 
-You should put all of these files in one of two places:
-  * The `workingFolder` for the recipe you're working or
-  * The Matlab path
+| folder name | what goes in it |
+| --- | --- |
+| resources | you should put your input files like texture images and spectrum .spd files in here |
+| scenes | RenderToolbox3 puts renderer-native scene files in here |
+| renderings | RenderToolbox3 puts raw renderer outputs and multispectral .mat data files in here |
+| images | RenderToolbox3 puts computed sRGB/sensor images and montages in here |
+| temp | RenderToolbox3 attempts to put boring intermediate files in here |
 
-RenderToolbox3 will look in the `workingFolder` first, then the Matlab path.
+The first four folders probably contain interesting data that you care about.  You might want to use the [[Recipe API]] to archive the data in these folders.
 
-
-
-Read on for some details that apply to different kinds of input file.
-
-##### Function Arguments
-RenderToolbox3 utilities like `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` take input files as arguments.  These include Collada parent scene files, mappings files, conditions files, and multi-spectral data files.  These files can use plain file names, or names that include relative or absolute file paths.  It is up to Matlab to resolve these plain names and relative paths.  To do this, Matlab usually looks in the current folder and on the Matlab path.
-
-Here are sample invokations of `MakeSceneFiles()`, `BatchRender()`, and `MakeMontage()` with different kinds of input files:
-```
-% plain file name
-myColladaParentScene = 'coolScene.dae';
-
-% relative path
-myMappingsFile = 'mappingsStuff/coolScene/coolMappings.txt';
-
-% absolute path
-myConditionsFile = '/users/my-user-name/conditions-lists/coolConditions.txt';
-
-% render and make a montage
-rendererNativeFiles = MakeSceneFiles(myColladaParentScene, myConditionsFile, myMappingsFile);
-radianceDataFiles = BatchRender(rendererNativeFiles);
-MakeMontage(radianceDataFiles, 'myCoolMontage.png');
-```
+The last `temp` folder should not contain any interesting data.  It should only contain boring files that RenderToolbox3 created on the way to creating interesting things like scene files.  It should be safe to delete the temp folder whenever you want to.
 
 ##### Indirect References
 Mappings files and conditions files may in turn refer to other files, like multi-spectral data spd-files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in `which()` function.
