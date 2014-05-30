@@ -37,138 +37,31 @@ The first four folders probably contain interesting data that you care about.  Y
 
 The last `temp` folder should not contain any interesting data.  It should only contain boring files that RenderToolbox3 created on the way to creating interesting things like scene files.  It should be safe to delete the temp folder whenever you want to.
 
-##### Indirect References
-Mappings files and conditions files may in turn refer to other files, like multi-spectral data spd-files and texture image files.  These files can also use plain file names, or names that include relative or absolute file paths.  It is up to RenderToolbox3 to resolve these plain names and relative paths.  To do this, it uses Matlab's built-in `which()` function.
+### Finding Resource Files
+Mappings files and conditions files might refer to other files, like multi-spectral data .spd files and texture image files.  How you name these files affects how RenderToolbox3 finds them and what values it writes into renderer-native scene files.
 
-For example, a mappings file might refer to the spectrum file called `D65.spd`:
-```
-Generic {
-    % use a "daylight" point light
-    Sun-light:light:point
-    Sun-light:intensity.spectrum = D65.spd
-}
-```
+See [`ResolveFilePath()`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html).
 
-RenderToolbox3 would encounter the plain file name `D65.spd` on the right hand side of the mapping.  It would check whether such a file exists using Matlab's built-in exist() function.  If the file does exist, it would resolve the absolute path to the file using the built-in `which()` function.  The results would be similar to this code:
-```
-% plain name of a spectrum file
-mySpectrum = 'D65.spd';
+##### Plain File Names
+When you give a plain file name like `Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will write a relative path like `resources/Daylight.spd`.
 
-% replace the plain name with the full absolute path
-%    it should be 'path-to-RenderToolbox3/RenderData/D65.spd'
-if exist(mySpectrum, 'file')
-    mySpectrum = which(mySpectrum);
-end
-```
+This is the best and easiest way to deal with resource files because it's easy for you and it keeps your recipes portable.
 
-Throughout the current rendering, RenderToolbox3 would use the absolute path name in place of the plain file name.  This would allow renderers to locate arbitrary files, even though the renderers don't know about the Matlab path.
+If Rendertoolbox3 can't find a match in the current `workingFolder`, it will look on the Matlab path.  If it finds a match there it will use this file.  In renderer-native scene files it will write an absolute path like `/user/myName/projects/render-toolbox/red-dragon/resources/Daylight.spd`.
 
-##### Current Folder Automatically Added to the Path
-The `which()` function does not consider the current Matlab folder to be part of the Matlab path.  In order to find files that are in the current folder, `MakeSceneFiles()` temporarily adds the current folder to the path.  The result would be similar to this code:
-```
-AddWorkingPath(pwd());
-```
-This adds the current folder (but not its sub-folders) to the beginning of the Matlab path.
+This will work as long as you don't need to make your recipes portable.
 
-After rendering, `BatchRender()` attempts to restore the path to its original value.  In case of severe errors, or if the user aborts rendering with control-C, `BatchRender()` might be unable to restore the path to its original value.  In that case, restarting Matlab should restore the path.
+##### Relative Paths
+When you give a relative path like `resources/Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will the same relative path.
 
-##### Add Custom Folders to the Path
-You might want to render a scene that is not on the Matlab path and not in the current Matlab folder.  In that case, you should temporarily add your scene folder to the Matlab path.  You could add code like this to the top of your custom script:
-```
-mySceneFolder = '/users/my-user-name/scenes';
-AddWorkingPath(mySceneFolder, true);
-```
-This would add your scene folder, and its sub-folders, to beginning of the Matlab path.  As long as you do not *save* the Matlab path, the change will be temporary.
+This is also a good way to deal with resource files.
 
-### Output Files
-RenderToolbox3 has 3 kinds of "output" file, which it puts in 3 different places.  You can specify each place separately.  The three kinds of file are:
- * **temp files**: these are intermediate files generated during batch processing.  For example, `BatchRender()` produces a separate scene file for each variant specified in the conditions file.  Temp files can be deleted automatically by `BatchRender()`.
- * **output data** these are ".mat" files that contain multi-spectral outputs from renderers.  `BatchRender()` generates these files.
- * **output images** these are image files, like ".tiff" and ".png" files.  `MakeMontage()` generates these files.
+If Rendertoolbox3 can't find a match in the current `workingFolder`, it will look in the current folder given by `pwd()`.  If it finds a match there it will use this file.  In renderer-native scene files it will write an absolute path like `/user/myName/projects/render-toolbox/red-dragon/resources/Daylight.spd`.
 
-##### Default Locations
-By default, RenderToolbox3 uses output folders that are stored as Matlab preferences.  To see the current output folders, try:
-```
-prefs = getpref('RenderToolbox3')
-```
-The `prefs` struct will contain many fields, including 3 fields that specify where to put each type of output file.
+This will work as long as you don't need to make your recipes portable.
 
-Initially, all the output folders are chosen to be inside the user's Matlab Documents folder.  For example, on OS X the folders would be like these:
-```
-prefs = 
+##### Absolute Paths
+When you give a relative path like `/user/myName/projects/render-toolbox/red-dragon/resources/Daylight.spd`, RenderToolbox3 will use this file.  In renderer-native scene files, RenderToolbox3 will the same absolute path.
 
-           tempFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/temp'
-     outputDataFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/data'
-    outputImageFolder: '/Users/my-user-name/Documents/MATLAB/render-toolbox/images'
-```
+This will work as long as you don't need to make your recipes portable.
 
-You can customize the default output folders using Matlab's built-in `setpref()` function:
-```
-% put temp files relative to the current folder
-setpref('RenderToolbox3', 'tempFolder', 'my-temp-files');
-
-% put data and image files in fixed locations
-setpref('RenderToolbox3', 'outputDataFolder', '/users/my-user-name/myData');
-setpref('RenderToolbox3', 'outputImageFolder', '/users/my-user-name/myImages');
-```
-
-It's a good idea for all these folders to be different because you might want archive, delete them, or overwrite them separately or at different times.
-
-##### Hints instead of `setpref()`
-Using `setpref()` as above will change the output folders for all subsequent renderings.  You can use a "hints" struct to pick the output folders for just the current rendering.  For example:
-```
-% choose output folders for the current rendering
-hints.tempFolder = 'my-temp-files';
-hints.outputDataFolder = '/users/my-user-name/myData';
-hints.outputImageFolder = '/users/my-user-name/myImages';
-
-% render with output folder hints
-sceneFiles = MakeSceneFiles(myColladaScene, myConditionsFile, myMappingsFile, hints);
-outputFiles = BatchRender(sceneFiles);
-MakeMontage(outputFiles, 'myCoolMontage.png', [], [], hints);
-```
-
-The hints struct has all of the same fields as the RenderToolbox3 `prefs` struct above.  To see all of the default hint values, try:
-```
-hints = GetDefaultHints()
-```
-
-When you pass a hints struct to `MakeSceneFiles()`, `BatchRender()`, or `MakeMontage()`, RenderToolbox3 will use the values in the hints struct instead of the default RenderToolbox3 preference values.  This allows you to specify custom output folders for the current rendering, without affecting any subsequent renderings.
-
-##### Output Subfolders #####
-RenderToolbox3 can automatically append a subfolder to any of the output folders above.  This is useful for grouping related outputs, such as outputs that were generated by the same executive script.
-
-You can chose the default ouptut subfolder name using setpref():
-```
-setpref('RenderToolbox3', 'outputSubfolder', 'my-ouput-name');
-```
-
-You can also choose the ouput subfodler for a single recipe using a `hints` struct:
-```
-hints.outputSubfolder = 'my-ouput-name';
-```
-
-Setting the `ouputSubfolder` to the empty string `''` causes RenderToolbox3 not to append any subfolder to the output subfolders above.
-
-You can access full output folder names, including any `outputSubfolder`, using the `GetOutputPath()` utility:
-```
-hints.outputSubfolder = 'my-ouput-name';
-disp(GetOutputPath('tempFolder', hints));
-disp(GetOutputPath('outputDataFolder', hints));
-disp(GetOutputPath('outputImageFolder', hints));
-
-hints.outputSubfolder = 'another-ouput-name';
-disp(GetOutputPath('tempFolder', hints));
-disp(GetOutputPath('outputDataFolder', hints));
-disp(GetOutputPath('outputImageFolder', hints));
-```
-This would result in
-```
-/Users/my-user-name/Documents/MATLAB/render-toolbox/temp/my-ouput-name
-/Users/my-user-name/Documents/MATLAB/render-toolbox/data/my-ouput-name
-/Users/my-user-name/Documents/MATLAB/render-toolbox/images/my-ouput-name
-/Users/my-user-name/Documents/MATLAB/render-toolbox/temp/another-ouput-name
-/Users/my-user-name/Documents/MATLAB/render-toolbox/data/another-ouput-name
-/Users/my-user-name/Documents/MATLAB/render-toolbox/images/another-ouput-name
-```
-This example uses a `hints` struct to specify the temporary `outputSubfolder`.  `hints` may also be omitted, in which case `GetOutputPath()` will use the value from `setpref('RenderToolbox3', 'outputSubfolder')`.
