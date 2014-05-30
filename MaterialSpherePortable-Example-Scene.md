@@ -19,19 +19,23 @@ Most of these files behave the same way as they do in the original MaterialSpher
 
 Here is the full text, with comments:
 ```
-%%% RenderToolbox3 Copyright (c) 2012-2013 The RenderToolbox3 Team.
-%%% About Us://github.com/DavidBrainard/RenderToolbox3/wiki/About-Us
-%%% RenderToolbox3 is released under the MIT License.  See LICENSE.txt.
-%
-%% Render the MaterialSphere scene in a portable fashion.
+%% Choose inputs for a new recipe.
+% replace this config script with your own config script
+configScript = 'RenderToolbox3ConfigurationTemplate';
 
-%% Choose example files, make sure they're on the Matlab path.
-AddWorkingPath(mfilename('fullpath'));
+% choose the 3D model and parameteric variations
 parentSceneFile = 'MaterialSphere.dae';
 conditionsFile = 'MaterialSphereConditions.txt';
 mappingsFile = 'MaterialSphereBumpsMappings.txt';
 
-%% Choose batch renderer options.
+% choose the order of operations for rendering the recipe
+executive = { ...
+    @MakeRecipeSceneFiles, ...
+    @MakeRecipeRenderings, ...
+    @MakeRecipeMontage, ...
+    };
+
+%% Choose RenderToolbox3 options.
 % which materials to use, [] means all
 hints.whichConditions = [];
 
@@ -39,65 +43,53 @@ hints.whichConditions = [];
 hints.imageWidth = 200;
 hints.imageHeight = 160;
 
-% resources like images and spectrum files should use relative paths
-hints.isAbsoluteResourcePaths = false;
-
 % put output files in a subfolder named like this script
-hints.outputSubfolder = mfilename();
+hints.recipeName = 'MakeMaterialSpherePortable';
+ChangeToWorkingFolder(hints);
 
-%% Create scene files for Mistuba and PBRT.
-%   this could happen on "machine A"
-portableFolder = fullfile(GetOutputPath('tempFolder', hints), 'portable-scenes');
-for renderer = {'Mitsuba', 'PBRT'}
-    % choose one renderer
-    hints.renderer = renderer{1};
-    
-    % save scene required files in a custom outFolder
-    outFolder = fullfile(portableFolder, hints.renderer);
-    scenes = MakeSceneFiles(parentSceneFile, conditionsFile, mappingsFile, hints, outFolder);
-    
-    % pack up scene descriptions in a mat file in the same outFolder
-    scenePack = fullfile(outFolder, 'sceneDescriptions.mat');
-    save(scenePack, 'scenes');
-end
+% choose the renderer
+hints.renderer = 'PBRT';
 
-%% Render with Mitsuba and PBRT.
-% this could happen on "machine B", after copying over the custom folder
+%% Make a new recipe that contains all of the above choices.
+recipe = NewRecipe(configScript, executive, parentSceneFile, ...
+    conditionsFile, mappingsFile, hints);
 
-% choose where to look for scenes from machineA
-hints = GetDefaultHints();
-hints.outputSubfolder = mfilename();
-hints.isAbsoluteResourcePaths = false;
-portableFolder = fullfile(GetOutputPath('tempFolder', hints), 'portable-scenes');
+% add a log message about creating this new recipe
+recipe = AppendRecipeLog(recipe, 'Portable recipe for Material Sphere');
 
-% how to convert multi-spectral images to sRGB
-toneMapFactor = 100;
-isScaleGamma = true;
-originalFolder = pwd();
-for renderer = {'Mitsuba', 'PBRT'}
-    % choose one renderer
-    hints.renderer = renderer{1};
-    
-    % unpack scene descriptions from the mat file
-    sceneFolder = fullfile(portableFolder, hints.renderer);
-    scenePack = fullfile(sceneFolder, 'sceneDescriptions.mat');
-    scenePackData = load(scenePack);
-    
-    % render from the custom scene folder so renderers can find scene files
-    cd(sceneFolder);
-    radianceDataFiles = BatchRender(scenePackData.scenes, hints);
-    
-    % condense multi-spectral renderings into one sRGB montage
-    montageName = sprintf('MaterialSpherePortable (%s)', hints.renderer);
-    montageFile = [montageName '.png'];
-    [SRGBMontage, XYZMontage] = ...
-        MakeMontage(radianceDataFiles, montageFile, toneMapFactor, isScaleGamma, hints);
-    
-    % display the sRGB montage
-    ShowXYZAndSRGB([], SRGBMontage, montageName);
-end
+%% Generate scene files and pack up the recipe.
+% generate all the scene files for the recipe
+recipe = ExecuteRecipe(recipe, 1);
 
-cd(originalFolder);
+% pack up the recipe with its pre-generated scene files
+%   don't pack up boring temp files
+archiveName = fullfile(GetUserFolder(), 'MaterialSpherePortable.zip');
+PackUpRecipe(recipe, archiveName, {'temp'});
+
+% boldly delete the recipe working folder now that it's packed up
+scenesFolder = GetWorkingFolder('', false, hints);
+rmdir(scenesFolder, 's');
+
+
+%% Un-pack and render in a new location -- could be on another computer.
+% locate the packed-up recipe
+% change this archiveName if you moved to another computer
+archiveName = fullfile(GetUserFolder(), 'MaterialSpherePortable.zip');
+
+% choose a folder to un-pack the recipe into
+% this could also be on another computer
+newFolder = fullfile(GetUserFolder(), 'AnotherComputer');
+hints.workingFolder = newFolder;
+
+% un-pack the recipe into the new folder
+recipe = UnpackRecipe(archiveName, hints);
+
+% change the recipe's configureScript if you moved to a new machine.
+configureScript = 'RenderToolbox3ConfigurationTemplate';
+recipe.input.configureScript = configureScript;
+
+% render the recipe from pre-generated scene files
+recipe = ExecuteRecipe(recipe);
 ```
 
 Note the section labeled `Create scene files for Mistuba and PBRT`.  This code produces a family of 3 renderer-native scene files.  It copies these files to a custom folder called `outFolder`.  It also copies several auxiliary files to the same folder, such as geometry files created by the renderer ImportCollada functions, spectrum files that define sphere surface reflectances, and an image file used to create a bump map on the surface of the sphere.  These auxiliary files may be located anywhere on the Matlab path on the local machine, which we might call "machine A".  This section also creates a "pack" of scene file descriptions as returned from `MakeSceneFiles()`.
