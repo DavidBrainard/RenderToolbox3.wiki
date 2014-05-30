@@ -27,18 +27,27 @@ RenderToolbox3 defines some named subfolders within each recipe `workingFolder`.
 
 | folder name | what goes in it |
 | --- | --- |
-| resources | you should put your input files like texture images and spectrum .spd files in here |
-| scenes | RenderToolbox3 puts renderer-native scene files in here |
-| renderings | RenderToolbox3 puts raw renderer outputs and multispectral .mat data files in here |
-| images | RenderToolbox3 puts computed sRGB/sensor images and montages in here |
-| temp | RenderToolbox3 attempts to put boring intermediate files in here |
+| `resources` | you should put your input files like texture images and spectrum .spd files in here |
+| `scenes` | RenderToolbox3 puts renderer-native scene files in here |
+| `renderings` | RenderToolbox3 puts raw renderer outputs and multispectral .mat data files in here |
+| `images` | RenderToolbox3 puts computed sRGB/sensor images and montages in here |
+| `temp` | RenderToolbox3 attempts to put boring intermediate files in here |
 
 The first four folders probably contain interesting data that you care about.  You might want to use the [[Recipe API]] to archive the data in these folders.
 
 The last `temp` folder should not contain any interesting data.  It should only contain boring files that RenderToolbox3 created on the way to creating interesting things like scene files.  It should be safe to delete the temp folder whenever you want to.
 
 ### Finding Resource Files
-Mappings files and conditions files might refer to other files, like multi-spectral data .spd files and texture image files.  How you name these files affects how RenderToolbox3 finds them and what values it writes into renderer-native scene files.
+Your mappings files and conditions files might refer to resource files, like spectrum .spd files and texture image files.  How you name these files affects how RenderToolbox3 finds them and what values it writes into renderer-native scene files.
+
+RenderToolbox3 prefers to write relative paths into renderer-native scene files.  This makes your scenes portable as long as the scene files and the resources move together.
+
+When RenderToolbox3 it can't find a relative path to a resource, it will write a fill absolute path instead.  This will allow your scenes to render, but only on the same machine where the scene files were generated.  RenderToolbox3 will warn you whenever it writes an absolute resource path into a scene file by printing a message to the command window.  For example:
+```
+Using absolute resource path: `/Users/myName/Documents/Projects/RenderToolbox3/RenderData/Macbeth-ColorChecker/mccBabel-1.spd`
+```
+
+This gives you a chance to find the offending resource and copy it into the `resources` named subfolder of your recipe.
 
 ##### Plain File Names
 When you give a plain file name like `Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will write a relative path relative to the `workingFolder`, like `resources/Daylight.spd`.
