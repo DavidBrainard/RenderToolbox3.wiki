@@ -82,4 +82,4 @@ RenderToolbox3 provides some utilities so that you don't have to write lots of u
 | GetWorkingRelativePath() | convert a full absolute path to a relative path (relative to the current `workingFolder`) |
 | GetWorkingAbsolutePath() | convert relative path (relative to the current `workingFolder`) to a full absolute path |
 
-See [`Utilities`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html) for more.
+See [`Utilities`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html) for details.
