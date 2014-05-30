@@ -39,15 +39,11 @@ We are pleased to have published a [methods paper](http://www.journalofvision.or
 * [[Adjustments Files]]
 * [[Scene DOM Paths]]
 * [[Generic Scene Elements]]
-* [[Advice for Area Lights]]
 * [[Renderer Plugin API]]
 * [[Remodeler Plugin API]]
 
 #### Low-Level Function Reference
  * [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
-
-#### Procedural Scenes Generation Using Python and Blender
- * [[Python-driven Blender]]
 
 #### RenderToolbox3 team
  * [[About Us]]
