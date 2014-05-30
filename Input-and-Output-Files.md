@@ -40,12 +40,10 @@ The last `temp` folder should not contain any interesting data.  It should only 
 ### Finding Resource Files
 Mappings files and conditions files might refer to other files, like multi-spectral data .spd files and texture image files.  How you name these files affects how RenderToolbox3 finds them and what values it writes into renderer-native scene files.
 
-See [`ResolveFilePath()`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html).
-
 ##### Plain File Names
 When you give a plain file name like `Daylight.spd`, RenderToolbox3 will look for it in the current `workingFolder`.  If it finds a match there, it will use this file.  In renderer-native scene files, RenderToolbox3 will write a relative path relative to the `workingFolder`, like `resources/Daylight.spd`.
 
-This is the best and easiest way to deal with resource files because it's easy for you and it keeps your recipes portable.
+This is the best way to deal with resource files because it's easy for you and it keeps your recipes portable.
 
 If Rendertoolbox3 can't find a match in the current `workingFolder`, it will look on the Matlab path.  If it finds a match there it will use this file.  In renderer-native scene files it will write an absolute path like `/user/myName/projects/render-toolbox/red-dragon/resources/Daylight.spd`.
 
@@ -65,3 +63,14 @@ When you give a relative path like `/user/myName/projects/render-toolbox/red-dra
 
 This will work as long as you don't need to make your recipes portable.
 
+### Utilities
+RenderToolbox3 provides some utilities so that you don't have to write lots of ugly path strings yourself.
+
+| function | what it does |
+| --- | --- |
+| ResolveFilePath() | searches for a given file or path and gives various info about where it was found |
+| GetWorkingFolder() | gets the current `workingFolder` and named subfolders |
+| GetWorkingRelativePath() | convert a full absolute path to a relative path (relative to the current `workingFolder`) |
+| GetWorkingAbsolutePath() | convert relative path (relative to the current `workingFolder`) to a full absolute path |
+
+See [`Utilities`](http://davidbrainard.github.io/RenderToolbox3/docs/html/group___utilities.html) for more.
