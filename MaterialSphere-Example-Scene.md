@@ -34,10 +34,7 @@ In Blender, try creating a new empty scene.  You might need to delete a few obje
 
 Here is the text of the executive script, with comments:
 ```
-%% Render the MaterialSphere scene with 3 materials.
-
 %% Choose example files, make sure they're on the Matlab path.
-AddWorkingPath(mfilename('fullpath'));
 parentSceneFile = 'MaterialSphere.dae';
 conditionsFile = 'MaterialSphereConditions.txt';
 mappingsFile = 'MaterialSphereMappings.txt';
@@ -51,7 +48,8 @@ hints.imageWidth = 200;
 hints.imageHeight = 160;
 
 % put outputs in a subfolder named like this script
-hints.outputSubfolder = mfilename();
+hints.recipeName = mfilename();
+ChangeToWorkingFolder(hints);
 
 %% Choose some color matching functions to make sensor images.
 % choose several Pyschtoolbox matching functions
@@ -152,6 +150,7 @@ Generic metalGroup {
     Material-material:k.spectrum = Au.k.spd
 }
 ```
+
 **Note**: the names `Camera`, `Point-light`, and `Material-material` are the unique identifiers for elements of the scene.  These identifiers are used in the Collada scene file and the mappings file, and are the points of contact between the two files.
 
 See [[Mappings File Format]], and [[Mappings Syntax]] for more about mappings and introducing new elements to the scene.
