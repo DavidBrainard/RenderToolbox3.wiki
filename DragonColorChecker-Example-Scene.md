@@ -121,6 +121,13 @@ Collada {
 
 % specify generic scene elements that apply to PBRT and Mitsuba
 Generic {
+Collada {
+    % swap camera handedness from Blender's Collada output
+    Camera:scale|sid=scale = -1 1 1
+}
+
+% specify generic scene elements that apply to PBRT and Mitsuba
+Generic {
     % transform some mesh shapes into daylight area lights
     LightX-mesh:light:area
     LightX-mesh:intensity.spectrum = D65.spd
