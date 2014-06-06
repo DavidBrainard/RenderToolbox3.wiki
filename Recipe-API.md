@@ -23,7 +23,7 @@ The Recipe API provides some "canned" executive m-functions for common tasks lik
 `NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are saved within your recipe struct.  This allows your executive scripts to access conditions and mappings values without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions directly.
 
 #### Executing a Recipe
-After you create a recipe, you can execute it with `ExecuteRecipe()`.  This invokes each of your executive  scripts in sequence to execute your recipe.  It also automatically calls your recipe's configuration script using  `ConfigureForRecipe()` and moves to your recipe's working folder using `ChangeToRecipeFolder()`.
+After you create a recipe, you can execute it with `ExecuteRecipe()`.  This invokes each of your executive  scripts in sequence.  It also automatically calls your recipe's configuration script using  `ConfigureForRecipe()` and moves to your recipe's working folder using `ChangeToRecipeFolder()`.
 
 By default, `ExecuteRecipe()` invokes all of your executive scripts.  You can also pass in a list of indices to run a subset of scripts, or to run them out of order.  This allows you to execute the recipe in stages.
 
