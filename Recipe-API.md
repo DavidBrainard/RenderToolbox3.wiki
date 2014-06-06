@@ -64,5 +64,8 @@ with error: none
 The recipe log may contain execution errors as well as progress.  `GetFirstRecipeError()` prints a summary of the first error found in the log.  It can also re-throw the error, in order to print a handy Matlab stack trace in the command window.  This should facilitate debugging, since it would be painful to have to dig through the recipe log struct array manually.
 
 #### The Current Recipe
-The Recipe API
-`CurrentRecipe()`
+The Recipe API supports a list of executive scripts or m-functions that make contribute to a recipe's execution.  This allows execution in stages, but raises the question, "How do all the executive scripts communicate?"  Executive m-functions must accept a recipe struct as the first argument, so they are able to communicate by accessing and modifying the recipe struct.
+
+But what about plain old Matlab scripts that can't accept any arguments?  These must use the Recipe API *current recipe*, which is a recipe struct that's persistent in Matlab memory.  Scripts can access the *current recipe* as the output of `CurrentRecipe()`.  Scripts can modify the *current recipe* by passing in a recipe struct as the first argument to `CurrentRecipe()`.  This gives plain old Matlab scripts a way to communicate in a way that's similar to executive m-functions.
+
+`ExecuteRecipe()` automatically sets the *current recipe* before invoking an executive script, and updates the 
