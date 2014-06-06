@@ -68,4 +68,4 @@ The Recipe API supports a list of executive scripts or m-functions that make con
 
 But what about plain old Matlab scripts that can't accept any arguments?  These must use the Recipe API *current recipe*, which is a recipe struct that's persistent in Matlab memory.  Scripts can access the *current recipe* as the output of `CurrentRecipe()`.  Scripts can modify the *current recipe* by passing in a recipe struct as the first argument to `CurrentRecipe()`.  This gives plain old Matlab scripts a way to communicate in a way that's similar to executive m-functions.
 
-`ExecuteRecipe()` automatically sets the *current recipe* before invoking an executive script, and updates the 
+`ExecuteRecipe()` automatically sets the *current recipe* before invoking an executive plain old Matlab script, and updates the *current recipe* immediately afterwards.  This allows executive m-functions and plain old Matlab scripts all to communicate with each other.
