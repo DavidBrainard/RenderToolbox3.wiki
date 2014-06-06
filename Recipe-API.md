@@ -3,21 +3,24 @@ RenderToolbox3 has a RecipeAPI which facilitates working with recipes.  It gathe
 For a quick, practical introduction to the RecipAPI, see the [[MaterialSpherePortable Example Scene]].  It creates a recipe and packs up configuration, resources, and pre-generated scene files into a zip archive.  Then it unpacks the recipe and picks up where it left off, rendering the pre-generated scene files.  Since recipe archives are portable, the packing up and unpacking can happen on different machines.
 
 #### Overview
-The RecipeAPI contains several functions that help with making new recipes, executing them, packing them up into archives and unpacking them, and logging progress and errors.
+The RecipeAPI contains several utilities that help with making new recipes, executing them, packing them up into archives and unpacking them, and logging progress and errors.
 
 The RecipeAPI also maintains a *current recipe*, which can be accessed and modified from m-functions and plain old Matlab scripts.
 
-All of these are outlined below.  See the Matlab `help()` output or low level [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html) for details.
+All of utilities are outlined below.  See the Matlab `help()` output or low level [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html) for details.
 
 #### Making a Recipe
-`NewRecipe()`
+To start with, you can create a new recipe using `NewRecipe()`.  This accepts as arguments all of the usual parts of a recipe, including the parent scene file, conditions file, mappings file, and executive script or scripts.  It also accepts a `hints` (as returned from `GetDefaultHints`) which holds recipe-specific configuration.
 
-`MakeRecipeMontage()`
-`MakeRecipeRenderings()`
-`MakeRecipeSceneFiles()`
+`NewRecipe()` also accepts the name of a configuration script which can be executed automatically before executing the recipe.  This can ensure a consistent environment for the recipe to run in, and can prevent configuration from "leaking" unexpectedly between recipes.
 
-`ReadRecipeConditions()`
-`ReadRecipeMappings()`
+The RecipeAPI adds a new feature, which is the ability to have multiple executive scripts or m-functions that are part of the same recipe.  These are provided as a list of script or function names passed to `NewRecipe()`.  This allows the recipe to be executed in stages.  For example, scene files could be generated in one stage, then rendered in another stage.
+
+Executive scripts that are plain-old Matlab functions can communicate with each other via the RecipeAPI's *current recipe* (see below).  Executive m-functions should expect to receive the current recipe struct as their first argument.
+
+The RecipeAPI provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images--respectively `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
+
+`NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are easier to interact with programmatically.  So you can access conditions and mappings values in your executive scripts without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions if you want.
 
 #### Executing a Recipe
 `ConfigureForRecipe()`
