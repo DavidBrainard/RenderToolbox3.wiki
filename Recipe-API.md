@@ -34,7 +34,7 @@ The Recipe API adds the new ability to "pack up" a recipe and save it in an arch
 
 `PackUpRecipe()` takes your recipe struct and writes it to a new zip-file.  The same zip-file also includes input files and resources that are part of your recipe, such as the parent scene, texture images, and spectrum definitions.  By default, `PackUpRecipe()` archives all resources and output files that it finds in the recipe's working folder.  It can optionally exclude certain files, such as boring temporary files.
 
-`UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts the  inputs files and resources into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
+`UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts archived input files, resources, and output files into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
 
 #### Logging and Errors
 The Recipe API adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make log entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
