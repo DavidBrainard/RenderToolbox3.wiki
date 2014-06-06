@@ -20,7 +20,7 @@ Executive scripts that are plain old Matlab functions can communicate with each 
 
 The Recipe API provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images.  Respectively, these are `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These utilities are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
 
-`NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are easier to interact with programmatically.  So you can access conditions and mappings values in your executive scripts without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions if you want.
+`NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are saved within your recipe struct.  This allows your executive scripts to access conditions and mappings values without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions directly.
 
 #### Executing a Recipe
 After you create a recipe, you can execute it with `ExecuteRecipe()`.  This invokes each of your executive  scripts in sequence to execute your recipe.  It also automatically calls your recipe's configuration script using  `ConfigureForRecipe()` and moves to your recipe's working folder using `ChangeToRecipeFolder()`.
