@@ -16,7 +16,7 @@ To start with, you can create a new recipe using `NewRecipe()`.  This accepts as
 
 The Recipe API adds the new ability to have multiple executive scripts or m-functions that contribute to the same recipe.  These are provided as a list of script or function names passed to `NewRecipe()`.  This allows the recipe to be executed in stages.  For example, scene files could be generated in one stage, then rendered in another stage.
 
-Executive scripts that are plain old Matlab functions can communicate with each other via the Recipe API's *current recipe* (see below).  Executive m-functions should expect to receive the current recipe struct as their first argument.
+Executive scripts that are plain old Matlab functions can communicate with each other via the Recipe API's *current recipe* (see below).  Executive m-functions must accept the current recipe struct as the first argument.
 
 The Recipe API provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images--respectively `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
 
