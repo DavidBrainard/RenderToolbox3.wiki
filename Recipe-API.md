@@ -37,11 +37,32 @@ The RecipeAPI adds the new ability to "pack up" a recipe and save it in an archi
 `UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts the  inputs files and resources into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
 
 #### Logging and Errors
-`AppendRecipeLog()`
-`WriteRecipeLog()`
-`PrintRecipeLog()`
+The RecipeAPI adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make log entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
 
-`GetFirstRecipeError()`
+Your executive scripts can add custom log entries using `AppendRecipeLog()`.
+
+`PrintRecipeLog()` prints a summary of your recipe's log to the Matlab command window.  For example:
+```
+executed: MakeRecipeSceneFiles (index: 1)
+at: 06-Jun-2014 15:03:15
+comment: run automatically by ExecuteRecipe
+with error: none
+
+executed: MakeRecipeRenderings (index: 2)
+at: 06-Jun-2014 16:37:52
+comment: run automatically by ExecuteRecipe
+with error: none
+
+executed: MakeRecipeMontage (index: 3)
+at: 06-Jun-2014 16:37:55
+comment: run automatically by ExecuteRecipe
+with error: none
+```
+
+`WriteRecipeLog()` will write the same kind of summary to a file.
+
+The recipe log may contain execution errors as well as progress.  `GetFirstRecipeError()` prints a summary of the first error found in the log.  It can also re-throw the error, in order to print a handy Matlab stack trace in the command window.  This should facilitate debugging, since it would be painful to have to dig through the recipe log struct array manually.
 
 #### The Current Recipe
+
 `CurrentRecipe()`
