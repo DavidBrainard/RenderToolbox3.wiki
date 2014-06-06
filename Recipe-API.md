@@ -18,7 +18,7 @@ The Recipe API adds the new ability to have multiple executive scripts or m-func
 
 Executive scripts that are plain old Matlab functions can communicate with each other via the Recipe API's *current recipe* (see below).  Executive m-functions must accept the current recipe struct as the first argument.
 
-The Recipe API provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images--respectively `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
+The Recipe API provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images.  Respectively, these are `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These utilities are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
 
 `NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are easier to interact with programmatically.  So you can access conditions and mappings values in your executive scripts without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions if you want.
 
