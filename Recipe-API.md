@@ -37,7 +37,7 @@ The Recipe API adds the new ability to "pack up" a recipe and save it in an arch
 `UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts archived input files, resources, and output files into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
 
 #### Logging and Errors
-The Recipe API adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make log entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
+The Recipe API adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
 
 Your executive scripts can add custom log entries using `AppendRecipeLog()`.
 
