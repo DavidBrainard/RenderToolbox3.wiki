@@ -1,11 +1,11 @@
-RenderToolbox3 has a RecipeAPI which facilitates working with recipes.  It gathers all the files and configuration for a recipe into a single Matlab struct, and provides utilities for making a new recipe, executing a recipe, packing up a recipe into a portable archive file, and unpacking recipe archives for renderings.
+RenderToolbox3 has a Recipe API which facilitates working with recipes.  It gathers all the files and configuration for a recipe into a single Matlab struct, and provides utilities for making a new recipe, executing a recipe, packing up a recipe into a portable archive file, and unpacking recipe archives for renderings.
 
 For a quick, practical introduction to the RecipAPI, see the [[MaterialSpherePortable Example Scene]].  It creates a recipe and packs up configuration, resources, and pre-generated scene files into a zip archive.  Then it unpacks the recipe and picks up where it left off, rendering the pre-generated scene files.  Since the recipe archive is complete and portable, the packing up and unpacking can happen on different days or different machines.
 
 #### Overview
-The RecipeAPI contains several utilities that help with making new recipes, executing them, packing them up into archives and unpacking them, and logging progress and errors.
+The Recipe API contains several utilities that help with making new recipes, executing them, packing them up into archives and unpacking them, and logging progress and errors.
 
-The RecipeAPI also maintains a *current recipe*, which can be accessed and modified from m-functions and plain old Matlab scripts.
+The Recipe API also maintains a *current recipe*, which can be accessed and modified from m-functions and plain old Matlab scripts.
 
 All of utilities are outlined below.  See the Matlab `help()` output or low level [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html) for details.
 
@@ -14,11 +14,11 @@ To start with, you can create a new recipe using `NewRecipe()`.  This accepts as
 
 `NewRecipe()` also accepts the name of a configuration script which can be executed automatically before executing the recipe.  This can ensure a consistent environment for the recipe to run in, and can prevent configuration from "leaking" unexpectedly between recipes.
 
-The RecipeAPI adds a new feature, which is the ability to have multiple executive scripts or m-functions that are part of the same recipe.  These are provided as a list of script or function names passed to `NewRecipe()`.  This allows the recipe to be executed in stages.  For example, scene files could be generated in one stage, then rendered in another stage.
+The Recipe API adds a new feature, which is the ability to have multiple executive scripts or m-functions that are part of the same recipe.  These are provided as a list of script or function names passed to `NewRecipe()`.  This allows the recipe to be executed in stages.  For example, scene files could be generated in one stage, then rendered in another stage.
 
-Executive scripts that are plain-old Matlab functions can communicate with each other via the RecipeAPI's *current recipe* (see below).  Executive m-functions should expect to receive the current recipe struct as their first argument.
+Executive scripts that are plain-old Matlab functions can communicate with each other via the Recipe API's *current recipe* (see below).  Executive m-functions should expect to receive the current recipe struct as their first argument.
 
-The RecipeAPI provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images--respectively `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
+The Recipe API provides some "canned" executive m-functions for common tasks like generating scene files, rendering scenes, and processing images--respectively `MakeRecipeSceneFiles()`, `MakeRecipeRenderings()`, and `MakeRecipeMontage()`.  These are wrappers around the usual batch rendering utilities that accept a recipe as their first argument, and automatically log their progress and errors in the recipe log (see below).
 
 `NewRecipe()`, automatically parses your recipe's conditions and mappings files into structs that are easier to interact with programmatically.  So you can access conditions and mappings values in your executive scripts without having to worry about parsing text files.  Internally, `NewRecipe()` calls `ReadRecipeConditions()` and `ReadRecipeMappings()`.  You can also call these functions if you want.
 
@@ -30,14 +30,14 @@ By default, `ExecuteRecipe()` invokes all of your executive scripts.  You can al
 Execution results like generated scene descriptions and output data file names are added to your recipe struct automatically.  This makes it easier to access results from your executive scripts.  You can get rid of all the execution results and start fresh using `CleanRecipe()`.
 
 #### Packing Up and Unpacking a Recipe
-The RecipeAPI adds the new ability to "pack up" a recipe and save it in an archive file, and then later "unpack" the same recipe.  This would allow you to execute a recipe in stages, with different stages happening on different machines.  It would also allow you to make a recipe, pack it up, and send it to a collaborator.  It would also facilitate back-ups and documentation of recipes and projects.
+The Recipe API adds the new ability to "pack up" a recipe and save it in an archive file, and then later "unpack" the same recipe.  This would allow you to execute a recipe in stages, with different stages happening on different machines.  It would also allow you to make a recipe, pack it up, and send it to a collaborator.  It would also facilitate back-ups and documentation of recipes and projects.
 
 `PackUpRecipe()` takes your recipe struct and writes it to a new zip-file.  The same zip-file also includes input files and resources that are part of your recipe, such as the parent scene, texture images, and spectrum definitions.  By default, `PackUpRecipe()` archives all resources and outputs that it finds in the recipe's working folder.  It can optionally exclude certain files, such as boring temporary files.
 
 `UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts the  inputs files and resources into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
 
 #### Logging and Errors
-The RecipeAPI adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make log entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
+The Recipe API adds a new logging feature for RenderToolbox3.  A recipe's log is a struct array, where each element describes some progress or error that happened while executing a recipe.  Many of the Recipe API utilities make log entries in your recipe's log automatically.  This should make it easier to debug things when they go wrong, because the log gives you a trace through your recipe's execution.
 
 Your executive scripts can add custom log entries using `AppendRecipeLog()`.
 
@@ -64,5 +64,5 @@ with error: none
 The recipe log may contain execution errors as well as progress.  `GetFirstRecipeError()` prints a summary of the first error found in the log.  It can also re-throw the error, in order to print a handy Matlab stack trace in the command window.  This should facilitate debugging, since it would be painful to have to dig through the recipe log struct array manually.
 
 #### The Current Recipe
-
+The Recipe API
 `CurrentRecipe()`
