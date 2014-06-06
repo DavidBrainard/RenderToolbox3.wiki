@@ -27,7 +27,7 @@ After you create a recipe, you can execute it with `ExecuteRecipe()`.  This invo
 
 By default, `ExecuteRecipe()` invokes all of your executive scripts.  You can also pass in a list of indices to run a subset of scripts, or to run them out of order.  This allows you to execute the recipe in stages.
 
-Execution results like generated scene descriptions and output data file names are added to your recipe struct automatically.  This makes it easier to access results from your executive scripts.  You can get rid of all the execution results and start fresh using `CleanRecipe()`.
+Execution results like generated scene descriptions and output data file names are added to your recipe struct automatically.  This makes it easier for your executive scripts to access these results.  You can get clear out of all the execution results and start with a fresh recipe struct using `CleanRecipe()`.
 
 #### Packing Up and Unpacking a Recipe
 The Recipe API adds the new ability to "pack up" a recipe and save it in an archive file, and then later "unpack" the same recipe.  This would allow you to execute a recipe in stages, with different stages happening on different machines.  It would also allow you to make a recipe, pack it up, and send it to a collaborator.  It would also facilitate back-ups and documentation of recipes and projects.
