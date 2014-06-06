@@ -30,8 +30,11 @@ By default, `ExecuteRecipe()` invokes all of your executive scripts.  You can al
 Execution results like generated scene descriptions and output data file names are added to your recipe struct automatically.  This makes it easier to access results from your executive scripts.  You can get rid of all the execution results and start fresh using `CleanRecipe()`.
 
 #### Packing Up and Unpacking a Recipe
-`PackUpRecipe()`
-`UnpackRecipe()`
+The RecipeAPI adds the new ability to "pack up" a recipe and save it in an archive file, and then later "unpack" the same recipe.  This would allow you to execute a recipe in stages, with different stages happening on different machines.  It would also allow you to make a recipe, pack it up, and send it to a collaborator.  It would also facilitate back-ups and documentation of recipes and projects.
+
+`PackUpRecipe()` takes your recipe struct and writes it to a new zip-file.  The same zip-file also includes input files and resources that are part of your recipe, such as the parent scene, texture images, and spectrum definitions.  By default, `PackUpRecipe()` archives all resources and outputs that it finds in the recipe's working folder.  It can optionally exclude certain files, such as boring temporary files.
+
+`UnpackRecipe()` takes a zip-file recipe archive and returns to you the recipe struct.  It also extracts the  inputs files and resources into a new working folder.  Once you've unpacked a recipe, you can execute it like any other recipe using `ExecuteRecipe()`.
 
 #### Logging and Errors
 `AppendRecipeLog()`
