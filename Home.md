@@ -41,6 +41,7 @@ We are pleased to have published a [methods paper](http://www.journalofvision.or
 * [[Generic Scene Elements]]
 * [[Renderer Plugin API]]
 * [[Remodeler Plugin API]]
+* [[Recipe API]]
 
 #### Low-Level Function Reference
  * [Function Reference](http://davidbrainard.github.com/RenderToolbox3/docs/html/index.html)
