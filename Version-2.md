@@ -31,10 +31,14 @@ When `hints.isCaptureCommandResults` is false, renderers like PBRT and Mitsuba w
 When `hints.isCaptureCommandResults` is true, RenderToolbox3 captures renderer outputs and saves it inside data files, just like it has in the past.
 
 ##### Collada Author Info
-RenderToolbox3 now reads Collada author information tags and displays the author info during batch processing.  This 
+RenderToolbox3 now reads Collada author information tags and displays the author info during batch processing.  It also automatically appends the author info to the native scene descriptions produced by renderers.  This should be useful for debugging and documentation.
 
-Record Collada authoring info displayed and saved with scene descriptions.
-Support 4x4 transformations from blender
-Bug fixes
+##### 4x4 Transformations
+Recent versions of Blender export spatial transformations in Collada files using all-in-one 4x4 transform matrices.  Previously, Blender exported separate transformations for translation, rotation, and scale.  RenderTooolbox3 Version 2 now supports the 4x4 transformations.
+
+Note that the 4x4 transformations broke some example mappings files, which expected to modify translation, rotation, and scale separately.  See [[DiceTransformations] for more.
+
+##### Bug Fixes
+Version 2 also fixes various bugs.
 
 #### Reference Data
