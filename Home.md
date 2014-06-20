@@ -1,7 +1,9 @@
 Welcome to the RenderToolbox3 wiki!
 
+The current version of RenderToolbox3 is [[Version 2]].
+
 #### Methods Paper
-We are pleased to have published a [methods paper](http://www.journalofvision.org/cgi/content/abstract/14/2/6) which describes the design and usage of RenderToolbox3:
+We are pleased to have published a [methods paper](http://www.journalofvision.org/cgi/content/abstract/14/2/6) which describes the design and usage of RenderToolbox3 (version 1.1):
  * Heasly BS, Cottaris NP, Lichtman DP, Xiao B, Brainard DH, "RenderToolbox3: MATLAB tools that facilitate physically based stimulus rendering for vision research", J Vis. 2014 Feb 7, 14(2).
 
 #### Introductory Pages
