@@ -21,7 +21,18 @@ In version 2, each recipe uses a single `workingFolder`.  `resources`, `scenes`,
 See more about the [[Input and Output Files]].
 
 #### Miscellaneous
-isCaptureCommandResults for renderer progress indicators
+Version 2 also adds several miscellaneous features.
+
+##### Renderer Progress Indicators
+Recipes can turn on and off progress indicators that renderers print in the command window, using the new `isCaptureCommandResults` hint.
+
+When `hints.isCaptureCommandResults` is false, renderers like PBRT and Mitsuba will be able to print progress indicators to the Matlab Command Window, as they render.  This can be useful during long rendering jobs.  However, this prevents RenderToolbox3 from saving the renderer outputs in rendered data files.
+
+When `hints.isCaptureCommandResults` is true, RenderToolbox3 captures renderer outputs and saves it inside data files, just like it has in the past.
+
+##### Collada Author Info
+RenderToolbox3 now reads Collada author information tags and displays the author info during batch processing.  This 
+
 Record Collada authoring info displayed and saved with scene descriptions.
 Support 4x4 transformations from blender
 Bug fixes
