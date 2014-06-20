@@ -36,9 +36,14 @@ RenderToolbox3 now reads Collada author information tags and displays the author
 ##### 4x4 Transformations
 Recent versions of Blender export spatial transformations in Collada files using all-in-one 4x4 transform matrices.  Previously, Blender exported separate transformations for translation, rotation, and scale.  RenderTooolbox3 Version 2 now supports the 4x4 transformations.
 
-Note that the 4x4 transformations broke some example mappings files, which expected to modify translation, rotation, and scale separately.  See [[DiceTransformations] for more.
+Note that the 4x4 transformations broke some example mappings files, which expected to modify translation, rotation, and scale separately.  See [[DiceTransformations]] for more.
 
 ##### Bug Fixes
 Version 2 also fixes various bugs.
 
 #### Reference Data
+We executed all of the RenderToolbox3 example recipes and compared the output to [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData) that was generated from version 1.1.  The comparisons were generally close.
+
+For future reference, here is a summary figure for the comparisons, generated using the `CompareAllExampleScenes()` utility.  We consider correlations and pixel errors of these magnitudes to be "good".
+
+[[Upload the Figure]]]
