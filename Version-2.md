@@ -1,0 +1,29 @@
+Here is an overview of RenderToolbox3, version 2.
+
+Version 2 was released on 20 June 2014.  Existing recipe scripts should still work with version 2, possibly with minor changes.  It fixes various bugs and adds some miscellaneous features.  It changes the folder structure for recipe input and output files (for the better!).
+
+Version 2 also adds a major new feature, the Recipe API.
+
+#### Recipe API
+The Recipe API is a new set of functions that facilitate working with recipes.  They organize all recipe data in a single struct.  They allow the recipe struct and resource file to be packed up in a zip archive and unpacked later, even on a new machine.  They also automatically keep track of progress and errors in recipe log.
+
+The Recipe API is optional, so existing examples should still work.
+
+See more about the [[Recipe API]].
+
+#### Working Folders
+Version 2 changes the way recipes organize input resources and output data files.  This applies to existing recipes as well as new recipes that use the Recipe API.
+
+Previously, RenderToolbox3 had separate configuration for three different folders: `tempFolder`, `outputData` and `outputImage`.  Having these three configured separately made it hard to use relative paths inside generated scene files, making the scene files bound to the machine they were created on.  There also was no good place for recipes to put input resources, like spectrum files and texture images.
+
+In version 2, each recipe uses a single `workingFolder`.  `resources`, `scenes`, `renderings`, `images`, and `temp` folders are created automatically inside the `workingFolder`.  This allows recipes to work with a consistent set of folders for inputs and outputs, all relative to the `workingFolder`.
+
+See more about the [[Input and Output Files]].
+
+#### Miscellaneous
+isCaptureCommandResults for renderer progress indicators
+Record Collada authoring info displayed and saved with scene descriptions.
+Support 4x4 transformations from blender
+Bug fixes
+
+#### Reference Data
