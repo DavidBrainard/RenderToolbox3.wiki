@@ -46,4 +46,4 @@ We executed all of the RenderToolbox3 example recipes and compared the output to
 
 For future reference, here is a summary figure for the comparisons, generated using the `CompareAllExampleScenes()` utility.  We consider correlations and pixel errors of these magnitudes to be "good".
 
-[[Upload the Figure]]]
+[[Upload the Figure]]
