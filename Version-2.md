@@ -42,7 +42,7 @@ Note that the 4x4 transformations broke some example mappings files, which expec
 Version 2 also fixes various bugs.
 
 #### Reference Data
-We executed all of the RenderToolbox3 example recipes and compared the output to reference data generated from version 1.1.  The comparisons were generally close.
+We executed all of the RenderToolbox3 example recipes and compared the output to [[Reference Renderings]] generated from version 1.1.  The comparisons were generally close.
 
 For future reference, here is a summary figure for the comparisons, generated using the `CompareAllExampleScenes()` utility.  We consider correlations and pixel errors of these magnitudes to be "good".
 
