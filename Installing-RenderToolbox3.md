@@ -176,17 +176,9 @@ renderResults = RenderToolbox3InstallationTest()
 #### Validating Your Renderings
 You might wish to verify that your renderings are coming out correctly.
 
-To help with this validation, the RenderToolbox3 team shares an archive of reference renderings in a GitHub repository called [RenderToolbox3-ReferenceData](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData).
+To help with this validation, the RenderToolbox3 team shares an archive of [[Reference Renderings]].
 
-You can browse sRGB images from the GitHub web interface, in order to visually compare individual example scene renderings.  For example, see these [coordinates test](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeCoordinatesTest/CoordinatesTest%20%28Mitsuba%29.png), [checkerboard](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeCheckerboard/Checkerboard%20%28Mitsuba%29.png), and [material sphere](https://github.com/DavidBrainard/RenderToolbox3-ReferenceData/blob/master/images/MakeMaterialSphere/MaterialSphere%20%28Mitsuba%29.png) example renderings.
-
-You can also clone the repository in order to obtain multi-spectral rendering data files.  Beware: the repository takes up more than 1GB.  The git command would look like this:
-```
-git clone https://github.com/DavidBrainard/RenderToolbox3-ReferenceData.git path-to-reference-data
-```
-Your `path-to-reference-data` can be any path you choose.
-
-Then you can generate example renderings locally, and compare them to the reference renderings.  The `CompareAllExampleScenes()` function will match up pairs of multi-spectral data files: one file generated locally and one data file from the reference repository.  For each pair, it can compute some comparison statistics and show a comparison visualization.
+You can generate example renderings locally, and compare them to the reference renderings.  The `CompareAllExampleScenes()` function will match up pairs of multi-spectral data files: one file generated locally and one data file from the reference repository.  For each pair, it can compute some comparison statistics and show a comparison visualization.
 
 Beware: these commands may take hours to complete:
 ```
