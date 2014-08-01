@@ -31,6 +31,15 @@ Red crosses show the max relative difference between components.  This indicates
 
 The worst relative error occurred for a pixel component in the 2nd variant of the [[Checkerboard]] scene as rendered by Mitsuba.  This may relate to ray sampling at the sharp edges between checkers.
 
+#### Variability of This Test
+We found that agreement between renderings can vary quite a bit between comparison test runs.
+
+We generated three sets of Cuban Sphere renderings on our test machine, one immediately after the other.  We ran `CompareAllExampleScenes()` on each of the three pairs of rendering sets.  For one pair of rendering sets, the worst rendering correlation was about 0.85.  For another pair of rendering sets, the worst correlation was about 0.95.
+
+So even with no changes made to the CubanSphere recipe, nor to the RenderToolbox3 code, we should expect  significant variability across renderings and comparisons of renderings.
+
+CubanSphere seemed to the least forgiving recipe, with respect to rendering repeatability and repeatability of the rendering comparisons.  This recipe may be challenging for renderers because it contains sharp edges, a contrasting black background, and specular reflectances.  Other recipes seemed to render more consistently.
+
 #### Examples of Repeated Pairs
 `CompareAllExampleScenes()` also produced a separate comparison figure for each pair of repeated renderings.  These show the first and second renderings as converted to sRGB.  They also show absolute difference images formed by subtracting the first rendering from the second, or the second from the first.  The difference images are also converted to sRGB.  All four sRGB images are scaled by maximum luminance.
 
