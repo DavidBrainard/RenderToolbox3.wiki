@@ -4,6 +4,8 @@ Version 2 was released on 20 June 2014.  Existing recipe scripts should still wo
 
 Version 2 also adds a major new feature, the Recipe API.
 
+Version 2.1 was released on 1 August 2014.  It contains several small fixes and no major changes.
+
 #### Recipe API
 The Recipe API is a new set of functions that facilitate working with recipes.  They organize all recipe data in a single struct.  They allow the recipe struct and resource file to be packed up in a zip archive and unpacked later, even on a new machine.  They also automatically keep track of progress and errors in recipe log.
 
