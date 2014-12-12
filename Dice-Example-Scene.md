@@ -2,7 +2,7 @@ The Dice recipe renders four 6-sided dice in mid-roll.  The 6-sided die model wa
 
 This page outlines how the scene was created, and includes links to relevant Blender tutorials.  It shows how to define and export UV texture coordinates with Blender.  This should apply to other RenderToolbox3 recipes that use textures.  
 
-This wiki page assumes you are already somewhat familiar with Blender and RenderToolbox3.  See [[Getting Started]] for some Blender basics.  See [[MaterialSphere Example Scene]] and [[ColorChecker Dragon Example Scene]] for more about RenderToolbox3.
+This wiki page assumes you are already somewhat familiar with Blender and RenderToolbox3.  See [[Getting Started]] for some Blender basics.  See [[MaterialSphere Example Scene]] and [[DragonColorChecker-Example-Scene]] for more about RenderToolbox3.
 
 Here is what the scene looks like, as rendered with PBRT and Mitsuba:
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dice/Dice%20%28PBRT%29.png]]
