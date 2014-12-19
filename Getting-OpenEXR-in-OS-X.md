@@ -18,7 +18,7 @@ MakeReadMultichannelEXR
 And you're done.
 
 #### OpenEXR Non-First-Time Install
-If are a current user and you need to fix an existing installation of OpenEXR installed, perhaps installed by MacPorts, you might have to do a little extra work.
+If are a current user and you need to fix an existing installation of OpenEXR, perhaps installed by MacPorts, you might have to do a little extra work.
 
 For me (Ben) I had to remove a bunch of existing symbolic links that Homebrew wanted to write over.  The process went something like this:
 
