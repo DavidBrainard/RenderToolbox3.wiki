@@ -5,7 +5,7 @@ On OS X we used to recommend installing the OpenEXR using [MacPorts](https://www
 [Homebrew](http://brewformulas.org/Openexr) seems to work better.  As of December 2014, the [build script](https://github.com/DavidBrainard/RenderToolbox3/blob/master/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m) for our MakeReadMultichannelEXR mex-function now favors the Homebrew installation location over MacPorts.
 
 #### OpenEXR First-Time Install
-If you are a new user, you are in luck.  Just [install Homebrew](http://brew.sh/),then install OpenEXR:
+If you are a new user, you are in luck.  Just [install Homebrew](http://brew.sh/), then install OpenEXR:
 ```
 brew install openexr
 ```
