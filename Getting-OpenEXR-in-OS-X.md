@@ -42,7 +42,7 @@ sudo rm /usr/local/lib/libIlmImf.dylib
 sudo rm /usr/local/lib/libIlmImf.a
 ```
 
-Now let Homebrew create the links it wants:
+Now let Homebrew re-create those same links the way it wants:
 
 ```
 brew link --overwrite openexr
