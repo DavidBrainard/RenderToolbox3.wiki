@@ -10,7 +10,7 @@ If you are a new user, you are in luck.  Just [install Homebrew](http://brew.sh/
 brew install openexr
 ```
 
-Then in Matlab you should be able to do
+Then in Matlab you should be able to do:
 ```
 MakeReadMultichannelEXR
 ```
