@@ -2,7 +2,7 @@ RenderToolbox3 uses the [OpenEXR](http://www.openexr.com/) library for reading h
 
 On OS X we used to recommend installing the OpenEXR using [MacPorts](https://www.macports.org/ports.php?by=library&substr=openexr).  Several of us had problems with this installation under OS X 10.9 and above.
 
-[Homebrew](http://brewformulas.org/Openexr) seems to work better.  In the [build script](https://github.com/DavidBrainard/RenderToolbox3/blob/master/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m) for our OpenEXR mex-function, we now favor the Homebrew installation (as of December 2014).
+[Homebrew](http://brewformulas.org/Openexr) seems to work better.  As of December 2014, the [build script](https://github.com/DavidBrainard/RenderToolbox3/blob/master/Utilities/ReadMultispectralEXR/MakeReadMultichannelEXR.m) for our MakeReadMultichannelEXR mex-function now favors the Homebrew installation location over MacPorts.
 
 #### OpenEXR First-Time Install
 If you are a new user, you are in luck.  Just [install Homebrew](http://brew.sh/),then install OpenEXR:
