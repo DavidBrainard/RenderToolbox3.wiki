@@ -39,7 +39,12 @@ On OS X, the easiest way to build is with the XCode project, located in the same
 (path-to-pbrt/pbrt-v2-spectral)/src/pbrt.xcodeproj
 ```
 
-On Linux and OS X, the `make` utility should work, but may require some system configuration in the `Makefile`.  We, the developers of RenderToolbox3, haven't tried this method, much.
+On Linux and OS X, the `make` utility should work, but may require some system configuration.
+
+For example, on OS X, you may need to override the name used for the "flex" library.  By default on Linux the library is named `lfl`.  But on OS X it's named `ll`.  To build with this name on OS X use
+```
+make "LEXLIB=-ll"
+``` 
 
 #### Output
 When you succeed in building pbrt-v2-spectral, you should end up with a `pbrt` executable in some folder such as 
