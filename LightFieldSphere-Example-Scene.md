@@ -1,6 +1,6 @@
 The LightFieldSphere recipe contains a sphere rendered under light field illumination.  This means the illumination in the scene varies spatially based on an input image which acts like an "illumination texture".
 
-This example was generously contributed by Gizem Küçükoğlu. 
+This example was generously contributed by [Gizem Küçükoğlu](https://github.com/gzmk).
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/LightFieldSphere/LightFieldSphere%20%28Mitsuba%29.png]]
 
