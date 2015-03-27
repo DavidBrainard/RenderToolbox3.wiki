@@ -26,6 +26,7 @@ We are pleased to have published a [methods paper](http://www.journalofvision.or
 | [[Interior Example Scene]] | includes Blender tips |
 | [[Dice Example Scene]] | includes Blender tips and textures |
 | [[BlenderPython Example Scene]] | includes information on procedural generation of scene geometry |
+| [[LightFieldSphere Example Scene]] | rendering with light fields |
 | [[Rendering Repeatability]] | what happens when you render the same scene twice? |
 
 #### Installing RenderToolbox3
