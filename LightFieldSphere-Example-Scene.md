@@ -22,7 +22,7 @@ In the above example, the RGBE light probe data were promoted to spectral repres
 
 As of writing, we don't have any good multi-spectral light probe data.  But we have plenty of multi-spectral rendering outputs.  We used one of these as a proof of concept, that Mitsuba really accepts multi-spectral light probe inputs.
 
-For this "spectral" variant of the LightFieldSphere scene, we used the original LightFieldSphere multi-spectral rendering output as the input file for the light probe.  So this example is curiously self-referential.
+For this "spectral" variant of the LightFieldSphere scene, the *input* file for the light probe was the original multi-spectral *output* of the LightFieldSphere rendering.  So this example is curiously self-referential.
 
 The executive script `MakeDragonColorChecker.m` produced the variant image below.  We changed one line of the `LightFieldSphereMappings.txt` mappings to specify the multi-spectral light probe.
 
