@@ -20,7 +20,7 @@ The executive script `MakeDragon.m` produced the images above.  It is located at
 ```
 
 #### Color Checker Variant
-DragonColorChecker is a variant of the Dragon recipe.  It produces a family of 24 renderer-native scene files and renderings, one with each of the [Color Checker](http://en.wikipedia.org/wiki/ColorChecker) colors applied to dragon's diffuse reflectance.  See [[ColorChecker Dragon Example Scene]].
+DragonColorChecker is a variant of the Dragon recipe.  It produces a family of 24 renderer-native scene files and renderings, one with each of the [Color Checker](http://en.wikipedia.org/wiki/ColorChecker) colors applied to dragon's diffuse reflectance.  See [[DragonColorChecker Example Scene]].
 
 The executive script `MakeDragonColorChecker.m` produced the variant images below.
 
