@@ -1,56 +1,31 @@
 The LightFieldSphere recipe contains a sphere rendered under light field illumination.  This means the illumination in the scene varies spatially based on an input image which acts like an "illumination texture".
 
+This example was generously contributed by Gizem Küçükoğlu. 
+
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/LightFieldSphere/LightFieldSphere%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
 
 #### Description
-The parent scene contains a sphere and an "environment map" light source which 
+The parent scene contains a sphere and an "environment map" light source which accepts spectral information from a "light probe" RGBE data file.  The data file was generously made available by [Bernhard Vogl](http://dativ.at/lightprobes/).
 
-The dragon is manipulated to use a beige-looking reflectance.  The floor, ceiling, and walls are manipulated to use gray-looking reflectances.  The area lights are manipulated to use the CIE D65 "daylight" spectrum.
+The sphere uses a Ward model material.  The sphere's specular reflectance varies across four conditions.  So the effects of the light field illumination may be observed only subtly, or as a crisp, mirror-like reflection.
 
 #### Rendering
-The executive script `MakeDragon.m` produced the images above.  It is located at here:
+The executive script `MakeLightFieldSphere.m` produced the images above.  It is located at here:
 ```
-(path-to-RenderToolbox3)/ExampleScenes/Dragon/MakeDragon.m
+(path-to-RenderToolbox3)/ExampleScenes/LightFieldSphere/MakeLightFieldSphere.m
 ```
 
-#### Color Checker Variant
-DragonColorChecker is a variant of the Dragon recipe.  It produces a family of 24 renderer-native scene files and renderings, one with each of the [Color Checker](http://en.wikipedia.org/wiki/ColorChecker) colors applied to dragon's diffuse reflectance.  See [[ColorChecker Dragon Example Scene]].
+#### Spectral Variant
+In the above example, the RGBE light probe data were promoted to spectral representation internally by the Mitsuba renderer.  Mitsuba renderer can accept light probe data in the form of a multi-spectral OpenEXR file.  This allows fine control of illumination both spatially and spectrally.
 
-The executive script `MakeDragonColorChecker.m` produced the variant images below.
+As of writing, we don't have any multi-spectral light probe data files.  But we have plenty of multi-spectral rendering outputs.  We used one of these as a proof of concept, that Mitsuba really accepts multi-spectral light probe inputs.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28PBRT%29.png]]
+For this "spectral" variant of the LightFieldSphere scene, we used the original LightFieldSphere multi-spectral rendering output as the input file for the light probe.  So this example is curiously self-referential.
 
-_Above, PBRT rendered the scene._
+The executive script `MakeDragonColorChecker.m` produced the variant image below.  We changed one line of the `LightFieldSphereMappings.txt` mappings to specify the multi-spectral light probe.
 
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonColorChecker%20%28Mitsuba%29.png]]
+[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/LightFieldSphere/SpectralLightFieldSphere%20%28Mitsuba%29.png]]
 
 _Above, Mitsuba rendered the scene._
-
-#### Materials Variant
-DragonMaterials is a variant of the Dragon recipe.  It produces a family of four renderer-native scene files and renderings, each with a different material for the dragon.  The materials are beige matte, blue plastic, silver metal, and clear glass.  Note that PBRT and Mitsuba materials are not all equivalent.  For example, "plastic" materials can have different specular highlights, and "glass" materials behave so differently that they must be rendered with different integrators, producing very different outputs.
-
-The executive script `MakeDragonMaterials.m` produces the variant images below.
-
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28PBRT%29.png]]
-
-_Above, PBRT rendered the scene._
-
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonMaterials%20%28Mitsuba%29.png]]
-
-_Above, Mitsuba rendered the scene._
-
-#### Graded Variant
-DragonGraded is a variant of the Dragon recipe.  It renders family of six renderer-native scene files and renderings, each with a slightly different reflectance spectrum.  The reflectances are graded linearly between two blue-looking Color Checker spectra.
-
-The executive script `MakeDragonGraded.m` produces the variant images below.
-
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-1%20%28Mitsuba%29.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-2%20%28Mitsuba%29.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-3%20%28Mitsuba%29.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-4%20%28Mitsuba%29.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-5%20%28Mitsuba%29.png]]
-[[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/Dragon/DragonGraded/DragonGraded-6%20%28Mitsuba%29.png]]
-
-_Above, Mitsuba rendered a graded series._
