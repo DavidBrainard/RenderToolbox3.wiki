@@ -24,7 +24,7 @@ As of writing, we don't have any good multi-spectral light probe data.  But we h
 
 For this "spectral" variant of the LightFieldSphere scene, the *input* file for the light probe was the original multi-spectral *output* of the LightFieldSphere rendering.  So this example is curiously self-referential.
 
-The executive script `MakeDragonColorChecker.m` produced the variant image below.  We changed one line of the `LightFieldSphereMappings.txt` mappings to specify the multi-spectral light probe.
+The executive script `MakeDragonColorChecker.m` produced the variant image below.  We changed one line of the `LightFieldSphereMappings.txt` mappings file to specify the multi-spectral light probe.
 
 [[http://davidbrainard.github.com/RenderToolbox3/ExampleScenes/LightFieldSphere/SpectralLightFieldSphere%20%28Mitsuba%29.png]]
 
