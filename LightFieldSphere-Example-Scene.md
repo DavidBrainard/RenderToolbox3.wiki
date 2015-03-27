@@ -18,7 +18,7 @@ The executive script `MakeLightFieldSphere.m` produced the images above.  It is 
 ```
 
 #### Spectral Variant
-In the above example, the RGBE light probe data were promoted to spectral representation internally by the Mitsuba renderer.  Mitsuba renderer can accept light probe data in the form of a multi-spectral OpenEXR file.  This allows fine control of illumination both spatially and spectrally.
+In the above example, the RGBE light probe data were promoted to spectral representation internally by the Mitsuba renderer.  Mitsuba can also accept light probe data in the form of a multi-spectral OpenEXR file.  This allows fine control of illumination both spatially and spectrally.
 
 As of writing, we don't have any multi-spectral light probe data files.  But we have plenty of multi-spectral rendering outputs.  We used one of these as a proof of concept, that Mitsuba really accepts multi-spectral light probe inputs.
 
