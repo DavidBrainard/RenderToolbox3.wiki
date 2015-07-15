@@ -1,7 +1,7 @@
 RenderToolbox3 is developed by The RenderToolbox3 Team.  The team includes:
-* David Brainard, professor in the Department of Psychology at the University of Pennsylvania
-* Nicolas Cottaris, scientific programmer in the Brainard Lab at the University of Pennsylvania
-* Benjamin Heasly, programmer
+* David Brainard, RRL Professor of Psychology at the University of Pennsylvania
+* Nicolas Cottaris, Scientific Programmer in the Brainard Lab at the University of Pennsylvania
+* Benjamin Heasly, Programmer
 
 If you make use of RenderToolbox3 in published research, please cite our [methods paper](http://www.journalofvision.org/cgi/content/abstract/14/2/6) which describes RenderToolbox3:
  * Heasly BS, Cottaris NP, Lichtman DP, Xiao B, Brainard DH, "RenderToolbox3: MATLAB tools that facilitate physically based stimulus rendering for vision research", J Vis. 2014 Feb 7, 14(2).
