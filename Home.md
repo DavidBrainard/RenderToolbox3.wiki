@@ -1,7 +1,7 @@
 Welcome to the RenderToolbox3 wiki!
 
-RenderToolbox3 has moved to its own [RenderToolbox3 organization](https://github.com/RenderToolbox3).
+RenderToolbox3 is now deprecated in favor of RenderToolbox4.  Please consider migrating to [RenderToolbox4](https://github.com/RenderToolbox/RenderToolbox4/wiki/RenderToolbox4).
 
-Please visit the wiki at its [new home](https://github.com/RenderToolbox3/RenderToolbox3/wiki).
+This RenderToolbox3 repository will be here for reference.  Thanks!
 
 Have a nice day!
